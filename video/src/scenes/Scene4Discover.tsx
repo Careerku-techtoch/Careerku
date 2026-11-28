@@ -1,80 +1,33 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { BrowserFrame } from '../components/BrowserFrame';
+import {
+  AbsoluteFill,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { LaptopMockup } from '../components/LaptopMockup';
 import {
   CARD_SHADOW_ELEVATED,
-  CARD_SHADOW_SUBTLE,
   COLORS,
   EASE_OUT_EXPO,
   POPPINS_FONT,
 } from '../theme';
 
-interface MiniCard {
-  id: string;
-  initials: string;
-  accent: string;
-  org: string;
-  title: string;
-  type: string;
-  deadline: string;
-  score: string;
-  sourceTag: string;
-  highlighted?: boolean;
-}
-
-const CARDS: MiniCard[] = [
-  {
-    id: 'goto',
-    initials: 'GT',
-    accent: '#00AA13',
-    org: 'GoTo Financial',
-    title: 'Software Engineer Intern (Frontend)',
-    type: 'Internship • Hybrid',
-    deadline: '15 Dec 2026',
-    score: 'High Match 9/10',
-    sourceTag: '✦ AI + OCR Verified',
-    highlighted: true,
-  },
-  {
-    id: 'gemastik',
-    initials: 'GM',
-    accent: '#D97706',
-    org: 'GEMASTIK XIX',
-    title: 'National ICT Student Competition',
-    type: 'Competition • National',
-    deadline: '20 Dec 2026',
-    score: 'High Match 9/10',
-    sourceTag: '✦ AI Scraped • Official',
-  },
-  {
-    id: 'beasiswa',
-    initials: 'BU',
-    accent: '#1D4ED8',
-    org: 'Beasiswa Unggulan',
-    title: 'Kemendikbudristek Undergraduate Grant',
-    type: 'Scholarship • Tuition',
-    deadline: '28 Dec 2026',
-    score: 'High Match 8/10',
-    sourceTag: '✦ AI + OCR Verified',
-  },
-  {
-    id: 'traveloka',
-    initials: 'TV',
-    accent: '#0194F3',
-    org: 'Traveloka',
-    title: 'Product Design & UX Research Intern',
-    type: 'Internship • Hybrid',
-    deadline: '04 Jan 2027',
-    score: 'High Match 8/10',
-    sourceTag: '✦ AI Scraped • Daily',
-  },
-];
-
+/**
+ * Scene 5 (9.0s = 540 frames @ 60fps):
+ * Real updated Careerku Discover UI (`ui-discover.png`) inside a photorealistic MacBook Laptop Mockup.
+ *  - Left 90deg label: "AI-Scraped & Verified"
+ *  - Smooth zoom-in on the laptop, then an elevated earth-botanical GoTo Financial Match Card pops out
+ *  - Right 90deg label: "Matched to Your Profile"
+ */
 export const Scene4Discover: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const browserScale = interpolate(frame, [0, 220], [1, 1.05], {
+  const laptopScale = interpolate(frame, [0, 220], [1, 1.055], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: EASE_OUT_EXPO,
@@ -82,33 +35,30 @@ export const Scene4Discover: React.FC = () => {
 
   // Left vertical label ("AI-Scraped & Verified")
   const leftLabelProgress = spring({
-    frame: frame - 18,
+    frame: frame - 14,
     fps,
     config: { damping: 16, stiffness: 130 },
   });
-  const leftLabelFadeOut = interpolate(frame, [260, 295], [1, 0], {
+  const leftLabelFadeOut = interpolate(frame, [215, 248], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  // Highlight High Match pill toggle at frame 150
-  const highMatchActive = frame >= 150;
-
-  // Floating Card Pop-Out (frame 255+ across 600f = 10s scene)
+  // Floating Pop-Out Match Card (frame 235+)
   const popOut = spring({
-    frame: frame - 255,
+    frame: frame - 235,
     fps,
-    config: { damping: 14, stiffness: 115 },
+    config: { damping: 14, stiffness: 118 },
   });
 
   // Right vertical label ("Matched to Your Profile")
   const rightLabelProgress = spring({
-    frame: frame - 280,
+    frame: frame - 258,
     fps,
     config: { damping: 16, stiffness: 130 },
   });
 
-  const bgDimOpacity = interpolate(popOut, [0, 1], [1, 0.35]);
+  const screenDim = interpolate(popOut, [0, 1], [1, 0.4]);
 
   return (
     <AbsoluteFill
@@ -119,274 +69,73 @@ export const Scene4Discover: React.FC = () => {
         alignItems: 'center',
       }}
     >
-      {/* Left 90-degree Vertical Kinetic Label */}
+      {/* Left 90-degree Vertical Label */}
       <div
         style={{
           position: 'absolute',
-          left: 165,
-          transform: `translate(-50%, ${interpolate(leftLabelProgress, [0, 1], [70, 0])}px) rotate(-90deg)`,
+          left: 142,
+          transform: `translate(-50%, ${interpolate(leftLabelProgress, [0, 1], [65, 0])}px) rotate(-90deg)`,
           opacity: leftLabelProgress * leftLabelFadeOut,
           fontSize: 40,
           fontWeight: 700,
           color: COLORS.emerald,
           letterSpacing: '-0.02em',
           whiteSpace: 'nowrap',
-          transformOrigin: 'center center',
         }}
       >
         AI-Scraped &amp; Verified
       </div>
 
-      {/* Right 90-degree Vertical Kinetic Label */}
+      {/* Right 90-degree Vertical Label */}
       <div
         style={{
           position: 'absolute',
-          right: 165,
-          transform: `translate(50%, ${interpolate(rightLabelProgress, [0, 1], [-70, 0])}px) rotate(90deg)`,
+          right: 142,
+          transform: `translate(50%, ${interpolate(rightLabelProgress, [0, 1], [-65, 0])}px) rotate(90deg)`,
           opacity: rightLabelProgress,
           fontSize: 40,
           fontWeight: 700,
           color: COLORS.midnight,
           letterSpacing: '-0.02em',
           whiteSpace: 'nowrap',
-          transformOrigin: 'center center',
         }}
       >
         Matched to Your Profile
       </div>
 
-      {/* Browser Mockup */}
-      <div
-        style={{
-          transform: `scale(${browserScale})`,
-          position: 'relative',
-        }}
-      >
-        <div style={{ opacity: bgDimOpacity }}>
-          <BrowserFrame url="careerku.app/discover" activeNav="discover">
-            {/* Folder Tabs showing all 3 pillars */}
-            <div
+      {/* Realistic MacBook Laptop displaying Real 2x Retina Discover UI */}
+      <div style={{ transform: `scale(${laptopScale})`, position: 'relative' }}>
+        <LaptopMockup>
+          <div style={{ width: '100%', height: '100%', opacity: screenDim }}>
+            <Img
+              src={staticFile('ui-discover.png')}
               style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: 14,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'top center',
               }}
-            >
-              <div style={{ display: 'flex', gap: 8 }}>
-                {[
-                  { label: 'All Opportunities', count: 12, active: true },
-                  { label: 'Internships', count: 5, active: false },
-                  { label: 'Competitions', count: 4, active: false },
-                  { label: 'Scholarships', count: 3, active: false },
-                ].map((tab) => (
-                  <div
-                    key={tab.label}
-                    style={{
-                      padding: '10px 18px',
-                      borderRadius: '16px 16px 8px 8px',
-                      backgroundColor: tab.active ? COLORS.bgCream : '#f0f2e8',
-                      border: `1px solid ${tab.active ? COLORS.borderStrong : COLORS.borderSubtle}`,
-                      fontSize: 13,
-                      fontWeight: tab.active ? 700 : 500,
-                      color: tab.active ? COLORS.charcoal : COLORS.slate,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                    }}
-                  >
-                    <span>{tab.label}</span>
-                    <span
-                      style={{
-                        backgroundColor: tab.active ? COLORS.emerald : COLORS.borderSubtle,
-                        color: tab.active ? '#ffffff' : COLORS.slate,
-                        borderRadius: 999,
-                        padding: '1px 8px',
-                        fontSize: 11,
-                        fontWeight: 700,
-                      }}
-                    >
-                      {tab.count}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            />
+          </div>
+        </LaptopMockup>
 
-              {/* Live AI Scraper Indicator Pill */}
-              <div
-                style={{
-                  backgroundColor: COLORS.emeraldSoft,
-                  color: COLORS.emerald,
-                  padding: '6px 14px',
-                  borderRadius: 999,
-                  fontSize: 12,
-                  fontWeight: 700,
-                }}
-              >
-                ✦ Auto-Scraped &amp; Verified Daily
-              </div>
-            </div>
-
-            {/* Inner Sheet */}
-            <div
-              style={{
-                backgroundColor: COLORS.bgCream,
-                borderRadius: 24,
-                padding: 24,
-                height: 560,
-                border: `1px solid ${COLORS.borderSubtle}`,
-              }}
-            >
-              {/* Header + Filter Bar */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  marginBottom: 20,
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: COLORS.charcoal }}>
-                    All Verified Opportunities in One Place
-                  </div>
-                  <div style={{ fontSize: 13, color: COLORS.slate }}>
-                    Scraped via AI + OCR from official sources &amp; matched to your GPA and skills
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', gap: 10 }}>
-                  <div
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: 999,
-                      border: `1px solid ${COLORS.borderSubtle}`,
-                      backgroundColor: '#ffffff',
-                      fontSize: 12,
-                      color: COLORS.muted,
-                    }}
-                  >
-                    Search internship, competition, grant...
-                  </div>
-                  <div
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: 999,
-                      border: `1.5px solid ${highMatchActive ? COLORS.emerald : COLORS.borderSubtle}`,
-                      backgroundColor: highMatchActive ? COLORS.emerald : '#ffffff',
-                      color: highMatchActive ? '#ffffff' : COLORS.charcoal,
-                      fontSize: 12,
-                      fontWeight: 600,
-                    }}
-                  >
-                    ★ High Match Only
-                  </div>
-                </div>
-              </div>
-
-              {/* 2x2 Opportunity Grid covering Internships, Competitions, & Scholarships */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  gap: 16,
-                }}
-              >
-                {CARDS.map((card) => (
-                  <div
-                    key={card.id}
-                    style={{
-                      backgroundColor: '#ffffff',
-                      borderRadius: 18,
-                      padding: 18,
-                      border: `1px solid ${COLORS.borderSubtle}`,
-                      boxShadow: CARD_SHADOW_SUBTLE,
-                      opacity: card.highlighted && popOut > 0.1 ? 0.15 : 1,
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        marginBottom: 12,
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <div
-                          style={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: '50%',
-                            backgroundColor: card.accent,
-                            color: '#ffffff',
-                            fontSize: 12,
-                            fontWeight: 700,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          {card.initials}
-                        </div>
-                        <span style={{ fontSize: 14, fontWeight: 600, color: COLORS.charcoal }}>
-                          {card.org}
-                        </span>
-                      </div>
-                      <span
-                        style={{
-                          backgroundColor: COLORS.emeraldSoft,
-                          color: COLORS.emerald,
-                          fontSize: 11,
-                          fontWeight: 700,
-                          padding: '4px 10px',
-                          borderRadius: 8,
-                        }}
-                      >
-                        ⚑ {card.score}
-                      </span>
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: 15,
-                        fontWeight: 700,
-                        color: COLORS.charcoal,
-                        marginBottom: 8,
-                      }}
-                    >
-                      {card.title}
-                    </div>
-                    <div style={{ fontSize: 12, color: COLORS.slate, marginBottom: 12 }}>
-                      {card.type} • Due {card.deadline}
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11 }}>
-                      <span style={{ color: COLORS.emerald, fontWeight: 600 }}>{card.sourceTag}</span>
-                      <span style={{ color: COLORS.muted }}>Structured Criteria</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </BrowserFrame>
-        </div>
-
-        {/* Floating Elevated Verified Opportunity Card Pop-Out */}
+        {/* Elevated Pop-Out Opportunity Card (exact new Earth-Botanical card design + 93% compass gauge!) */}
         {popOut > 0.01 && (
           <div
             style={{
               position: 'absolute',
               left: '50%',
-              top: '52%',
-              width: 600,
-              transform: `translate(-50%, -50%) scale(${interpolate(popOut, [0, 1], [0.85, 1.18])})`,
+              top: '48%',
+              width: 610,
+              transform: `translate(-50%, -50%) scale(${interpolate(popOut, [0, 1], [0.82, 1.15])})`,
               opacity: interpolate(popOut, [0, 0.25], [0, 1], { extrapolateRight: 'clamp' }),
               backgroundColor: '#ffffff',
-              borderRadius: 22,
-              padding: 26,
-              border: `2px solid ${COLORS.emerald}`,
+              borderRadius: 24,
+              padding: 28,
+              border: `1.5px solid ${COLORS.borderStrong}`,
+              borderTop: `5px solid ${COLORS.indigo}`,
               boxShadow: CARD_SHADOW_ELEVATED,
-              zIndex: 10,
+              zIndex: 20,
             }}
           >
             <div
@@ -394,18 +143,18 @@ export const Scene4Discover: React.FC = () => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                marginBottom: 16,
+                marginBottom: 18,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <div
                   style={{
-                    width: 42,
-                    height: 42,
+                    width: 46,
+                    height: 46,
                     borderRadius: '50%',
-                    backgroundColor: '#00AA13',
+                    backgroundColor: COLORS.emerald,
                     color: '#ffffff',
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
@@ -415,73 +164,116 @@ export const Scene4Discover: React.FC = () => {
                   GT
                 </div>
                 <div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: COLORS.charcoal }}>
+                  <div style={{ fontSize: 17, fontWeight: 700, color: COLORS.charcoal }}>
                     GoTo Financial
                   </div>
-                  <div style={{ fontSize: 12, color: COLORS.emerald, fontWeight: 600 }}>
-                    ✦ AI + OCR Verified Source
+                  <div style={{ fontSize: 13, color: COLORS.slate, fontWeight: 500 }}>
+                    Internship • Hybrid • South Jakarta
                   </div>
                 </div>
               </div>
-              <span
+
+              {/* New Careerku 93% Compass Match Gauge */}
+              <div
                 style={{
-                  backgroundColor: COLORS.emerald,
-                  color: '#ffffff',
-                  fontSize: 13,
-                  fontWeight: 700,
-                  padding: '6px 14px',
-                  borderRadius: 10,
+                  position: 'relative',
+                  width: 62,
+                  height: 62,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                ⚑ High Match 9/10
-              </span>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 16 }}>
-              <div style={{ backgroundColor: COLORS.bgSubtle, borderRadius: 12, padding: '10px 14px' }}>
-                <div style={{ fontSize: 11, color: COLORS.muted }}>Extracted Eligibility</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: COLORS.charcoal }}>
-                  Min GPA 3.2 • Sem 5+
-                </div>
-              </div>
-              <div style={{ backgroundColor: COLORS.bgSubtle, borderRadius: 12, padding: '10px 14px' }}>
-                <div style={{ fontSize: 11, color: COLORS.muted }}>Deadline</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: COLORS.charcoal }}>
-                  15 Dec 2026
-                </div>
+                <svg width="62" height="62" viewBox="0 0 48 48" fill="none">
+                  <path
+                    d="M 26.8 10 A 15.5 15.5 0 1 0 36.8 26.5"
+                    stroke={COLORS.charcoal}
+                    strokeWidth="4.2"
+                    strokeLinecap="round"
+                  />
+                  <polygon points="43,6 35.5,19 29.5,13" fill="#059669" />
+                </svg>
+                <span
+                  style={{
+                    position: 'absolute',
+                    fontSize: 14,
+                    fontWeight: 800,
+                    color: COLORS.charcoal,
+                    letterSpacing: '-0.03em',
+                  }}
+                >
+                  93%
+                </span>
               </div>
             </div>
 
             <div
               style={{
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: 700,
                 color: COLORS.charcoal,
-                marginBottom: 6,
+                marginBottom: 8,
+                letterSpacing: '-0.02em',
               }}
             >
               Software Engineer Intern (Frontend)
             </div>
-            <div style={{ fontSize: 13, color: COLORS.slate, lineHeight: 1.45, marginBottom: 16 }}>
-              Auto-parsed requirements, skills, and deadlines — matched instantly against your
-              student profile.
+            <div style={{ fontSize: 13.5, color: COLORS.slate, lineHeight: 1.5, marginBottom: 18 }}>
+              Build large-scale fintech web interfaces with React, TypeScript, and modern
+              accessibility standards.
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 12, fontWeight: 600, color: COLORS.emerald }}>
-                ✦ Plus: AI Skill Gap Analysis Ready
-              </span>
-              <div
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
+              <span
                 style={{
-                  backgroundColor: COLORS.charcoal,
-                  color: '#ffffff',
-                  padding: '8px 18px',
+                  backgroundColor: COLORS.bgSubtle,
+                  color: COLORS.charcoal,
+                  padding: '6px 14px',
                   borderRadius: 999,
                   fontSize: 12,
                   fontWeight: 600,
                 }}
               >
-                Save / Track
-              </div>
+                5/6 core skills matched
+              </span>
+              <span
+                style={{
+                  backgroundColor: COLORS.emeraldSoft,
+                  color: COLORS.emerald,
+                  padding: '6px 14px',
+                  borderRadius: 999,
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                ✦ AI Analysis Ready
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                borderTop: `1px solid ${COLORS.borderSubtle}`,
+                paddingTop: 14,
+              }}
+            >
+              <span style={{ fontSize: 12.5, fontWeight: 600, color: COLORS.slate }}>
+                Due 15 December 2026
+              </span>
+              <span
+                style={{
+                  backgroundColor: COLORS.emeraldSoft,
+                  color: COLORS.emerald,
+                  padding: '6px 16px',
+                  borderRadius: 999,
+                  fontSize: 12.5,
+                  fontWeight: 700,
+                }}
+              >
+                ✓ Saved to Tracker
+              </span>
             </div>
           </div>
         )}

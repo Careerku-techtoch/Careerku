@@ -1,48 +1,47 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { BrowserFrame } from '../components/BrowserFrame';
 import {
-  CARD_SHADOW_ELEVATED,
-  CARD_SHADOW_SUBTLE,
-  COLORS,
-  EASE_OUT_EXPO,
-  POPPINS_FONT,
-} from '../theme';
+  AbsoluteFill,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { LaptopMockup } from '../components/LaptopMockup';
+import { COLORS, POPPINS_FONT } from '../theme';
 
+/**
+ * Scene 6 (8.5s = 510 frames @ 60fps):
+ * Real updated Careerku AI Analysis UI (`ui-analyze.png`) inside the MacBook Laptop Mockup,
+ * shifted smoothly to the left while 3-line Poppins kinetic copy lands on the right.
+ */
 export const Scene5Analyze: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Slide browser smoothly from center to left half
+  // Slide laptop cleanly from center to left half
   const slideLeft = spring({
     frame: frame - 4,
     fps,
-    config: { damping: 16, stiffness: 110 },
+    config: { damping: 16, stiffness: 105 },
   });
 
-  const browserX = interpolate(slideLeft, [0, 1], [0, -330]);
-  const browserScale = interpolate(slideLeft, [0, 1], [1.0, 0.84]);
+  const laptopX = interpolate(slideLeft, [0, 1], [0, -330]);
+  const laptopScale = interpolate(slideLeft, [0, 1], [1.0, 0.85]);
 
-  // Animated 92% progress bar (10.0s = 600f scene)
-  const scoreWidth = interpolate(frame, [38, 120], [0, 92], {
+  // Subtle slow zoom on the real AI Analysis UI inside the screen
+  const screenZoom = interpolate(frame, [40, 480], [1.0, 1.06], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
-    easing: EASE_OUT_EXPO,
   });
 
-  // Pop-out Detected Skill Gap card slightly
-  const gapPop = spring({
-    frame: frame - 165,
-    fps,
-    config: { damping: 14, stiffness: 135 },
-  });
+  // Right-side stacked Poppins kinetic lines
+  const line1 = spring({ frame: frame - 52, fps, config: { damping: 16, stiffness: 130 } });
+  const line2 = spring({ frame: frame - 128, fps, config: { damping: 16, stiffness: 130 } });
+  const line3 = spring({ frame: frame - 204, fps, config: { damping: 16, stiffness: 130 } });
 
-  // 3-line stacked kinetic copy on the right (comfortably paced across 10s)
-  const line1 = spring({ frame: frame - 70, fps, config: { damping: 16, stiffness: 130 } });
-  const line2 = spring({ frame: frame - 160, fps, config: { damping: 16, stiffness: 130 } });
-  const line3 = spring({ frame: frame - 250, fps, config: { damping: 16, stiffness: 130 } });
-
-  const exitFade = interpolate(frame, [545, 570], [1, 0], {
+  const exitFade = interpolate(frame, [486, 510], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -57,289 +56,40 @@ export const Scene5Analyze: React.FC = () => {
         opacity: exitFade,
       }}
     >
-      {/* Left: Browser showing AnalyzePage */}
+      {/* Left: Realistic MacBook Laptop displaying Real AI Analysis UI */}
       <div
         style={{
-          transform: `translateX(${browserX}px) scale(${browserScale})`,
+          transform: `translateX(${laptopX}px) scale(${laptopScale})`,
           transformOrigin: 'center center',
         }}
       >
-        <BrowserFrame url="careerku.app/analyze" activeNav="analyze" width={1180} height={780}>
-          <div
+        <LaptopMockup screenWidth={1088} screenHeight={680}>
+          <Img
+            src={staticFile('ui-analyze.png')}
             style={{
-              backgroundColor: COLORS.bgCream,
-              borderRadius: 24,
-              padding: 24,
+              width: '100%',
               height: '100%',
-              border: `1px solid ${COLORS.borderSubtle}`,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 16,
+              objectFit: 'cover',
+              objectPosition: 'top center',
+              transform: `scale(${screenZoom})`,
+              transformOrigin: '60% 65%',
             }}
-          >
-            {/* Readiness Banner */}
-            <div
-              style={{
-                backgroundColor: '#ffffff',
-                borderRadius: 18,
-                padding: 20,
-                border: `1px solid ${COLORS.borderSubtle}`,
-                boxShadow: CARD_SHADOW_SUBTLE,
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  marginBottom: 14,
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 14,
-                      backgroundColor: '#00AA13',
-                      color: '#ffffff',
-                      fontSize: 14,
-                      fontWeight: 700,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    GT
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 600, color: COLORS.slate }}>
-                      GoTo Financial • South Jakarta
-                    </div>
-                    <div style={{ fontSize: 18, fontWeight: 700, color: COLORS.charcoal }}>
-                      Software Engineer Intern (Frontend)
-                    </div>
-                  </div>
-                </div>
-                <div
-                  style={{
-                    backgroundColor: COLORS.emeraldSoft,
-                    color: COLORS.emerald,
-                    padding: '6px 14px',
-                    borderRadius: 10,
-                    fontSize: 13,
-                    fontWeight: 700,
-                  }}
-                >
-                  ⚑ High Match {Math.round(scoreWidth)}%
-                </div>
-              </div>
-
-              {/* Readiness Bar */}
-              <div
-                style={{
-                  backgroundColor: COLORS.bgSubtle,
-                  borderRadius: 14,
-                  padding: 14,
-                  marginBottom: 14,
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: COLORS.charcoal,
-                    marginBottom: 8,
-                  }}
-                >
-                  <span>Readiness &amp; Qualification Suitability Score</span>
-                  <span>{Math.round(scoreWidth)}%</span>
-                </div>
-                <div
-                  style={{
-                    height: 10,
-                    backgroundColor: '#ffffff',
-                    borderRadius: 999,
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${scoreWidth}%`,
-                      height: '100%',
-                      backgroundColor: COLORS.emeraldBright,
-                      borderRadius: 999,
-                    }}
-                  />
-                </div>
-              </div>
-
-              {/* Rule Checks */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
-                {[
-                  { label: 'GPA Requirement', val: '3.62 / 3.20' },
-                  { label: 'Semester Range', val: 'Sem 5 / 5–8' },
-                  { label: 'Major Alignment', val: 'Computer Science' },
-                ].map((r) => (
-                  <div
-                    key={r.label}
-                    style={{
-                      border: `1px solid ${COLORS.borderSubtle}`,
-                      borderRadius: 12,
-                      padding: '10px 12px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                    }}
-                  >
-                    <span style={{ color: COLORS.emeraldBright, fontSize: 15, fontWeight: 800 }}>
-                      ✓
-                    </span>
-                    <div>
-                      <div style={{ fontSize: 11, color: COLORS.muted }}>{r.label}</div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: COLORS.charcoal }}>
-                        {r.val}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Matched Skills & Detected Skill Gaps Row */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-              <div
-                style={{
-                  backgroundColor: '#ffffff',
-                  borderRadius: 18,
-                  padding: 18,
-                  border: `1px solid ${COLORS.borderSubtle}`,
-                  boxShadow: CARD_SHADOW_SUBTLE,
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    marginBottom: 12,
-                    fontSize: 14,
-                    fontWeight: 700,
-                    color: COLORS.charcoal,
-                  }}
-                >
-                  <span>✓ Matched Skills</span>
-                  <span style={{ color: COLORS.emerald }}>5</span>
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {['React', 'TypeScript', 'Tailwind CSS', 'REST API', 'Git'].map((s) => (
-                    <span
-                      key={s}
-                      style={{
-                        backgroundColor: COLORS.emeraldSoft,
-                        color: COLORS.emerald,
-                        fontSize: 12,
-                        fontWeight: 600,
-                        padding: '5px 12px',
-                        borderRadius: 999,
-                      }}
-                    >
-                      ✓ {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Highlighted AI Skill Gaps Card (pops forward subtly) */}
-              <div
-                style={{
-                  backgroundColor: '#ffffff',
-                  borderRadius: 18,
-                  padding: 18,
-                  border: `2px solid ${gapPop > 0.2 ? COLORS.emerald : COLORS.borderSubtle}`,
-                  boxShadow: gapPop > 0.2 ? CARD_SHADOW_ELEVATED : CARD_SHADOW_SUBTLE,
-                  transform: `scale(${interpolate(gapPop, [0, 1], [1, 1.04])})`,
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    marginBottom: 12,
-                    fontSize: 14,
-                    fontWeight: 700,
-                    color: COLORS.charcoal,
-                  }}
-                >
-                  <span>✦ AI Detected Skill Gaps</span>
-                  <span style={{ color: COLORS.rose }}>2</span>
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-                  {['Testing (Vitest/Jest) +', 'CI/CD Basics +'].map((s) => (
-                    <span
-                      key={s}
-                      style={{
-                        backgroundColor: COLORS.roseSoft,
-                        color: COLORS.rose,
-                        fontSize: 12,
-                        fontWeight: 600,
-                        padding: '5px 12px',
-                        borderRadius: 999,
-                      }}
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <div
-                  style={{
-                    backgroundColor: COLORS.bgSubtle,
-                    borderRadius: 10,
-                    padding: '8px 12px',
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: COLORS.midnight,
-                  }}
-                >
-                  💡 AI Sprint Idea: Add Vitest unit tests to your Campus Portal repo
-                </div>
-              </div>
-            </div>
-          </div>
-        </BrowserFrame>
+          />
+        </LaptopMockup>
       </div>
 
-      {/* Right Side: Plus-Plus Feature Pill + 3-Line Kinetic Copy (Poppins) */}
+      {/* Right Side: Clean 3-Line Kinetic Copy (Poppins) */}
       <div
         style={{
           position: 'absolute',
-          right: 85,
-          width: 670,
+          right: 78,
+          width: 655,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
           gap: 14,
         }}
       >
-        <div
-          style={{
-            opacity: line1,
-            transform: `translateY(${interpolate(line1, [0, 1], [18, 0])}px)`,
-            backgroundColor: COLORS.emeraldSoft,
-            color: COLORS.emerald,
-            padding: '8px 18px',
-            borderRadius: 999,
-            fontSize: 16,
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            marginBottom: 4,
-          }}
-        >
-          ✦ Plus • Built-In AI Coach
-        </div>
-
         <div
           style={{
             opacity: line1,
