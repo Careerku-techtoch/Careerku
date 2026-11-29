@@ -507,7 +507,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
   - Tampilkan **gap per peluang**, bukan saran generik. `curatedGuidance.portfolioIdeas` boleh muncul sebagai "Curated idea" di dalam task terkait skill-nya.
 - **Acceptance:** golden path E2E (Bagian 9) berjalan; tidak ada `%`; tidak ada `.match.`; memilih peluang lain menghasilkan penilaian terpisah.
 
-### [ ] T-430 `ProfilePage`  `P0 · B · L · dep: T-230, T-303`
+### [x] T-430 `ProfilePage`  `P0 · B · L · dep: T-230, T-303`
 - **Files:** `pages/ProfilePage.tsx`.
 - **Do:**
   - GPA/semester **boleh kosong** → simpan `null` (perbaiki `Number(gpa) || 0` dan `Math.max(1, …|| 1)` ~79–88). Validasi: GPA 0–4, semester 1–14 jika diisi.
