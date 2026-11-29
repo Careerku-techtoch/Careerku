@@ -50,9 +50,9 @@ const NEXT_STEP_ITEMS = [
 ] as const;
 
 /**
- * Scene 8 (14.0s = 840 frames @ 60fps):
- *  - 0:00–0:09.5 (0..570f): Honest Progress & Next Steps ("Completed" vs "Next Steps")
- *  - 0:09.5–0:14.0 (570..840f): Warm Earth-Botanical Aurora Wipe Outro ("One Hub. Every Opportunity.")
+ * Scene 8 (16.0s = 960 frames @ 60fps):
+ *  - 0:00–0:11.4 (0..685f): Honest Progress & Next Steps ("Completed" vs "To Be Developed")
+ *  - 0:11.4–0:16.0 (685..960f): Warm Earth-Botanical Aurora Wipe Outro ("One Hub. Every Opportunity.")
  */
 export const Scene7ProgressOutro: React.FC = () => {
   const frame = useCurrentFrame();
@@ -81,8 +81,8 @@ export const Scene7ProgressOutro: React.FC = () => {
     config: { damping: 16, stiffness: 115 },
   });
 
-  // Warm Earth-Botanical Aurora Wipe Outro starts at frame 565 (9.42s)
-  const wipeProgress = interpolate(frame, [565, 613], [0, 1], {
+  // Warm Earth-Botanical Aurora Wipe Outro starts at frame 685 (11.42s)
+  const wipeProgress = interpolate(frame, [685, 733], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: EASE_IN_OUT_SMOOTH,
@@ -91,7 +91,7 @@ export const Scene7ProgressOutro: React.FC = () => {
   const wipeX = interpolate(wipeProgress, [0, 1], [1920, 0]);
 
   const outroContent = spring({
-    frame: frame - 606,
+    frame: frame - 726,
     fps,
     config: { damping: 15, stiffness: 120 },
   });

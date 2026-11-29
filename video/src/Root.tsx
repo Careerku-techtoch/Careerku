@@ -9,7 +9,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="CareerkuExplainer"
         component={CareerkuExplainer}
-        durationInFrames={4755}
+        durationInFrames={4875}
         fps={60}
         width={1920}
         height={1080}

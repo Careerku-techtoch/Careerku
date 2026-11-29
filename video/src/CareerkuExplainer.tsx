@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Sequence } from 'remotion';
+import { AudioTrack } from './components/AudioTrack';
 import { Scene0TeamIntro } from './scenes/Scene0TeamIntro';
 import { Scene1Intro } from './scenes/Scene1Intro';
 import { Scene2Hook } from './scenes/Scene2Hook';
@@ -12,8 +13,8 @@ import { Scene6TrackerOutro } from './scenes/Scene6TrackerOutro';
 import { Scene7ProgressOutro } from './scenes/Scene7ProgressOutro';
 
 /**
- * Version 1 — Total Duration: 79.25 seconds (4755 frames @ 60fps)
- * - 0:00.0–0:05.5  (330f) : Opening — "The Techtoch Team" 2x2 Real Studio Portraits
+ * Version 1 — Total Duration: 81.25 seconds (4875 frames @ 60fps)
+ * - 0:00.0–0:05.5  (330f) : Opening — "The Techtoch Team" + Smarter Campus and Learning
  * - 0:05.5–0:13.0  (450f) : Hook — Confused Students in Illustrated Campus Lounge
  * - 0:13.0–0:22.0  (540f) : Extended Problem — 16-Card Notification Pileup + Eligibility Doubt
  * - 0:22.0–0:24.75 (165f) : MID-VIDEO BRAND REVEAL — Careerku on Warm Earth-Botanical Aurora
@@ -22,11 +23,14 @@ import { Scene7ProgressOutro } from './scenes/Scene7ProgressOutro';
  * - 0:41.25–0:50.25 (540f): Real Discover UI on 3D MacBook + Pop-Out 93% Match Card
  * - 0:50.25–0:58.75 (510f): Real AI Analysis UI on 3D MacBook + Clean 3-Line Copy
  * - 0:58.75–1:05.25 (390f): Real Tracker & Unified Dashboard on 3D MacBook
- * - 1:05.25–1:19.25 (840f): Honest Progress & Next Steps (Completed vs To Be Developed) + Aurora Outro Wipe
+ * - 1:05.25–1:21.25 (960f): Honest Progress & Next Steps (Completed vs To Be Developed) + Aurora Outro Wipe
+ * + Clear Audio: Breathable Andrew VO + Warm Earth-Botanical Studio BGM with smooth auto-ducking
  */
 export const CareerkuExplainer: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#d3e1d7' }}>
+      <AudioTrack />
+
       <Sequence from={0} durationInFrames={330}>
         <Scene0TeamIntro />
       </Sequence>
@@ -63,7 +67,7 @@ export const CareerkuExplainer: React.FC = () => {
         <Scene6TrackerOutro />
       </Sequence>
 
-      <Sequence from={3915} durationInFrames={840}>
+      <Sequence from={3915} durationInFrames={960}>
         <Scene7ProgressOutro />
       </Sequence>
     </AbsoluteFill>
