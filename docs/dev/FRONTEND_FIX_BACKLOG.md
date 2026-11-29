@@ -350,7 +350,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 
 ## 4. Task — Fase 1: Domain (pure TypeScript)
 
-### [ ] T-100 Tipe domain  `P0 · A · S · dep: T-002`
+### [x] T-100 Tipe domain  `P0 · A · S · dep: T-002`
 - **Do:** buat `src/domain/types.ts` persis dari Bagian 2.1. Jangan mengubah `src/types/index.ts` dulu (tipe lama hidup berdampingan sampai T-230).
 - **Acceptance:** `tsc -b` lulus; tidak ada impor React di `src/domain/`.
 
