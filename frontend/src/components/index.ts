@@ -10,6 +10,8 @@ export {
   PortfolioSprintGlyph,
   SkillGapGlyph,
 } from './DashboardIcons'
+export { EvidenceForm } from './assessment/EvidenceForm'
+export { EvidenceList } from './assessment/EvidenceList'
 export { FolderTabs, type FolderTabItem } from './FolderTabs'
 export { OpportunityCard } from './OpportunityCard'
 export { OpportunityDetailDrawer } from './OpportunityDetailDrawer'

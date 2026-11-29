@@ -444,7 +444,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do:** daftar `RequirementResult` dikelompokkan per `dimension`; tiap baris: `label`, badge, `reason`, penanda "Preferred", penanda "Needs verification" (bila `needsVerification`), dan `sourceText` (dapat dibuka/tutup) bila ada.
 - **Acceptance:** `reason` selalu tampil; baris tanpa `reason` tidak mungkin (tipe mewajibkan).
 
-### [ ] T-303 `EvidenceForm` dan `EvidenceList`  `P0 · B · M · dep: T-100`
+### [x] T-303 `EvidenceForm` dan `EvidenceList`  `P0 · B · M · dep: T-100`
 - **Do:** form: type, title, description, url (opsional, validasi http(s)), skills (multi-input chip; boleh diprefill dengan satu skill dari task). Daftar bukti dengan badge "Has public link" / "No link" dan tombol hapus.
 - **Acceptance:** url tidak valid ditolak dengan pesan; `coursework` menampilkan catatan "Coursework alone counts as partial support".
 
