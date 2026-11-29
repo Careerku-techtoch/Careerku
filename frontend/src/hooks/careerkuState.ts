@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isActiveCategory } from '@/config/scope'
 import { assessOpportunity } from '@/domain/assessment'
 import {
   actionPlanSchema,
@@ -28,6 +29,16 @@ const SNAPSHOTS_KEY = 'careerku_snapshots_v1'
 const THEME_KEY = 'careerku_theme_v1'
 
 const customOpportunitiesSchema = z.array(opportunitySchema)
+const storedCategorySchema = z.object({ category: z.string() })
+const storedCustomOpportunitiesSchema = z.preprocess((value) => {
+  if (!Array.isArray(value)) return value
+
+  // Discard inactive records before validating the remaining persisted opportunities.
+  return value.filter((item: unknown) => {
+    const result = storedCategorySchema.safeParse(item)
+    return !result.success || isActiveCategory(result.data.category)
+  })
+}, customOpportunitiesSchema)
 const plansSchema = z.record(z.string(), actionPlanSchema)
 const snapshotsSchema = z.array(assessmentSnapshotSchema)
 const themeSchema = z.enum(['light', 'dark'])
@@ -66,7 +77,7 @@ function createDefaults(assessedAt: Date): CareerkuState {
 function loadState(sampleOpportunities: Opportunity[], assessedAt: Date): CareerkuState {
   const defaults = createDefaults(assessedAt)
   const opportunityIds = new Set(sampleOpportunities.map(({ id }) => id))
-  const customOpportunities = loadJson(CUSTOM_OPPORTUNITIES_KEY, customOpportunitiesSchema, [])
+  const customOpportunities = loadJson(CUSTOM_OPPORTUNITIES_KEY, storedCustomOpportunitiesSchema, [])
     .filter(({ id }) => {
       if (opportunityIds.has(id)) return false
       opportunityIds.add(id)
@@ -128,6 +139,7 @@ export function createCareerkuState({
 }: { now?: () => Date; createId?: () => string } = {}) {
   const initializedAt = now()
   const sampleOpportunities = createSampleOpportunities(initializedAt)
+    .filter(({ category }) => isActiveCategory(category))
   let state = loadState(sampleOpportunities, initializedAt)
   const listeners = new Set<() => void>()
 
@@ -197,6 +209,8 @@ export function createCareerkuState({
   }
 
   function addExtractedOpportunity(draft: Omit<Opportunity, 'id'>): Opportunity {
+    if (!isActiveCategory(draft.category)) throw new Error('Opportunity category is not active.')
+
     const opportunity = opportunitySchema.parse({ ...draft, id: `custom-${createId()}` })
     publish({ ...state, customOpportunities: [...state.customOpportunities, opportunity] })
     return opportunity

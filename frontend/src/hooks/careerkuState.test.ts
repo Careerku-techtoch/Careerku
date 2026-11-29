@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ZodError } from 'zod'
+import { ACTIVE_CATEGORIES, isActiveCategory } from '@/config/scope'
 import { deriveActionTasks } from '@/domain/actions'
 import type { Opportunity } from '@/domain/types'
 import { SAMPLE_STUDENT_PROFILE } from '@/services/sampleData'
@@ -55,6 +57,72 @@ function addFixtureOpportunity(store: Store): Opportunity {
 
 afterEach(() => {
   vi.unstubAllGlobals()
+})
+
+describe('opportunity scope', () => {
+  it('enables internships and exposes both sample and custom internship assessments', () => {
+    installStorage()
+    const store = createStore()
+    const custom = addFixtureOpportunity(store)
+
+    expect(ACTIVE_CATEGORIES).toEqual(['internship'])
+    expect(isActiveCategory('internship')).toBe(true)
+    expect(isActiveCategory('competition')).toBe(false)
+    expect(isActiveCategory('scholarship')).toBe(false)
+    expect(store.sampleOpportunities).toHaveLength(4)
+    expect([...store.sampleOpportunities, custom].every(({ category }) => isActiveCategory(category)))
+      .toBe(true)
+    expect(store.getState().customOpportunities).toEqual([custom])
+    expect(assess(store)[custom.id].opportunityId).toBe(custom.id)
+  })
+
+  it('hydrates valid internships alongside inactive records without exposing the inactive records', () => {
+    const { entries, storage } = installStorage()
+    const custom = addFixtureOpportunity(createStore())
+    const inactive = [
+      { ...custom, id: 'inactive-competition', category: 'competition' },
+      { ...custom, id: 'inactive-scholarship', category: 'scholarship' },
+    ]
+    entries.set(CUSTOM_OPPORTUNITIES_KEY, JSON.stringify([inactive[0], custom, inactive[1]]))
+    storage.setItem.mockClear()
+
+    const store = createStore()
+    expect(store.getState().customOpportunities).toEqual([custom])
+    expect(Object.keys(assess(store))).toEqual([...store.sampleOpportunities.map(({ id }) => id), custom.id])
+    for (const { id } of inactive) {
+      store.selectOpportunity(id)
+      store.startPlan(id)
+      expect(store.getState().selectedOpportunityId).toBeNull()
+      expect(store.getState().plans).not.toHaveProperty(id)
+    }
+    expect(storage.setItem).not.toHaveBeenCalled()
+  })
+
+  it.each(['competition', 'scholarship'])('rejects a custom %s before changing state or storage', (category) => {
+    const { storage } = installStorage()
+    const store = createStore()
+    const { id: _sampleId, ...draft } = store.sampleOpportunities[0]
+    const initial = store.getState()
+    Reflect.set(draft, 'category', category)
+
+    expect(() => store.addExtractedOpportunity(draft)).toThrow('Opportunity category is not active.')
+    expect(store.getState()).toBe(initial)
+    expect(storage.setItem).not.toHaveBeenCalled()
+  })
+
+  it('still validates the full shape of active opportunities on load and add', () => {
+    const { storage } = installStorage({
+      [CUSTOM_OPPORTUNITIES_KEY]: JSON.stringify([{ category: 'internship', title: 'Incomplete' }]),
+    })
+    const store = createStore()
+    const { id: _sampleId, ...draft } = store.sampleOpportunities[0]
+    Reflect.set(draft, 'title', null)
+
+    expect(store.getState().customOpportunities).toEqual([])
+    expect(() => store.addExtractedOpportunity(draft)).toThrow(ZodError)
+    expect(store.getState().customOpportunities).toEqual([])
+    expect(storage.setItem).not.toHaveBeenCalled()
+  })
 })
 
 describe('assessment and profile changes', () => {
