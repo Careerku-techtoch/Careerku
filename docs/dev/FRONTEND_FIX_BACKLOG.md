@@ -493,7 +493,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do (Drawer):** ganti `MatchBadge` (~22, 93), `readinessSummary` (~96), `ruleChecks` (~164+), daftar skill matched/missing (~197–240) dengan `RequirementList`; ganti teks "Verified …" (~130) dengan `DataOriginBadge`; hapus "Required Documents" (~244+) dan tombol Track (~265–302). CTA utama: "Open assessment" → `navigate('/analyze?opportunity=<id>')` dan menutup drawer. Tampilkan `sourceUrl` bila ada.
 - **Acceptance:** tidak ada `.match.`; drawer dapat ditutup dengan Escape dan tombol tutup; tautan sumber terbuka di tab baru dengan `rel="noopener noreferrer"`.
 
-### [ ] T-420 `AnalyzePage` (halaman Assessment)  `P0 · B · L · dep: T-230, T-301–T-306`
+### [x] T-420 `AnalyzePage` (halaman Assessment)  `P0 · B · L · dep: T-230, T-301–T-306`
 - **Files:** `pages/AnalyzePage.tsx` (tulis ulang; versi lama → `_deferred/AnalyzePage.legacy.tsx`).
 - **Do:** tetap opportunity-centered lewat `?opportunity=<id>` (pola `useSearchParams` yang sudah ada). Susunan:
   1. Header: judul "Assessment", pemilih peluang (daftar semua opportunity aktif), `DataOriginBadge`, tautan sumber.
