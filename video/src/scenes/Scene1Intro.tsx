@@ -7,7 +7,8 @@ import { COLORS, EASE_OUT_EXPO, POPPINS_FONT } from '../theme';
 /**
  * Mid-Video Hero Brand Reveal (2.75s = 165 frames @ 60fps):
  * Positioned right in the MIDDLE of Versi 1 (after the Problem arc, right before the AI Scraper & Laptop Demo)
- * on a dramatic Deep Forest Emerald -> Midnight Navy spotlight backdrop.
+ * on a fresh Warm Earth-Botanical Aurora backdrop with the original Forest Emerald compass mark
+ * and clean Poppins Medium Title Case tagline (matching "More Than Just Listings.").
  */
 export const Scene1Intro: React.FC = () => {
   const frame = useCurrentFrame();
@@ -46,7 +47,7 @@ export const Scene1Intro: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  const taglineY = interpolate(frame, [52, 70], [14, 0], {
+  const taglineY = interpolate(frame, [52, 70], [16, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: EASE_OUT_EXPO,
@@ -59,13 +60,13 @@ export const Scene1Intro: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ fontFamily: POPPINS_FONT, opacity: enterOpacity * exitOpacity }}>
-      <StudioBackdrop variant="emerald-dark">
+      <StudioBackdrop variant="aurora-light">
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 20,
+            gap: 22,
           }}
         >
           <div
@@ -77,8 +78,7 @@ export const Scene1Intro: React.FC = () => {
             }}
           >
             <CareerkuBrandMark
-              size={104}
-              inverted
+              size={108}
               arcProgress={arcProgress}
               sparkleStartFrame={24}
               frame={frame}
@@ -87,9 +87,9 @@ export const Scene1Intro: React.FC = () => {
               style={{
                 opacity: wordmarkOpacity,
                 transform: `translateX(${wordmarkX}px)`,
-                fontSize: 82,
+                fontSize: 86,
                 fontWeight: 700,
-                color: '#ffffff',
+                color: COLORS.emeraldDeep,
                 letterSpacing: '-0.03em',
                 lineHeight: 1,
               }}
@@ -102,11 +102,11 @@ export const Scene1Intro: React.FC = () => {
             style={{
               opacity: taglineOpacity,
               transform: `translateY(${taglineY}px)`,
-              fontSize: 23,
-              fontWeight: 600,
-              color: COLORS.emeraldLogoLight,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
+              fontSize: 34,
+              fontWeight: 500,
+              color: COLORS.slate,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.15,
             }}
           >
             AI Opportunity Hub for Students

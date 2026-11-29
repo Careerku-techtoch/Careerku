@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { COLORS } from '../theme';
 
 interface StudioBackdropProps {
-  variant?: 'sage' | 'campus' | 'emerald-dark';
+  variant?: 'sage' | 'campus' | 'emerald-dark' | 'aurora-light';
   children?: React.ReactNode;
 }
 
@@ -11,7 +11,8 @@ interface StudioBackdropProps {
  * Rich, non-white motion backgrounds for Careerku Versi 1:
  * - 'campus': Softly blurred 2D flat-illustrated sunlit university library / campus hall (for Confused Students scene)
  * - 'sage': Textured earth-botanical eucalyptus/sage studio gradient + subtle dot grid + drifting bokeh orbs (for Laptop & UI scenes)
- * - 'emerald-dark': Dramatic deep forest-emerald & midnight radial spotlight (for Mid-Video Careerku Brand Reveal)
+ * - 'aurora-light': Warm, luminous earth-botanical cream-sage-mint aurora mesh + subtle compass rings (for Mid-Video Careerku Brand Reveal)
+ * - 'emerald-dark': Dramatic deep forest-emerald & midnight radial spotlight
  */
 export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
   variant = 'sage',
@@ -20,6 +21,113 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
   const frame = useCurrentFrame();
   const driftA = Math.sin(frame * 0.015) * 32;
   const driftB = Math.cos(frame * 0.012) * 28;
+
+  if (variant === 'aurora-light') {
+    return (
+      <AbsoluteFill
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 44%, #f7f9f2 0%, #e6efe8 52%, #d0e2d7 100%)',
+          justifyContent: 'center',
+          alignItems: 'center',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Warm Luminous Aurora Color Mesh Orbs */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '8%',
+            top: '-14%',
+            width: 760,
+            height: 760,
+            borderRadius: '50%',
+            background:
+              'radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(52, 211, 153, 0) 68%)',
+            transform: `translate(${driftA}px, ${driftB}px)`,
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            right: '6%',
+            bottom: '-18%',
+            width: 840,
+            height: 840,
+            borderRadius: '50%',
+            background:
+              'radial-gradient(circle, rgba(30, 86, 64, 0.16) 0%, rgba(30, 86, 64, 0) 68%)',
+            transform: `translate(${-driftA}px, ${-driftB}px)`,
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: '26%',
+            bottom: '-22%',
+            width: 660,
+            height: 660,
+            borderRadius: '50%',
+            background:
+              'radial-gradient(circle, rgba(168, 127, 57, 0.14) 0%, rgba(168, 127, 57, 0) 68%)',
+            transform: `translate(${driftB * 0.8}px, ${driftA * 0.5}px)`,
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            right: '22%',
+            top: '-10%',
+            width: 580,
+            height: 580,
+            borderRadius: '50%',
+            background:
+              'radial-gradient(circle, rgba(60, 105, 120, 0.14) 0%, rgba(60, 105, 120, 0) 68%)',
+            transform: `translate(${-driftB * 0.7}px, ${driftA * 0.6}px)`,
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Delicate Botanical Compass Rings */}
+        <svg
+          width="1920"
+          height="1080"
+          viewBox="0 0 1920 1080"
+          style={{ position: 'absolute', inset: 0, opacity: 0.14, pointerEvents: 'none' }}
+        >
+          {[220, 370, 540, 730].map((r, i) => (
+            <circle
+              key={r}
+              cx="960"
+              cy="540"
+              r={r}
+              fill="none"
+              stroke={COLORS.emerald}
+              strokeWidth={i === 0 ? '1.6' : '1.2'}
+              strokeDasharray={i === 1 ? '6 10' : undefined}
+            />
+          ))}
+        </svg>
+
+        {/* Subtle Architectural Dot Grid */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: `radial-gradient(${COLORS.emerald}1e 1.4px, transparent 1.4px)`,
+            backgroundSize: '36px 36px',
+            opacity: 0.45,
+            pointerEvents: 'none',
+          }}
+        />
+
+        {children}
+      </AbsoluteFill>
+    );
+  }
 
   if (variant === 'emerald-dark') {
     return (

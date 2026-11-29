@@ -96,7 +96,7 @@ export const Scene0TeamIntro: React.FC = () => {
             transform: `scale(${exitScale})`,
           }}
         >
-          {/* Centered "The Team" Title */}
+          {/* Centered "The Techtoch Team" Title */}
           <div
             style={{
               display: 'flex',
@@ -120,7 +120,8 @@ export const Scene0TeamIntro: React.FC = () => {
               }}
             >
               <span style={{ fontWeight: 400, color: COLORS.slate }}>The</span>
-              <span style={{ fontWeight: 800, color: COLORS.emeraldDeep }}>Team</span>
+              <span style={{ fontWeight: 800, color: COLORS.emeraldDeep }}>Techtoch</span>
+              <span style={{ fontWeight: 400, color: COLORS.slate }}>Team</span>
             </div>
             {/* Minimal botanical divider bar */}
             <div
