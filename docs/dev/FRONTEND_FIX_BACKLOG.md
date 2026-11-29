@@ -431,7 +431,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 
 Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, status **tidak hanya warna** (selalu ada teks + ikon), memakai CSS variables yang ada.
 
-### [ ] T-300 `RequirementStatusBadge`  `P0 · B · S · dep: T-100`
+### [x] T-300 `RequirementStatusBadge`  `P0 · B · S · dep: T-100`
 - **Files:** `components/assessment/RequirementStatusBadge.tsx`.
 - **Do:** props `{ status: RequirementStatus }`; label sesuai `LLM_CONTEXT.md` Bagian 5; warna dari `--status-success|warning|danger` dan netral untuk `unable_to_assess`/`not_stated`.
 - **Acceptance:** semua 7 status terender dengan label teks yang benar.
