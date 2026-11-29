@@ -48,14 +48,14 @@ export function AssessmentSummary({ summary }: { summary: AssessmentSummaryData 
           key={title}
           className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-[var(--text-primary)]"
         >
-          <h3 className="flex items-center gap-2 text-sm font-semibold">
+          <h3 className="flex items-center gap-2 text-sm font-bold">
             <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--text-secondary)]" />
             {title}
           </h3>
           {total === 0 ? (
             <p className="mt-3 text-sm text-[var(--text-secondary)]">{emptyLabel}</p>
           ) : (
-            <dl className="mt-3 space-y-2 text-sm">
+            <dl className="mt-3 space-y-2 text-xs">
               {metrics.map(({ label, count }) => (
                 <div key={label} className="flex items-baseline justify-between gap-3">
                   <dt className="text-[var(--text-secondary)]">{label}</dt>

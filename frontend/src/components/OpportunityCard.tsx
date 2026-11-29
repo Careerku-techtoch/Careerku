@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react'
+import { ArrowUpRight, MapPin } from 'lucide-react'
 import type { AssessmentResult, Opportunity } from '@/domain/types'
 import { formatDate, getDaysUntilDeadline } from '@/utils/format'
 import { AssessmentChips } from './assessment/AssessmentChips'
@@ -14,24 +14,28 @@ interface OpportunityCardProps {
 export function OpportunityCard({ opportunity, assessment, supportedCount, onViewDetails }: OpportunityCardProps) {
   const { id, orgAccent, orgInitials, organization, location, workMode, title, summary, deadline } = opportunity
   const assessmentSummary = assessment?.opportunityId === id ? assessment.summary : undefined
+  const assessmentHref = `/analyze?${new URLSearchParams({ opportunity: id })}`
   const daysLeft = deadline ? getDaysUntilDeadline(deadline) : null
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] transition-colors hover:border-[var(--border-strong)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] transition-all hover:border-[var(--border-strong)] hover:shadow-sm motion-safe:hover:-translate-y-0.5">
       <div className="h-[3px] w-full shrink-0 bg-[var(--cat-internship)]" />
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-            style={{ backgroundColor: orgAccent }}
-          >
-            {orgInitials}
-          </span>
-          <div className="min-w-0">
-            <p className="wrap-break-word text-xs font-semibold text-[var(--text-primary)]">{organization}</p>
-            <p className="text-xs text-[var(--text-secondary)]">{workMode ? `Internship · ${workMode}` : 'Internship'}</p>
+        <div className="flex min-h-[42px] min-w-0 flex-wrap items-center justify-between gap-2.5">
+          <div className="flex min-w-0 flex-[1_1_9rem] items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+              style={{ backgroundColor: orgAccent }}
+            >
+              {orgInitials}
+            </span>
+            <div className="min-w-0">
+              <p className="wrap-break-word text-xs font-semibold text-[var(--text-primary)]">{organization}</p>
+              <p className="text-xs text-[var(--text-secondary)]">{workMode ? `Internship · ${workMode}` : 'Internship'}</p>
+            </div>
           </div>
+          <DataOriginBadge origin={opportunity.origin} extractedAt={opportunity.extractedAt} sourceUrl={opportunity.sourceUrl} />
         </div>
 
         <h3 className="mt-3 wrap-break-word text-base font-bold leading-snug text-[var(--text-primary)]">
@@ -45,15 +49,14 @@ export function OpportunityCard({ opportunity, assessment, supportedCount, onVie
         </h3>
         {summary && <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">{summary}</p>}
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <DataOriginBadge origin={opportunity.origin} extractedAt={opportunity.extractedAt} sourceUrl={opportunity.sourceUrl} />
-          {location && (
+        {location && (
+          <div className="mt-4">
             <span className="inline-flex min-w-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs text-[var(--text-secondary)]">
               <MapPin aria-hidden="true" className="size-3 shrink-0" />
               <span className="wrap-break-word">{location}</span>
             </span>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="mt-3 mb-4 flex-1 space-y-2">
           {assessmentSummary ? <AssessmentChips summary={assessmentSummary} /> : (
@@ -79,13 +82,22 @@ export function OpportunityCard({ opportunity, assessment, supportedCount, onVie
               )
             )}
           </p>
-          <button
-            type="button"
-            onClick={() => onViewDetails(id)}
-            className="careerku-btn-secondary w-full cursor-pointer rounded-full py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
-          >
-            View details
-          </button>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => onViewDetails(id)}
+              className="careerku-btn-secondary cursor-pointer rounded-full px-2 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
+            >
+              View details
+            </button>
+            <a
+              href={assessmentHref}
+              className="careerku-btn-primary inline-flex items-center justify-center gap-1 rounded-full px-2 py-2 text-center text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
+            >
+              Assessment
+              <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+            </a>
+          </div>
         </div>
       </div>
     </article>

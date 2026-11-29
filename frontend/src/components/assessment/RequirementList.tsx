@@ -40,7 +40,7 @@ export function RequirementList({ requirements, results }: RequirementListProps)
                 return (
                   <li
                     key={result.requirementId}
-                    className="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 sm:p-4"
+                    className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h4 className="min-w-0 wrap-break-word text-sm font-semibold text-[var(--text-primary)]">
@@ -62,7 +62,7 @@ export function RequirementList({ requirements, results }: RequirementListProps)
                         )}
                       </div>
                     )}
-                    <p className="mt-2 wrap-break-word text-sm text-[var(--text-secondary)]">{result.reason}</p>
+                    <p className="mt-1 wrap-break-word text-xs leading-relaxed text-[var(--text-secondary)]">{result.reason}</p>
                     {sourceText?.trim() && (
                       <details className="mt-2 text-sm text-[var(--text-secondary)]">
                         <summary className="w-fit cursor-pointer rounded-sm font-medium text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]">

@@ -30,7 +30,7 @@ export function AssessmentChips({ summary }: { summary: AssessmentSummaryData })
       {chips.map(({ id, icon: Icon, label }, index) => (
         <li key={id} className="inline-flex min-w-0 items-center gap-1.5">
           {index > 0 && <span aria-hidden="true">·</span>}
-          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-1">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1">
             <Icon aria-hidden="true" className="size-3.5 shrink-0" />
             {label}
           </span>

@@ -14,7 +14,7 @@ type EvidenceFormValues = EvidenceDraft & { url: string }
 type FieldErrors = Partial<Record<keyof EvidenceDraft, string[]>>
 type TextField = 'title' | 'description' | 'url'
 
-const inputClass = 'w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-brand)] aria-invalid:border-[var(--status-danger)]'
+const inputClass = 'w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-brand)] aria-invalid:border-[var(--status-danger)]'
 const labelClass = 'block text-sm font-medium text-[var(--text-primary)]'
 
 function initialValues(prefillSkill?: string): EvidenceFormValues {
@@ -86,7 +86,7 @@ export function EvidenceForm({ prefillSkill, onSubmit }: EvidenceFormProps) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+    <form noValidate onSubmit={handleSubmit} className="careerku-card space-y-4 rounded-2xl p-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label htmlFor={fieldId('type')} className={labelClass}>Evidence type</label>
@@ -169,7 +169,7 @@ export function EvidenceForm({ prefillSkill, onSubmit }: EvidenceFormProps) {
             type="button"
             onClick={addSkill}
             disabled={!pendingSkill.trim()}
-            className="shrink-0 rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
+            className="careerku-btn-secondary shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold disabled:opacity-50"
           >
             Add skill
           </button>
@@ -193,7 +193,7 @@ export function EvidenceForm({ prefillSkill, onSubmit }: EvidenceFormProps) {
           </ul>
         )}
       </div>
-      <button type="submit" className="rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2 text-sm font-semibold text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)]">
+      <button type="submit" className="careerku-btn-primary cursor-pointer rounded-full px-4 py-2 text-xs font-semibold">
         Add evidence
       </button>
     </form>

@@ -73,11 +73,11 @@ export function ReassessmentPanel({
   return (
     <section aria-labelledby={titleId} className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={titleId} className="text-base font-semibold text-[var(--text-primary)]">Reassessment</h2>
+        <h2 id={titleId} className="text-base font-bold text-[var(--text-primary)]">Reassessment</h2>
         <button
           type="button"
           onClick={() => onReassess(opportunityId)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
+          className="careerku-btn-secondary inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
         >
           <RefreshCw aria-hidden="true" className="size-4 shrink-0" />
           Reassess
@@ -113,7 +113,7 @@ export function ReassessmentPanel({
               const { label, icon: DirectionIcon, color } = directions[direction]
 
               return (
-                <li key={requirementId} data-requirement-id={requirementId} className="min-w-0 space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 sm:p-4">
+                <li key={requirementId} data-requirement-id={requirementId} className="min-w-0 space-y-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <h4 className="min-w-0 wrap-break-word text-sm font-semibold text-[var(--text-primary)]">
                       {requirement?.label ?? requirementId}

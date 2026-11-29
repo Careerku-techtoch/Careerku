@@ -1,16 +1,18 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import {
+  Bell,
   Briefcase,
   ChevronDown,
-  ClipboardList,
   Moon,
+  Sparkles,
   Sun,
   UserRound,
   type LucideIcon,
 } from 'lucide-react'
 import { useCareerku } from '@/hooks'
+import { formatDate, getDaysUntilDeadline } from '@/utils/format'
 import { CareerkuLogo } from './CareerkuLogo'
 import { ToastBanner } from './ToastBanner'
 
@@ -22,7 +24,7 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { to: '/discover', label: 'Opportunities', icon: Briefcase },
-  { to: '/analyze', label: 'Assessment', icon: ClipboardList },
+  { to: '/analyze', label: 'Assessment', icon: Sparkles },
   { to: '/profile', label: 'Profile', icon: UserRound },
 ]
 
@@ -33,7 +35,7 @@ interface AppShellProps {
 export function AppShell({ children }: AppShellProps) {
   const navigate = useNavigate()
   const location = useLocation()
-  const { profile, theme, setTheme } = useCareerku()
+  const { profile, opportunities, plans, theme, setTheme } = useCareerku()
 
   const headerRef = useRef<HTMLElement | null>(null)
   const navRef = useRef<HTMLElement | null>(null)
@@ -41,6 +43,9 @@ export function AppShell({ children }: AppShellProps) {
   const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const hasPositionedIndicatorRef = useRef(false)
   const prevActiveNavRef = useRef<string | null>(null)
+  const [showNotifPopover, setShowNotifPopover] = useState(false)
+  const notifPopoverRef = useRef<HTMLDivElement>(null)
+  const remindersRef = useRef<HTMLDetailsElement>(null)
   const themeIconRef = useRef<HTMLSpanElement | null>(null)
   const prevThemeRef = useRef(theme)
 
@@ -148,6 +153,30 @@ export function AppShell({ children }: AppShellProps) {
   }, [activeNavTo])
 
   useLayoutEffect(() => {
+    if (!showNotifPopover || !notifPopoverRef.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const popover = notifPopoverRef.current
+    gsap.fromTo(
+      popover,
+      { y: -8, opacity: 0, scale: 0.97 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform' },
+    )
+
+    const items = popover.querySelectorAll('li')
+    if (items.length > 0) {
+      gsap.from(items, {
+        y: 6,
+        opacity: 0,
+        duration: 0.22,
+        stagger: 0.035,
+        ease: 'power2.out',
+        clearProps: 'transform',
+      })
+    }
+  }, [showNotifPopover])
+
+  useLayoutEffect(() => {
     if (prevThemeRef.current === theme) return
     prevThemeRef.current = theme
 
@@ -175,13 +204,22 @@ export function AppShell({ children }: AppShellProps) {
     .slice(0, 2)
     .toUpperCase()
 
+  const upcomingDeadlines = opportunities
+    .filter(({ id }) => plans[id]?.opportunityId === id)
+    .flatMap((opportunity) => {
+      const daysLeft = getDaysUntilDeadline(opportunity.deadline)
+      return daysLeft !== null && daysLeft >= 0 ? [{ opportunity, daysLeft }] : []
+    })
+    .sort((a, b) => a.daysLeft - b.daysLeft)
+    .slice(0, 4)
+
   return (
     <>
       <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-[var(--bg-shell)]">
         {/* Main Column */}
         <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
           {/* Top Bar: Brand Pill + Centered Navigation Pill Tabs + Right Actions */}
-          <header ref={headerRef} className="px-4 pb-2 pt-4 sm:px-6 sm:pt-5 lg:px-8">
+          <header ref={headerRef} className="relative z-40 px-4 pb-2 pt-4 sm:px-6 sm:pt-5 lg:px-8">
             <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-3">
               {/* Left Brand Pill */}
               <div data-nav="group" className="flex min-w-0 items-center">
@@ -234,6 +272,59 @@ export function AppShell({ children }: AppShellProps) {
 
               {/* Right Controls */}
               <div data-nav="group" className="flex shrink-0 items-center gap-2">
+                <details
+                  ref={remindersRef}
+                  className="sm:relative"
+                  onToggle={(event) => setShowNotifPopover(event.currentTarget.open)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Escape' || !event.currentTarget.open) return
+                    event.currentTarget.open = false
+                    event.currentTarget.querySelector('summary')?.focus()
+                  }}
+                >
+                  <summary
+                    aria-label="Deadline reminders"
+                    title="Deadline reminders"
+                    className="relative flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] shadow-2xs hover:text-[var(--text-primary)] [&::-webkit-details-marker]:hidden"
+                  >
+                    <Bell aria-hidden="true" className="size-4" />
+                    {upcomingDeadlines.length > 0 && (
+                      <span aria-hidden="true" className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[var(--cat-scholarship)] ring-2 ring-[var(--bg-card)]" />
+                    )}
+                  </summary>
+                  <div ref={notifPopoverRef} className="careerku-toast absolute inset-x-4 top-full z-40 rounded-2xl p-4 sm:left-auto sm:right-0 sm:top-12 sm:w-80">
+                    <h2 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">Deadline reminders</h2>
+                    {upcomingDeadlines.length > 0 ? (
+                      <ul className="space-y-2">
+                        {upcomingDeadlines.map(({ opportunity, daysLeft }) => (
+                          <li key={opportunity.id}>
+                            <Link
+                              to={`/analyze?${new URLSearchParams({ opportunity: opportunity.id })}`}
+                              onClick={() => {
+                                if (remindersRef.current) remindersRef.current.open = false
+                              }}
+                              className="flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-subtle)] px-3 py-2 hover:bg-[var(--bg-subtle-hover)]"
+                            >
+                              <span className="min-w-0">
+                                <span className="block truncate text-xs font-semibold">{opportunity.title}</span>
+                                <span className="block text-[11px] text-[var(--text-secondary)]">{formatDate(opportunity.deadline)}</span>
+                              </span>
+                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${daysLeft <= 14 ? 'bg-[var(--status-danger-soft)] text-[var(--status-danger-text)]' : 'bg-[var(--status-success-soft)] text-[var(--status-success-text)]'}`}>
+                                D-{daysLeft}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-[var(--text-secondary)]">No upcoming deadlines in your preparation plans.</p>
+                    )}
+                  </div>
+                </details>
+
                 {/* Theme Toggle */}
                 <button
                   type="button"
