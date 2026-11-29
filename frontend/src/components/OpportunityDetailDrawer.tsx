@@ -2,7 +2,7 @@ import { ArrowRight, X } from 'lucide-react'
 import { useId, useLayoutEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCareerku } from '@/hooks'
-import { formatDateID, getDaysUntilDeadline } from '@/utils/format'
+import { formatDate, getDaysUntilDeadline } from '@/utils/format'
 import { DataOriginBadge, OpportunitySourceLink } from './assessment/DataOriginBadge'
 import { RequirementList } from './assessment/RequirementList'
 
@@ -92,8 +92,8 @@ export function OpportunityDetailDrawer() {
             <div className="careerku-subtle rounded-xl p-3">
               <dt className="mb-1 text-[var(--text-secondary)]">Application deadline</dt>
               <dd className="font-semibold">
-                {deadline ? <time dateTime={deadline}>{formatDateID(deadline)}</time> : 'No deadline listed'}
-                {daysLeft !== null && daysLeft >= 0 && ` (${daysLeft}d left)`}
+                {deadline ? <time dateTime={deadline}>{formatDate(deadline)}</time> : formatDate(null)}
+                {daysLeft !== null && (daysLeft < 0 ? ' (Deadline passed)' : ` (${daysLeft}d left)`)}
               </dd>
             </div>
             {locationAndMode && (

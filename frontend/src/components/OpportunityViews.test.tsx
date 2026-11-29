@@ -80,6 +80,11 @@ describe('OpportunityCard', () => {
     expect(markup).toContain(`href="${source}" target="_blank" rel="noopener noreferrer"`)
     expect(markup).toContain('View source')
   })
+
+  it('renders Deadline passed when deadline is earlier than today', () => {
+    const markup = renderCard({ ...sample, deadline: '2020-01-01' }, computed)
+    expect(markup).toContain('Deadline passed')
+  })
 })
 
 describe('OpportunityDetailDrawer', () => {

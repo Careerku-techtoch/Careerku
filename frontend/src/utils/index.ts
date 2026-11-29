@@ -1,7 +1,8 @@
 export { env } from './env'
 export {
-  formatDateID,
+  formatDate,
   formatVerifiedTimestamp,
   getCategoryLabel,
   getDaysUntilDeadline,
+  parseLocalDate,
 } from './format'
