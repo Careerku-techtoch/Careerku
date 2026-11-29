@@ -389,7 +389,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 
 ## 5. Task — Fase 2: Data dan store
 
-### [ ] T-200 Karantina kode lama  `P0 · A · M · dep: T-002`
+### [x] T-200 Karantina kode lama  `P0 · A · M · dep: T-002`
 - **Do (pindahkan, jangan hapus):**
   - `pages/DashboardPage.tsx` → `_deferred/DashboardPage.legacy.tsx`
   - `pages/TrackerPage.tsx` → `_deferred/tracker/TrackerPage.legacy.tsx`
@@ -415,7 +415,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** `loadJson(key, schema, fallback)`, `saveJson(key, value)`, `removeAllCareerkuKeys()`; semua dibungkus try/catch; validasi Zod saat load.
 - **Acceptance:** data korup di localStorage tidak membuat aplikasi crash (kembali ke default); tidak ada akses `localStorage` di tempat lain (grep DoD).
 
-### [ ] T-230 Tulis ulang store dan context  `P0 · A · L · dep: T-120, T-130, T-140, T-200, T-210, T-220`
+### [x] T-230 Tulis ulang store dan context  `P0 · A · L · dep: T-120, T-130, T-140, T-200, T-210, T-220`
 - **Files:** `hooks/careerkuContext.ts`, `hooks/useCareerkuStore.tsx`.
 - **Do:** implementasikan API Bagian 2.5. `assessments` dihitung dengan `useMemo` dari `opportunities` + `profile` (memanggil `assessOpportunity`). `startPlan` menyimpan snapshot `baseline` + plan; `reassess` menyimpan snapshot `reassessment` dan mengembalikan diff terhadap baseline (atau snapshot terakhir bila baseline tidak ada). Toast `addClaimedSkill`: `Skill added as a claim. Add evidence to support it.` (BUKAN "included in your Match Score").
 - **Acceptance:** `addClaimedSkill` tidak mengubah status menjadi `supported` (tes store/engine); `deleteAllLocalData` membersihkan semua key `careerku_*`; build hijau setelah halaman dimigrasi (T-4xx). Jika halaman belum dimigrasi, gunakan branch integrasi yang sama; jangan meninggalkan `main` dalam keadaan merah.
@@ -519,7 +519,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
   - Teks ~137 ("Used by rule-based matching to verify…") → "Used to check formal eligibility (GPA, semester, major)."
 - **Acceptance:** profil kosong tidak crash; penilaian menunjukkan `unable_to_assess` untuk field kosong; tombol hapus data bekerja.
 
-### [ ] T-440 Kejujuran copy (Welcome, Auth, title)  `P0 · B · M · dep: T-400`
+### [x] T-440 Kejujuran copy (Welcome, Auth, title)  `P0 · B · M · dep: T-400`
 Ganti klaim menjadi jujur. Tabel lokasi (verifikasi dengan `grep`):
 
 | File:baris | Sekarang (inti) | Ganti menjadi |
