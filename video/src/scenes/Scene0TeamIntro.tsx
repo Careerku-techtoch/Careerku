@@ -137,7 +137,7 @@ export const Scene0TeamIntro: React.FC = () => {
                 background: `linear-gradient(90deg, ${COLORS.emerald}, ${COLORS.emeraldLogoLight})`,
               }}
             />
-            {/* Clean Selected Case Subtitle (Poppins Medium, no pill badge) */}
+            {/* Clean Project + Selected Case Subtitle (Poppins, no pill badge) */}
             <div
               style={{
                 marginTop: 16,
@@ -145,9 +145,14 @@ export const Scene0TeamIntro: React.FC = () => {
                 fontWeight: 500,
                 letterSpacing: '-0.015em',
                 color: COLORS.slate,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 14,
               }}
             >
-              Smarter Campus and Learning
+              <span style={{ fontWeight: 700, color: COLORS.emeraldDeep }}>Careerku</span>
+              <span style={{ color: COLORS.emeraldPill, fontWeight: 700 }}>·</span>
+              <span>Smarter Campus and Learning</span>
             </div>
           </div>
 

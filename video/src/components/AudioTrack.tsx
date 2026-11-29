@@ -14,7 +14,7 @@ interface VoClip {
  * Leaves generous 1.2s–3.6s visual & musical breathing gaps between thoughts!
  */
 const VO_CLIPS: readonly VoClip[] = [
-  { id: 'vo-01-team', file: 'audio/vo-01-team.mp3', startFrame: 30, durationFrames: 248 },
+  { id: 'vo-01-team', file: 'audio/vo-01-team.mp3', startFrame: 24, durationFrames: 279 },
   { id: 'vo-02-hook', file: 'audio/vo-02-hook.mp3', startFrame: 372, durationFrames: 338 },
   { id: 'vo-03-problem', file: 'audio/vo-03-problem.mp3', startFrame: 860, durationFrames: 278 },
   { id: 'vo-04-reveal', file: 'audio/vo-04-reveal.mp3', startFrame: 1352, durationFrames: 112 },
