@@ -31,10 +31,33 @@ function getSourceLink(sourceUrl: Opportunity['sourceUrl']): string | undefined 
   }
 }
 
+export function OpportunitySourceLink({
+  sourceUrl,
+  label,
+  note,
+}: { sourceUrl: Opportunity['sourceUrl']; label: string; note?: string }) {
+  const link = getSourceLink(sourceUrl)
+  if (!link) return null
+
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-secondary)]">
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1 rounded-sm font-medium text-[var(--accent-brand)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
+      >
+        {label}
+        <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
+      </a>
+      {note && <span>{note}</span>}
+    </span>
+  )
+}
+
 export function DataOriginBadge({ origin, extractedAt, sourceUrl }: DataOriginBadgeProps) {
   const { label, icon: OriginIcon } = origins[origin]
   const date = origin === 'extracted' ? getExtractionDate(extractedAt) : undefined
-  const link = origin === 'extracted' ? getSourceLink(sourceUrl) : undefined
 
   return (
     <span className="inline-flex max-w-full flex-wrap items-center gap-2">
@@ -45,17 +68,7 @@ export function DataOriginBadge({ origin, extractedAt, sourceUrl }: DataOriginBa
           {date && <> <time dateTime={date.toISOString()}>{dateFormat.format(date)}</time></>}
         </span>
       </span>
-      {link && (
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-[var(--accent-brand)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
-        >
-          View source
-          <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
-        </a>
-      )}
+      {origin === 'extracted' && <OpportunitySourceLink sourceUrl={sourceUrl} label="View source" />}
     </span>
   )
 }
