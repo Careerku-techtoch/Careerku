@@ -10,3 +10,4 @@ export {
   SAMPLE_STUDENT_PROFILE,
   SUGGESTED_SKILLS,
 } from './sampleData'
+export { loadJson, removeAllCareerkuKeys, saveJson } from './storage'

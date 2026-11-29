@@ -9,7 +9,9 @@ import {
 import {
   createInitialTrackedApplications,
   DEFAULT_STUDENT_PROFILE,
+  loadJson,
   MOCK_OPPORTUNITIES,
+  saveJson,
 } from '@/services'
 import type {
   ApplicationStatus,
@@ -25,30 +27,25 @@ import {
   type CareerkuContextValue,
   type ThemeMode,
 } from './careerkuContext'
+import {
+  legacyProfileSchema,
+  legacyThemeSchema,
+  legacyTrackedApplicationsSchema,
+} from './legacyStorageSchemas'
 
 const PROFILE_STORAGE_KEY = 'careerku_profile_v2'
 const TRACKED_STORAGE_KEY = 'careerku_tracked_v2'
 const THEME_STORAGE_KEY = 'careerku_theme_v1'
 
-function loadFromStorage<T>(key: string, fallback: T): T {
-  try {
-    const raw = window.localStorage.getItem(key)
-    if (!raw) return fallback
-    return JSON.parse(raw) as T
-  } catch {
-    return fallback
-  }
-}
-
 export function CareerkuProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<StudentProfile>(() =>
-    loadFromStorage(PROFILE_STORAGE_KEY, DEFAULT_STUDENT_PROFILE),
+    loadJson(PROFILE_STORAGE_KEY, legacyProfileSchema, DEFAULT_STUDENT_PROFILE),
   )
   const [trackedApplications, setTrackedApplications] = useState<TrackedApplication[]>(() =>
-    loadFromStorage(TRACKED_STORAGE_KEY, createInitialTrackedApplications()),
+    loadJson(TRACKED_STORAGE_KEY, legacyTrackedApplicationsSchema, createInitialTrackedApplications()),
   )
   const [theme, setThemeState] = useState<ThemeMode>(() =>
-    loadFromStorage<ThemeMode>(THEME_STORAGE_KEY, 'light'),
+    loadJson(THEME_STORAGE_KEY, legacyThemeSchema, 'light'),
   )
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
   const [toast, setToast] = useState<ToastMessage | null>(null)
@@ -61,27 +58,15 @@ export function CareerkuProvider({ children }: { children: ReactNode }) {
     } else {
       root.classList.remove('dark')
     }
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(theme))
-    } catch {
-      // Ignore storage quota errors
-    }
+    saveJson(THEME_STORAGE_KEY, theme)
   }, [theme])
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile))
-    } catch {
-      // Ignore storage quota errors
-    }
+    saveJson(PROFILE_STORAGE_KEY, profile)
   }, [profile])
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(TRACKED_STORAGE_KEY, JSON.stringify(trackedApplications))
-    } catch {
-      // Ignore storage quota errors
-    }
+    saveJson(TRACKED_STORAGE_KEY, trackedApplications)
   }, [trackedApplications])
 
   const dismissToast = useCallback(() => {
