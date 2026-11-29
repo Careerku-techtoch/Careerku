@@ -337,7 +337,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Files:** `docs/dev/BASELINE.md` (baru).
 - **Acceptance:** ada catatan baseline; `npm run build` berhasil atau kegagalannya terdokumentasi jelas.
 
-### [ ] T-001 Vitest dan skrip `check`  `P0 · A · S · dep: T-000`
+### [x] T-001 Vitest dan skrip `check`  `P0 · A · S · dep: T-000`
 - **Do:** tambah `vitest` yang kompatibel dengan Vite ^8 (cek peer dependency; jangan memaksa versi). Skrip: `"test": "vitest run"`, `"check": "oxlint && tsc -b && vitest run"`. Tambah 1 tes dummy di `src/domain/smoke.test.ts`.
 - **Files:** `package.json`, `package-lock.json`, `src/domain/smoke.test.ts`.
 - **Acceptance:** `npm run check` hijau. Tidak ada dependency lain yang ditambah selain Vitest dan dependensi langsungnya.
