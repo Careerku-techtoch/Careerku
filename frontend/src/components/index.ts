@@ -1,4 +1,5 @@
 export { AppShell } from './AppShell'
+export { ActionPlanPanel } from './assessment/ActionPlanPanel'
 export { AssessmentChips } from './assessment/AssessmentChips'
 export { AssessmentSummary } from './assessment/AssessmentSummary'
 export { CareerkuLogo } from './CareerkuLogo'
