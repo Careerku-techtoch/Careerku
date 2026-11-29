@@ -7,10 +7,11 @@ import { DataOriginBadge } from './assessment/DataOriginBadge'
 interface OpportunityCardProps {
   opportunity: Opportunity
   assessment: AssessmentResult | undefined
+  supportedCount?: number
   onViewDetails: (id: string) => void
 }
 
-export function OpportunityCard({ opportunity, assessment, onViewDetails }: OpportunityCardProps) {
+export function OpportunityCard({ opportunity, assessment, supportedCount, onViewDetails }: OpportunityCardProps) {
   const { id, orgAccent, orgInitials, organization, location, workMode, title, summary, deadline } = opportunity
   const assessmentSummary = assessment?.opportunityId === id ? assessment.summary : undefined
   const daysLeft = deadline ? getDaysUntilDeadline(deadline) : null
@@ -54,9 +55,14 @@ export function OpportunityCard({ opportunity, assessment, onViewDetails }: Oppo
           )}
         </div>
 
-        <div className="mt-3 mb-4 flex-1">
+        <div className="mt-3 mb-4 flex-1 space-y-2">
           {assessmentSummary ? <AssessmentChips summary={assessmentSummary} /> : (
             <p className="text-xs text-[var(--text-secondary)]">Assessment unavailable.</p>
+          )}
+          {assessmentSummary && supportedCount !== undefined && (
+            <p className="text-xs text-[var(--text-secondary)]">
+              {supportedCount} {supportedCount === 1 ? 'requirement' : 'requirements'} supported
+            </p>
           )}
         </div>
 
