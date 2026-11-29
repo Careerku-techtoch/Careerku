@@ -165,70 +165,78 @@ export const Scene6TrackerOutro: React.FC = () => {
         </LaptopMockup>
       </div>
 
-      {/* Smooth Midnight Navy -> Forest Emerald Gradient Wipe Outro */}
+      {/* Smooth Warm Earth-Botanical Aurora Wipe Outro (matches brand reveal tone 100%!) */}
       <AbsoluteFill
         style={{
           transform: `translateX(${wipeX}px)`,
-          background: `linear-gradient(135deg, ${COLORS.midnight} 0%, ${COLORS.emerald} 100%)`,
-          justifyContent: 'center',
-          alignItems: 'center',
-          padding: '0 140px',
+          boxShadow: wipeProgress > 0.01 && wipeProgress < 0.99 ? '-24px 0 60px rgba(20, 40, 32, 0.16)' : undefined,
           zIndex: 20,
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            textAlign: 'center',
-            gap: 24,
-            opacity: outroContent,
-            transform: `translateY(${interpolate(outroContent, [0, 1], [32, 0])}px)`,
-          }}
-        >
+        <StudioBackdrop variant="aurora-light">
           <div
             style={{
-              display: 'inline-flex',
+              display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              gap: 14,
-              backgroundColor: 'rgba(255, 255, 255, 0.12)',
-              border: '1px solid rgba(255, 255, 255, 0.24)',
-              borderRadius: 999,
-              padding: '12px 28px',
+              textAlign: 'center',
+              gap: 24,
+              padding: '0 140px',
+              opacity: outroContent,
+              transform: `translateY(${interpolate(outroContent, [0, 1], [32, 0])}px)`,
             }}
           >
-            <CareerkuBrandMark size={36} inverted />
-            <span style={{ fontSize: 25, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.02em' }}>
-              Careerku
-            </span>
-          </div>
+            {/* Clean Careerku Brand Lockup (Original Forest Emerald Compass Mark) */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 16,
+                marginBottom: 4,
+              }}
+            >
+              <CareerkuBrandMark size={64} />
+              <span
+                style={{
+                  fontSize: 48,
+                  fontWeight: 700,
+                  color: COLORS.emeraldDeep,
+                  letterSpacing: '-0.03em',
+                  lineHeight: 1,
+                }}
+              >
+                Careerku
+              </span>
+            </div>
 
-          <div
-            style={{
-              fontSize: 74,
-              fontWeight: 700,
-              color: '#ffffff',
-              letterSpacing: '-0.03em',
-              lineHeight: 1.08,
-            }}
-          >
-            One Hub. Every Opportunity.
-          </div>
+            <div
+              style={{
+                fontSize: 76,
+                fontWeight: 800,
+                color: COLORS.midnight,
+                letterSpacing: '-0.03em',
+                lineHeight: 1.08,
+              }}
+            >
+              One Hub.{' '}
+              <span style={{ color: COLORS.emeraldDeep }}>Every Opportunity.</span>
+            </div>
 
-          <div
-            style={{
-              fontSize: 28,
-              fontWeight: 500,
-              color: COLORS.emeraldSoft,
-              maxWidth: 880,
-              lineHeight: 1.4,
-            }}
-          >
-            AI-scraped internships, competitions &amp; scholarships — plus smart matching, skill gap
-            coaching &amp; deadline tracking.
+            <div
+              style={{
+                fontSize: 30,
+                fontWeight: 500,
+                color: COLORS.slate,
+                maxWidth: 920,
+                lineHeight: 1.42,
+                letterSpacing: '-0.015em',
+              }}
+            >
+              Verified internships, competitions, and scholarships with smart matching,
+              skill gap coaching, and deadline tracking.
+            </div>
           </div>
-        </div>
+        </StudioBackdrop>
       </AbsoluteFill>
       </StudioBackdrop>
     </AbsoluteFill>

@@ -607,7 +607,7 @@ export const Scene4SolutionVideo: React.FC = () => {
           </div>
         )}
 
-        {/* BEAT 3: REALISTIC 3D ANGLED MACBOOK LAPTOP REVEAL -> SEAMLESS HANDOFF TO SCENE 5 */}
+        {/* BEAT 3: REALISTIC 3D ANGLED MACBOOK LAPTOP REVEAL -> SEAMLESS HANDOFF TO WELCOME SCREEN */}
         {frame >= 338 && (
           <div
             style={{
@@ -623,7 +623,7 @@ export const Scene4SolutionVideo: React.FC = () => {
               glareOffset={interpolate(laptopEnter, [0, 1], [-24, 10])}
             >
               <Img
-                src={staticFile('ui-discover.png')}
+                src={staticFile('welcome/welcome-hero.png')}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
               />
             </LaptopMockup>

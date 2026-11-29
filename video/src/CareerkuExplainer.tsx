@@ -5,20 +5,22 @@ import { Scene1Intro } from './scenes/Scene1Intro';
 import { Scene2Hook } from './scenes/Scene2Hook';
 import { Scene3Problem } from './scenes/Scene3Problem';
 import { Scene4SolutionVideo } from './scenes/Scene4SolutionVideo';
+import { Scene4Welcome } from './scenes/Scene4Welcome';
 import { Scene4Discover } from './scenes/Scene4Discover';
 import { Scene5Analyze } from './scenes/Scene5Analyze';
 import { Scene6TrackerOutro } from './scenes/Scene6TrackerOutro';
 
 /**
- * Version 1 — Total Duration: 60.25 seconds (3615 frames @ 60fps)
- * - 0:00.0–0:05.5  (330f) : Opening — "The Team" 2x2 Animated Vector Introduction
+ * Version 1 — Total Duration: 69.25 seconds (4155 frames @ 60fps)
+ * - 0:00.0–0:05.5  (330f) : Opening — "The Techtoch Team" 2x2 Real Studio Portraits
  * - 0:05.5–0:13.0  (450f) : Hook — Confused Students in Illustrated Campus Lounge
  * - 0:13.0–0:22.0  (540f) : Extended Problem — 16-Card Notification Pileup + Eligibility Doubt
- * - 0:22.0–0:24.75 (165f) : MID-VIDEO BRAND REVEAL — Careerku Compass Logo on Deep Forest Emerald Spotlight
- * - 0:24.75–0:32.25 (450f): AI Scraper in Action -> Realistic MacBook Laptop Reveal
- * - 0:32.25–0:41.25 (540f): Real Discover UI on MacBook Laptop + Pop-Out 93% Match Card
- * - 0:41.25–0:49.75 (510f): Real AI Analysis UI on MacBook Laptop + Clean 3-Line Copy
- * - 0:49.75–1:00.25 (630f): Real Tracker & Unified Dashboard on MacBook Laptop + Outro Wipe
+ * - 0:22.0–0:24.75 (165f) : MID-VIDEO BRAND REVEAL — Careerku on Warm Earth-Botanical Aurora
+ * - 0:24.75–0:32.25 (450f): AI Scraper in Action -> 3D MacBook Reveal (Welcome Hero)
+ * - 0:32.25–0:41.25 (540f): Real Welcome Screen Auto-Scroll + Directional GSAP Section Reveals -> Click CTA
+ * - 0:41.25–0:50.25 (540f): Real Discover UI on 3D MacBook + Pop-Out 93% Match Card
+ * - 0:50.25–0:58.75 (510f): Real AI Analysis UI on 3D MacBook + Clean 3-Line Copy
+ * - 0:58.75–1:09.25 (630f): Real Tracker & Unified Dashboard on 3D MacBook + Outro Wipe
  */
 export const CareerkuExplainer: React.FC = () => {
   return (
@@ -44,14 +46,18 @@ export const CareerkuExplainer: React.FC = () => {
       </Sequence>
 
       <Sequence from={1935} durationInFrames={540}>
+        <Scene4Welcome />
+      </Sequence>
+
+      <Sequence from={2475} durationInFrames={540}>
         <Scene4Discover />
       </Sequence>
 
-      <Sequence from={2475} durationInFrames={510}>
+      <Sequence from={3015} durationInFrames={510}>
         <Scene5Analyze />
       </Sequence>
 
-      <Sequence from={2985} durationInFrames={630}>
+      <Sequence from={3525} durationInFrames={630}>
         <Scene6TrackerOutro />
       </Sequence>
     </AbsoluteFill>
