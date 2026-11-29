@@ -364,7 +364,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** `majorMatches` dengan normalisasi + `MAJOR_ALIAS_GROUPS`; tanpa substring.
 - **Acceptance:** F6, F8 lulus; "Computer Science" ≠ "Computer Science and Electronics" kecuali didaftarkan sebagai alias.
 
-### [ ] T-120 Engine penilaian  `P0 · A · L · dep: T-110, T-111`
+### [x] T-120 Engine penilaian  `P0 · A · L · dep: T-110, T-111`
 - **Files:** `src/domain/assessment.ts`, `assessment.test.ts`.
 - **Do:** implementasi `assessOpportunity` sesuai Bagian 2.3, termasuk `reason`, `evidenceIds`, `claimed`, dan `summary` tiga dimensi. `now` di-inject (tidak ada `new Date()` di dalam fungsi, kecuali default parameter di pemanggil).
 - **Acceptance:** seluruh matriks F, S, O, D, M di Bagian 2.6 lulus.
