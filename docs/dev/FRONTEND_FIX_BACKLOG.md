@@ -380,7 +380,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** `toSnapshotEntries`, `diffEntries` dengan `direction`. Urutan "membaik": `not_stated < evidence_needed < partial < supported` untuk kompetensi; `unable_to_assess < meets` untuk formal; `does_not_meet` ke `meets` = `improved`.
 - **Acceptance:** R1, R2 lulus.
 
-### [ ] T-150 Skema Zod (ekstraksi dan persistensi)  `P0 · A · M · dep: T-100`
+### [x] T-150 Skema Zod (ekstraksi dan persistensi)  `P0 · A · M · dep: T-100`
 - **Files:** `src/domain/schemas.ts`, `schemas.test.ts`.
 - **Do:** skema untuk `RequirementItem`, `Opportunity`, `EvidenceItem`, `StudentProfile`, `ActionPlan`, `AssessmentSnapshot`, serta `extractionPayloadSchema` (Lampiran A). `deadline` regex `^\d{4}-\d{2}-\d{2}$` atau `null`. Tipe TS tetap ditulis eksplisit di `types.ts`; gunakan `satisfies`/uji tipe agar skema dan tipe tidak berselisih.
 - **Acceptance:** kasus Z1 lulus; payload valid contoh di Lampiran A lulus.
