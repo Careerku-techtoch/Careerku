@@ -9,9 +9,10 @@ import { Scene4Welcome } from './scenes/Scene4Welcome';
 import { Scene4Discover } from './scenes/Scene4Discover';
 import { Scene5Analyze } from './scenes/Scene5Analyze';
 import { Scene6TrackerOutro } from './scenes/Scene6TrackerOutro';
+import { Scene7ProgressOutro } from './scenes/Scene7ProgressOutro';
 
 /**
- * Version 1 — Total Duration: 69.25 seconds (4155 frames @ 60fps)
+ * Version 1 — Total Duration: 79.25 seconds (4755 frames @ 60fps)
  * - 0:00.0–0:05.5  (330f) : Opening — "The Techtoch Team" 2x2 Real Studio Portraits
  * - 0:05.5–0:13.0  (450f) : Hook — Confused Students in Illustrated Campus Lounge
  * - 0:13.0–0:22.0  (540f) : Extended Problem — 16-Card Notification Pileup + Eligibility Doubt
@@ -20,7 +21,8 @@ import { Scene6TrackerOutro } from './scenes/Scene6TrackerOutro';
  * - 0:32.25–0:41.25 (540f): Real Welcome Screen Auto-Scroll + Directional GSAP Section Reveals -> Click CTA
  * - 0:41.25–0:50.25 (540f): Real Discover UI on 3D MacBook + Pop-Out 93% Match Card
  * - 0:50.25–0:58.75 (510f): Real AI Analysis UI on 3D MacBook + Clean 3-Line Copy
- * - 0:58.75–1:09.25 (630f): Real Tracker & Unified Dashboard on 3D MacBook + Outro Wipe
+ * - 0:58.75–1:05.25 (390f): Real Tracker & Unified Dashboard on 3D MacBook
+ * - 1:05.25–1:19.25 (840f): Honest Progress & Next Steps (Completed vs To Be Developed) + Aurora Outro Wipe
  */
 export const CareerkuExplainer: React.FC = () => {
   return (
@@ -57,8 +59,12 @@ export const CareerkuExplainer: React.FC = () => {
         <Scene5Analyze />
       </Sequence>
 
-      <Sequence from={3525} durationInFrames={630}>
+      <Sequence from={3525} durationInFrames={390}>
         <Scene6TrackerOutro />
+      </Sequence>
+
+      <Sequence from={3915} durationInFrames={840}>
+        <Scene7ProgressOutro />
       </Sequence>
     </AbsoluteFill>
   );

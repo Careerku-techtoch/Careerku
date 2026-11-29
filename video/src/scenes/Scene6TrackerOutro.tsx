@@ -8,16 +8,15 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { CareerkuBrandMark } from '../components/CareerkuBrandMark';
 import { LaptopMockup } from '../components/LaptopMockup';
 import { StudioBackdrop } from '../components/StudioBackdrop';
 import { COLORS, EASE_IN_OUT_SMOOTH, EASE_OUT_EXPO, POPPINS_FONT } from '../theme';
 
 /**
- * Scene 7 (10.5s = 630 frames @ 60fps):
- *  - 0:00–0:03.2 (0..195f): Real `ui-tracker.png` inside MacBook Laptop Mockup ("Plus • Smart Tracker")
- *  - 0:03.2–0:06.2 (195..375f): Smooth crossfade inside laptop screen to Real `ui-dashboard.png` ("All In One Workspace")
- *  - 0:06.2–0:10.5 (375..630f): Midnight Navy -> Forest Emerald Gradient Wipe Outro with NEW Compass Logo
+ * Scene 7 (6.5s = 390 frames @ 60fps):
+ *  - 0:00–0:03.2 (0..195f): Real `ui-tracker.png` inside 3D MacBook ("Plus • Smart Tracker")
+ *  - 0:03.2–0:06.5 (195..390f): 3D pivot swing + crossfade to Real `ui-dashboard.png` ("One Unified Workspace")
+ *  Hands off smoothly into Scene7ProgressOutro (Completed vs To Be Developed + Aurora Outro).
  */
 export const Scene6TrackerOutro: React.FC = () => {
   const frame = useCurrentFrame();
@@ -71,25 +70,16 @@ export const Scene6TrackerOutro: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  // Gradient Wipe Outro starts at frame 370 (6.17s) and holds cleanly for 4.33s until frame 630
-  const wipeProgress = interpolate(frame, [370, 418], [0, 1], {
+  const exitOpacity = interpolate(frame, [366, 390], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
-    easing: EASE_IN_OUT_SMOOTH,
-  });
-
-  const wipeX = interpolate(wipeProgress, [0, 1], [1920, 0]);
-
-  const outroContent = spring({
-    frame: frame - 412,
-    fps,
-    config: { damping: 15, stiffness: 120 },
   });
 
   return (
     <AbsoluteFill
       style={{
         fontFamily: POPPINS_FONT,
+        opacity: exitOpacity,
       }}
     >
       <StudioBackdrop variant="sage">
@@ -164,80 +154,6 @@ export const Scene6TrackerOutro: React.FC = () => {
           </div>
         </LaptopMockup>
       </div>
-
-      {/* Smooth Warm Earth-Botanical Aurora Wipe Outro (matches brand reveal tone 100%!) */}
-      <AbsoluteFill
-        style={{
-          transform: `translateX(${wipeX}px)`,
-          boxShadow: wipeProgress > 0.01 && wipeProgress < 0.99 ? '-24px 0 60px rgba(20, 40, 32, 0.16)' : undefined,
-          zIndex: 20,
-        }}
-      >
-        <StudioBackdrop variant="aurora-light">
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textAlign: 'center',
-              gap: 24,
-              padding: '0 140px',
-              opacity: outroContent,
-              transform: `translateY(${interpolate(outroContent, [0, 1], [32, 0])}px)`,
-            }}
-          >
-            {/* Clean Careerku Brand Lockup (Original Forest Emerald Compass Mark) */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 16,
-                marginBottom: 4,
-              }}
-            >
-              <CareerkuBrandMark size={64} />
-              <span
-                style={{
-                  fontSize: 48,
-                  fontWeight: 700,
-                  color: COLORS.emeraldDeep,
-                  letterSpacing: '-0.03em',
-                  lineHeight: 1,
-                }}
-              >
-                Careerku
-              </span>
-            </div>
-
-            <div
-              style={{
-                fontSize: 76,
-                fontWeight: 800,
-                color: COLORS.midnight,
-                letterSpacing: '-0.03em',
-                lineHeight: 1.08,
-              }}
-            >
-              One Hub.{' '}
-              <span style={{ color: COLORS.emeraldDeep }}>Every Opportunity.</span>
-            </div>
-
-            <div
-              style={{
-                fontSize: 30,
-                fontWeight: 500,
-                color: COLORS.slate,
-                maxWidth: 920,
-                lineHeight: 1.42,
-                letterSpacing: '-0.015em',
-              }}
-            >
-              Verified internships, competitions, and scholarships with smart matching,
-              skill gap coaching, and deadline tracking.
-            </div>
-          </div>
-        </StudioBackdrop>
-      </AbsoluteFill>
       </StudioBackdrop>
     </AbsoluteFill>
   );

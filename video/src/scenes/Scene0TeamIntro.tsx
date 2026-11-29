@@ -100,20 +100,20 @@ export const Scene0TeamIntro: React.FC = () => {
             transform: `scale(${exitScale})`,
           }}
         >
-          {/* Centered "The Techtoch Team" Title */}
+          {/* Centered "The Techtoch Team" Title + Clean Selected Case Line */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              marginBottom: 68,
+              marginBottom: 52,
               opacity: titleIn,
               transform: `translateY(${interpolate(titleIn, [0, 1], [28, 0], { easing: EASE_OUT_EXPO })}px)`,
             }}
           >
             <div
               style={{
-                fontSize: 78,
+                fontSize: 76,
                 lineHeight: 1.08,
                 letterSpacing: '-0.03em',
                 color: COLORS.charcoal,
@@ -130,13 +130,25 @@ export const Scene0TeamIntro: React.FC = () => {
             {/* Minimal botanical divider bar */}
             <div
               style={{
-                marginTop: 18,
+                marginTop: 16,
                 width: ruleWidth,
                 height: 5,
                 borderRadius: 999,
                 background: `linear-gradient(90deg, ${COLORS.emerald}, ${COLORS.emeraldLogoLight})`,
               }}
             />
+            {/* Clean Selected Case Subtitle (Poppins Medium, no pill badge) */}
+            <div
+              style={{
+                marginTop: 16,
+                fontSize: 27,
+                fontWeight: 500,
+                letterSpacing: '-0.015em',
+                color: COLORS.slate,
+              }}
+            >
+              Smarter Campus and Learning
+            </div>
           </div>
 
           {/* Symmetrical 2x2 Team Grid matching reference layout */}
