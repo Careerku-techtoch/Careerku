@@ -1,11 +1,9 @@
 import { createContext, useContext } from 'react'
 import type {
-  ApplicationStatus,
   EnrichedOpportunity,
   ExperienceItem,
   StudentProfile,
   ToastMessage,
-  TrackedApplication,
 } from '@/types'
 
 export type ThemeMode = 'light' | 'dark'
@@ -18,16 +16,6 @@ export interface CareerkuContextValue {
   addExperience: (exp: Omit<ExperienceItem, 'id'>) => void
   removeExperience: (id: string) => void
   opportunities: EnrichedOpportunity[]
-  trackedApplications: TrackedApplication[]
-  getTrackedByOpportunityId: (opportunityId: string) => TrackedApplication | undefined
-  trackOpportunity: (opportunityId: string, initialStatus?: ApplicationStatus) => void
-  untrackOpportunity: (opportunityId: string) => void
-  updateApplicationStatus: (opportunityId: string, status: ApplicationStatus) => void
-  toggleDocumentItem: (opportunityId: string, documentId: string) => void
-  updateApplicationDrafts: (
-    opportunityId: string,
-    payload: Partial<Pick<TrackedApplication, 'notes' | 'cvDraftNote' | 'motivationLetterDraft'>>,
-  ) => void
   selectedOpportunity: EnrichedOpportunity | null
   openOpportunityDetail: (opportunityId: string) => void
   closeOpportunityDetail: () => void

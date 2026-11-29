@@ -7,42 +7,31 @@ import {
   type ReactNode,
 } from 'react'
 import {
-  createInitialTrackedApplications,
   DEFAULT_STUDENT_PROFILE,
   loadJson,
   MOCK_OPPORTUNITIES,
   saveJson,
 } from '@/services'
 import type {
-  ApplicationStatus,
   EnrichedOpportunity,
   ExperienceItem,
   StudentProfile,
   ToastMessage,
-  TrackedApplication,
 } from '@/types'
-import { evaluateOpportunityMatch, getStatusLabel } from '@/utils'
+import { evaluateOpportunityMatch } from '@/utils'
 import {
   CareerkuContext,
   type CareerkuContextValue,
   type ThemeMode,
 } from './careerkuContext'
-import {
-  legacyProfileSchema,
-  legacyThemeSchema,
-  legacyTrackedApplicationsSchema,
-} from './legacyStorageSchemas'
+import { legacyProfileSchema, legacyThemeSchema } from './legacyStorageSchemas'
 
 const PROFILE_STORAGE_KEY = 'careerku_profile_v2'
-const TRACKED_STORAGE_KEY = 'careerku_tracked_v2'
 const THEME_STORAGE_KEY = 'careerku_theme_v1'
 
 export function CareerkuProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<StudentProfile>(() =>
     loadJson(PROFILE_STORAGE_KEY, legacyProfileSchema, DEFAULT_STUDENT_PROFILE),
-  )
-  const [trackedApplications, setTrackedApplications] = useState<TrackedApplication[]>(() =>
-    loadJson(TRACKED_STORAGE_KEY, legacyTrackedApplicationsSchema, createInitialTrackedApplications()),
   )
   const [theme, setThemeState] = useState<ThemeMode>(() =>
     loadJson(THEME_STORAGE_KEY, legacyThemeSchema, 'light'),
@@ -64,10 +53,6 @@ export function CareerkuProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     saveJson(PROFILE_STORAGE_KEY, profile)
   }, [profile])
-
-  useEffect(() => {
-    saveJson(TRACKED_STORAGE_KEY, trackedApplications)
-  }, [trackedApplications])
 
   const dismissToast = useCallback(() => {
     if (toastTimerRef.current !== null) {
@@ -160,106 +145,6 @@ export function CareerkuProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  const getTrackedByOpportunityId = useCallback(
-    (opportunityId: string) =>
-      trackedApplications.find((item) => item.opportunityId === opportunityId),
-    [trackedApplications],
-  )
-
-  const trackOpportunity = useCallback(
-    (opportunityId: string, initialStatus: ApplicationStatus = 'saved') => {
-      const target = MOCK_OPPORTUNITIES.find((item) => item.id === opportunityId)
-      if (!target) return
-
-      setTrackedApplications((prev) => {
-        const existing = prev.find((item) => item.opportunityId === opportunityId)
-        if (existing) return prev
-
-        const now = new Date().toISOString()
-        const nextItem: TrackedApplication = {
-          opportunityId,
-          status: initialStatus,
-          savedAt: now,
-          updatedAt: now,
-          documents: target.defaultDocuments.map((doc) => ({
-            ...doc,
-            completed: false,
-          })),
-          notes: '',
-          cvDraftNote: '',
-          motivationLetterDraft: '',
-        }
-        return [nextItem, ...prev]
-      })
-
-      showToast(
-        'Opportunity saved',
-        `Moved to "${getStatusLabel(initialStatus)}" in Tracker`,
-      )
-    },
-    [showToast],
-  )
-
-  const untrackOpportunity = useCallback(
-    (opportunityId: string) => {
-      setTrackedApplications((prev) =>
-        prev.filter((item) => item.opportunityId !== opportunityId),
-      )
-      showToast('Removed from Tracker', 'Opportunity removed from your tracked list.', 'info')
-    },
-    [showToast],
-  )
-
-  const updateApplicationStatus = useCallback(
-    (opportunityId: string, status: ApplicationStatus) => {
-      setTrackedApplications((prev) =>
-        prev.map((item) =>
-          item.opportunityId === opportunityId
-            ? { ...item, status, updatedAt: new Date().toISOString() }
-            : item,
-        ),
-      )
-      showToast('Status updated', `Moved to "${getStatusLabel(status)}"`)
-    },
-    [showToast],
-  )
-
-  const toggleDocumentItem = useCallback((opportunityId: string, documentId: string) => {
-    setTrackedApplications((prev) =>
-      prev.map((item) => {
-        if (item.opportunityId !== opportunityId) return item
-        const nextDocs = item.documents.map((doc) =>
-          doc.id === documentId ? { ...doc, completed: !doc.completed } : doc,
-        )
-        const anyCompleted = nextDocs.some((doc) => doc.completed)
-        const nextStatus: ApplicationStatus =
-          item.status === 'saved' && anyCompleted ? 'preparing' : item.status
-        return {
-          ...item,
-          status: nextStatus,
-          documents: nextDocs,
-          updatedAt: new Date().toISOString(),
-        }
-      }),
-    )
-  }, [])
-
-  const updateApplicationDrafts = useCallback(
-    (
-      opportunityId: string,
-      payload: Partial<Pick<TrackedApplication, 'notes' | 'cvDraftNote' | 'motivationLetterDraft'>>,
-    ) => {
-      setTrackedApplications((prev) =>
-        prev.map((item) =>
-          item.opportunityId === opportunityId
-            ? { ...item, ...payload, updatedAt: new Date().toISOString() }
-            : item,
-        ),
-      )
-    },
-    [],
-  )
-
   const openOpportunityDetail = useCallback((opportunityId: string) => {
     setSelectedOpportunityId(opportunityId)
   }, [])
@@ -274,8 +159,7 @@ export function CareerkuProvider({ children }: { children: ReactNode }) {
 
   const resetDemoData = useCallback(() => {
     setProfile(DEFAULT_STUDENT_PROFILE)
-    setTrackedApplications(createInitialTrackedApplications())
-    showToast('Demo data reset', 'Profile and tracker restored to default values.', 'info')
+    showToast('Demo data reset', 'Profile restored to default values.', 'info')
   }, [showToast])
 
   const value = useMemo<CareerkuContextValue>(
@@ -287,13 +171,6 @@ export function CareerkuProvider({ children }: { children: ReactNode }) {
       addExperience,
       removeExperience,
       opportunities,
-      trackedApplications,
-      getTrackedByOpportunityId,
-      trackOpportunity,
-      untrackOpportunity,
-      updateApplicationStatus,
-      toggleDocumentItem,
-      updateApplicationDrafts,
       selectedOpportunity,
       openOpportunityDetail,
       closeOpportunityDetail,
@@ -312,13 +189,6 @@ export function CareerkuProvider({ children }: { children: ReactNode }) {
       addExperience,
       removeExperience,
       opportunities,
-      trackedApplications,
-      getTrackedByOpportunityId,
-      trackOpportunity,
-      untrackOpportunity,
-      updateApplicationStatus,
-      toggleDocumentItem,
-      updateApplicationDrafts,
       selectedOpportunity,
       openOpportunityDetail,
       closeOpportunityDetail,

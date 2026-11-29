@@ -4,10 +4,8 @@ import { CareerkuProvider } from '@/hooks'
 import {
   AnalyzePage,
   AuthPage,
-  DashboardPage,
   DiscoverPage,
   ProfilePage,
-  TrackerPage,
   WelcomePage,
 } from '@/pages'
 
@@ -28,9 +26,9 @@ export function App() {
         <Route path="/register" element={<AuthPage initialMode="register" />} />
         <Route element={<AppWorkspaceLayout />}>
           <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<Navigate to="/discover" replace />} />
           <Route path="/analyze" element={<AnalyzePage />} />
-          <Route path="/tracker" element={<TrackerPage />} />
+          <Route path="/tracker" element={<Navigate to="/discover" replace />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

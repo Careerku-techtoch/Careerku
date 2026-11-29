@@ -2,8 +2,6 @@ export type OpportunityCategory = 'internship' | 'competition' | 'scholarship'
 
 export type WorkMode = 'Remote' | 'Hybrid' | 'On-site' | 'Online'
 
-export type ApplicationStatus = 'saved' | 'preparing' | 'applied' | 'interview'
-
 export type MatchTier = 'high' | 'medium' | 'low'
 
 export interface ApiResponse<T> {
@@ -38,18 +36,6 @@ export interface StudentProfile {
   interests: string[]
   preferredCategories: OpportunityCategory[]
   experiences: ExperienceItem[]
-}
-
-export interface DocumentChecklistTemplate {
-  id: string
-  label: string
-  category: 'cv' | 'motivation_letter' | 'academic' | 'portfolio' | 'other'
-  required: boolean
-  tip: string
-}
-
-export interface DocumentChecklistItem extends DocumentChecklistTemplate {
-  completed: boolean
 }
 
 export interface PrioritySkillRecommendation {
@@ -101,7 +87,13 @@ export interface Opportunity {
   sourceName: string
   benefitLabel: string
   requirements: OpportunityRequirements
-  defaultDocuments: DocumentChecklistTemplate[]
+  defaultDocuments: {
+    id: string
+    label: string
+    category: 'cv' | 'motivation_letter' | 'academic' | 'portfolio' | 'other'
+    required: boolean
+    tip: string
+  }[]
   cvHighlights: string[]
   motivationLetterPrompts: string[]
   aiImprovementMeta?: AiImprovementMeta
@@ -130,17 +122,6 @@ export interface MatchEvaluation {
 
 export interface EnrichedOpportunity extends Opportunity {
   match: MatchEvaluation
-}
-
-export interface TrackedApplication {
-  opportunityId: string
-  status: ApplicationStatus
-  savedAt: string
-  updatedAt: string
-  documents: DocumentChecklistItem[]
-  notes: string
-  cvDraftNote: string
-  motivationLetterDraft: string
 }
 
 export interface ToastMessage {

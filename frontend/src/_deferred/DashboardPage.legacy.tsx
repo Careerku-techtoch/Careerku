@@ -16,15 +16,16 @@ import {
   UserRound,
 } from 'lucide-react'
 import {
-  CareerkuMatchGauge,
   DeadlinePulseGlyph,
   DocumentReadyGlyph,
   HighMatchGlyph,
   MatchIndexGlyph,
-} from '@/components'
-import type { OpportunityCategory } from '@/types'
-import { useCareerku } from '@/hooks'
-import { formatDateID, getCategoryLabel, getDaysUntilDeadline, getStatusLabel } from '@/utils'
+} from '@/components/DashboardIcons'
+import type { OpportunityCategory, StudentProfile } from '@/types'
+import { formatDateID, getCategoryLabel, getDaysUntilDeadline } from '@/utils/format'
+import { CareerkuMatchGauge } from './components/CareerkuMatchGauge'
+import { getStatusLabel } from './tracker/status.legacy'
+import type { LegacyTrackerState } from './tracker/useTrackerState.legacy'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -83,15 +84,17 @@ function getBarToneClass(value: number): string {
   return 'bg-[var(--status-danger)]'
 }
 
-export function DashboardPage() {
+export function DashboardPage({
+  profile,
+  tracker,
+  openOpportunityDetail,
+}: {
+  profile: StudentProfile
+  tracker: LegacyTrackerState
+  openOpportunityDetail: (opportunityId: string) => void
+}) {
   const navigate = useNavigate()
-  const {
-    profile,
-    opportunities,
-    trackedApplications,
-    openOpportunityDetail,
-    toggleDocumentItem,
-  } = useCareerku()
+  const { opportunities, trackedApplications, toggleDocumentItem } = tracker
 
   const [categoryFilter, setCategoryFilter] = useState<'all' | OpportunityCategory>('all')
 

@@ -1,12 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { studentProfileSchema } from '@/domain/schemas'
-import {
-  legacyProfileSchema,
-  legacyThemeSchema,
-  legacyTrackedApplicationsSchema,
-} from '@/hooks/legacyStorageSchemas'
-import { createInitialTrackedApplications, DEFAULT_STUDENT_PROFILE } from './mockData'
+import { legacyProfileSchema, legacyThemeSchema } from '@/hooks/legacyStorageSchemas'
+import { DEFAULT_STUDENT_PROFILE } from './mockData'
 import { SAMPLE_STUDENT_PROFILE } from './sampleData'
 import { loadJson, removeAllCareerkuKeys, saveJson } from './storage'
 
@@ -112,6 +108,7 @@ describe('removeAllCareerkuKeys', () => {
   it('removes all prefixed keys while keeping other applications’ keys', () => {
     const storage = installStorage({
       careerku_profile_v2: '{}',
+      careerku_tracked_v2: '[]',
       careerku_theme_v1: '"dark"',
       other_app: '"keep"',
       careerku_profile_v3: '{}',
@@ -124,7 +121,14 @@ describe('removeAllCareerkuKeys', () => {
     removeAllCareerkuKeys()
 
     expect(storage.length).toBe(4)
-    for (const key of ['careerku_profile_v2', 'careerku_theme_v1', 'careerku_profile_v3', 'careerku_']) {
+    const careerkuKeys = [
+      'careerku_profile_v2',
+      'careerku_tracked_v2',
+      'careerku_theme_v1',
+      'careerku_profile_v3',
+      'careerku_',
+    ]
+    for (const key of careerkuKeys) {
       expect(storage.getItem(key)).toBeNull()
     }
     for (const key of ['other_app', 'careerku', 'other_careerku_profile', 'Careerku_profile']) {
@@ -181,53 +185,36 @@ describe('inaccessible storage', () => {
 
 describe('Careerku persistence compatibility', () => {
   const profileKey = 'careerku_profile_v2'
-  const trackedKey = 'careerku_tracked_v2'
   const themeKey = 'careerku_theme_v1'
 
-  it('loads legacy profile, tracker, and theme data and preserves extra stored fields', () => {
+  it('loads legacy profile and theme data and preserves extra stored fields', () => {
     const profile = {
       ...DEFAULT_STUDENT_PROFILE,
       name: 'Saved Student',
       experiences: DEFAULT_STUDENT_PROFILE.experiences.map((item) => ({ ...item, custom: true })),
       extraPreference: 'keep',
     }
-    const trackedFallback = createInitialTrackedApplications()
-    const tracked = trackedFallback.map((item) => ({
-      ...item,
-      notes: 'Saved note',
-      documents: item.documents.map((doc) => ({ ...doc, custom: true })),
-    }))
     const storage = installStorage({
       [profileKey]: JSON.stringify(profile),
-      [trackedKey]: JSON.stringify(tracked),
       [themeKey]: '"dark"',
     })
 
     const loadedProfile = loadJson(profileKey, legacyProfileSchema, DEFAULT_STUDENT_PROFILE)
-    const loadedTracked = loadJson(trackedKey, legacyTrackedApplicationsSchema, trackedFallback)
     expect(loadedProfile).toStrictEqual(profile)
-    expect(loadedTracked).toStrictEqual(tracked)
     expect(loadJson(themeKey, legacyThemeSchema, 'light')).toBe('dark')
 
     saveJson(profileKey, loadedProfile)
-    saveJson(trackedKey, loadedTracked)
     expect(JSON.parse(storage.getItem(profileKey) ?? 'null')).toStrictEqual(profile)
-    expect(JSON.parse(storage.getItem(trackedKey) ?? 'null')).toStrictEqual(tracked)
-    expect(storage.length).toBe(3)
+    expect(storage.length).toBe(2)
   })
 
-  it('rejects invalid legacy profile, tracker checklist, and theme data', () => {
-    const trackedFallback = createInitialTrackedApplications()
-    const [tracked] = trackedFallback
-    const [document] = tracked.documents
+  it('rejects invalid legacy profile and theme data', () => {
     installStorage({
       [profileKey]: JSON.stringify({ ...DEFAULT_STUDENT_PROFILE, skills: [1] }),
-      [trackedKey]: JSON.stringify([{ ...tracked, documents: [{ ...document, completed: 'yes' }] }]),
       [themeKey]: '"system"',
     })
 
     expect(loadJson(profileKey, legacyProfileSchema, DEFAULT_STUDENT_PROFILE)).toBe(DEFAULT_STUDENT_PROFILE)
-    expect(loadJson(trackedKey, legacyTrackedApplicationsSchema, trackedFallback)).toBe(trackedFallback)
     expect(loadJson(themeKey, legacyThemeSchema, 'light')).toBe('light')
   })
 
