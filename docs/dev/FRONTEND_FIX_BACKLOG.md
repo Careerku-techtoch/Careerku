@@ -452,7 +452,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do:** daftar `ActionTask` (open/done), `title`, `doneCriteria`, `why`/`hint` (label "Curated guidance"), tombol "Add evidence" (memprefill `EvidenceForm` dengan skill task) untuk kind kompetensi, tautan "Go to Profile" untuk `complete_profile_field`. Bagian terpisah "Blocking criteria" untuk `blockers`.
 - **Acceptance:** tidak ada checkbox manual (D-07); task `done` menampilkan bukti pemenuhnya.
 
-### [ ] T-305 `ReassessmentPanel`  `P1 · B · M · dep: T-100`
+### [x] T-305 `ReassessmentPanel`  `P1 · B · M · dep: T-100`
 - **Do:** tombol "Reassess", ringkasan "n of m gaps closed since baseline", daftar perubahan (`from → to`, `improved/regressed`), dan riwayat snapshot (waktu + label).
 - **Acceptance:** setelah evidence berlink ditambahkan lalu Reassess, perubahan `→ Supported` tampil. Versi minimal (hitungan saja) diterima bila waktu mepet.
 
