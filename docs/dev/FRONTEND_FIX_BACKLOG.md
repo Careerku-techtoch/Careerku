@@ -460,7 +460,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do:** `sample` → "Sample data", `fixture` → "Fixture result", `extracted` → "Extracted <tanggal>" + tautan sumber bila ada.
 - **Acceptance:** muncul di Card, Drawer, dan header Analyze.
 
-### [ ] T-307 `ExtractOpportunityPanel`  `P0 · C · L · dep: T-150, T-450, T-230`
+### [x] T-307 `ExtractOpportunityPanel`  `P0 · C · L · dep: T-150, T-450, T-230`
 - **Files:** `components/extraction/ExtractOpportunityPanel.tsx`.
 - **Do:** panel samping (pola seperti Drawer) dengan 3 langkah: **Input** (textarea teks posting wajib, URL sumber opsional, unggah poster opsional jika T-451), **Review** (field editable: title, organisasi, deadline, dan daftar requirement yang dapat diedit/dihapus/diubah dimensinya; item `needsVerification` disorot; kutipan `sourceText` tampil), **Save** (checkbox wajib "I reviewed these requirements"; tombol Save menjalankan `addExtractedOpportunity`).
 - **Acceptance:** error jaringan atau payload invalid → pesan jelas dan **tidak ada yang tersimpan**; mode fixture menampilkan banner "FIXTURE MODE: this returns a pre-made result regardless of your input"; opportunity tersimpan punya `origin` benar, `sourceText`, `sourceUrl`, `extractedAt` dari `meta`.
@@ -544,7 +544,7 @@ Ganti klaim menjadi jujur. Tabel lokasi (verifikasi dengan `grep`):
 Tambahan: pada Auth, beri catatan "Demo sign-in: no account is created" jika memang mock (jangan klaim akun nyata).
 - **Acceptance:** grep regresi (Bagian 9, butir 2) bersih di `WelcomePage`, `AuthPage`, `index.html`. Tidak ada statistik tanpa dasar.
 
-### [ ] T-450 Klien ekstraksi dan mode fixture  `P0 · C · M · dep: T-150`
+### [x] T-450 Klien ekstraksi dan mode fixture  `P0 · C · M · dep: T-150`
 - **Files:** `services/extraction.ts`, `services/extractionFixtures.ts`, `utils/env.ts`, `.env.example`.
 - **Do:**
   - Tambah env `VITE_EXTRACTION_MODE` = `live` | `fixture` (default `fixture`) ke skema Zod di `env.ts`.
