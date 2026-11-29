@@ -1,4 +1,6 @@
 export { AppShell } from './AppShell'
+export { AssessmentChips } from './assessment/AssessmentChips'
+export { AssessmentSummary } from './assessment/AssessmentSummary'
 export { CareerkuLogo } from './CareerkuLogo'
 export {
   DeadlinePulseGlyph,

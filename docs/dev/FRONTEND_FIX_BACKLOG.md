@@ -436,7 +436,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do:** props `{ status: RequirementStatus }`; label sesuai `LLM_CONTEXT.md` Bagian 5; warna dari `--status-success|warning|danger` dan netral untuk `unable_to_assess`/`not_stated`.
 - **Acceptance:** semua 7 status terender dengan label teks yang benar.
 
-### [ ] T-301 `AssessmentSummary` dan `AssessmentChips`  `P0 · B · M · dep: T-100`
+### [x] T-301 `AssessmentSummary` dan `AssessmentChips`  `P0 · B · M · dep: T-100`
 - **Do:** `AssessmentSummary` (panel tiga dimensi terpisah, tanpa angka gabungan). `AssessmentChips` (versi inline untuk kartu): `Formal 3/3 met · Competency 4/6 stated · Evidence 2/4 with link`.
 - **Acceptance:** tidak ada tanda `%`; angka hanya hitungan dari `AssessmentSummary`.
 
