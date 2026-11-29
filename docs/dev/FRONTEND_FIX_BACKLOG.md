@@ -359,7 +359,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** `normalizeSkill`, `skillsMatch`, `SKILL_ALIAS_GROUPS` (Bagian 2.2). Kesetaraan = string kanonik sama ATAU berada dalam satu grup alias. **Dilarang** `includes`/substring antar skill.
 - **Acceptance:** kasus S1, S2, S11 lulus; `skillsMatch('ReactJS','React') === true`; `skillsMatch('Django','Go') === false`; `skillsMatch('Java','JavaScript') === false`.
 
-### [ ] T-111 Pencocokan jurusan  `P0 · A · S · dep: T-100`
+### [x] T-111 Pencocokan jurusan  `P0 · A · S · dep: T-100`
 - **Files:** `src/domain/majors.ts`, `majors.test.ts`.
 - **Do:** `majorMatches` dengan normalisasi + `MAJOR_ALIAS_GROUPS`; tanpa substring.
 - **Acceptance:** F6, F8 lulus; "Computer Science" ≠ "Computer Science and Electronics" kecuali didaftarkan sebagai alias.
