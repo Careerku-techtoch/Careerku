@@ -342,7 +342,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Files:** `package.json`, `package-lock.json`, `src/domain/smoke.test.ts`.
 - **Acceptance:** `npm run check` hijau. Tidak ada dependency lain yang ditambah selain Vitest dan dependensi langsungnya.
 
-### [ ] T-002 Mekanisme karantina `_deferred`  `P0 · A · S · dep: T-001`
+### [x] T-002 Mekanisme karantina `_deferred`  `P0 · A · S · dep: T-001`
 - **Do:** buat `src/_deferred/`. Tambah `"exclude": ["src/_deferred"]` ke `tsconfig.app.json`. Konfigurasikan oxlint mengabaikan folder itu (`ignorePatterns` di `.oxlintrc.json`, atau `--ignore-pattern`; ikuti dokumentasi oxlint). Pastikan Vitest tidak mengumpulkan tes dari sana.
 - **Acceptance:** file TS yang rusak di `_deferred` tidak membuat `npm run check` gagal.
 
