@@ -478,7 +478,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
   - Judul header profil (~364) `GPA {gpa ?? '—'} • Semester {semester ?? '—'}` (nullable).
 - **Acceptance:** tidak ada tautan ke Dashboard/Tracker; AppShell tidak crash saat `gpa`/`semester` null.
 
-### [ ] T-410 `DiscoverPage`  `P0 · B · L · dep: T-230, T-301`
+### [x] T-410 `DiscoverPage`  `P0 · B · L · dep: T-230, T-301`
 - **Files:** `pages/DiscoverPage.tsx`.
 - **Do:**
   - Hapus tab kategori (~126–134, 158) dan KPI berbasis skor (~138–143, ~269–283); hapus filter `onlyHighMatch` (~39, 159, 394) dan sort `match` (~173).

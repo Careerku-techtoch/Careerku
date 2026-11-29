@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
+import { ExtractOpportunityPanel } from '@/components/extraction/ExtractOpportunityPanel'
 import { OpportunityCard } from '@/components/OpportunityCard'
 import { useCareerku } from '@/hooks'
 import {
@@ -16,8 +17,10 @@ const controlClass = 'w-full min-w-0 rounded-xl border border-[var(--border-subt
 const labelClass = 'text-sm font-medium text-[var(--text-primary)]'
 
 export function DiscoverPage() {
-  const { opportunities, assessments, openOpportunityDetail } = useCareerku()
+  const { opportunities, assessments, addExtractedOpportunity, openOpportunityDetail, showToast } =
+    useCareerku()
   const [filters, setFilters] = useState(defaultFilters)
+  const [isExtractOpen, setIsExtractOpen] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const filterKey = `${filters.formalEligibility}|${filters.sortBy}`
   const previousFilterKey = useRef(filterKey)
@@ -59,9 +62,25 @@ export function DiscoverPage() {
 
   return (
     <section ref={sectionRef} aria-labelledby="opportunities-heading" className="space-y-6 pb-6 pt-2">
-      <h1 id="opportunities-heading" data-anim="header" className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-        Opportunities
-      </h1>
+      <div
+        data-anim="header"
+        className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <h1
+          id="opportunities-heading"
+          className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+        >
+          Opportunities
+        </h1>
+        <button
+          type="button"
+          onClick={() => setIsExtractOpen(true)}
+          className="careerku-btn-primary inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)] sm:text-sm"
+        >
+          <Plus aria-hidden="true" className="size-4" />
+          <span>Add opportunity</span>
+        </button>
+      </div>
 
       <dl aria-label="Internship summary" className="grid gap-3 sm:grid-cols-3">
         {[
@@ -155,6 +174,15 @@ export function DiscoverPage() {
           </div>
         )}
       </div>
+
+      <ExtractOpportunityPanel
+        isOpen={isExtractOpen}
+        onClose={() => setIsExtractOpen(false)}
+        onSave={(draft) => {
+          const created = addExtractedOpportunity(draft)
+          showToast('Opportunity added', created.title)
+        }}
+      />
     </section>
   )
 }
