@@ -420,7 +420,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** implementasikan API Bagian 2.5. `assessments` dihitung dengan `useMemo` dari `opportunities` + `profile` (memanggil `assessOpportunity`). `startPlan` menyimpan snapshot `baseline` + plan; `reassess` menyimpan snapshot `reassessment` dan mengembalikan diff terhadap baseline (atau snapshot terakhir bila baseline tidak ada). Toast `addClaimedSkill`: `Skill added as a claim. Add evidence to support it.` (BUKAN "included in your Match Score").
 - **Acceptance:** `addClaimedSkill` tidak mengubah status menjadi `supported` (tes store/engine); `deleteAllLocalData` membersihkan semua key `careerku_*`; build hijau setelah halaman dimigrasi (T-4xx). Jika halaman belum dimigrasi, gunakan branch integrasi yang sama; jangan meninggalkan `main` dalam keadaan merah.
 
-### [ ] T-240 Konfigurasi scope  `P0 · A · S · dep: T-100`
+### [x] T-240 Konfigurasi scope  `P0 · A · S · dep: T-100`
 - **Files:** `src/config/scope.ts`.
 - **Do:** `export const ACTIVE_CATEGORIES = ['internship'] as const`. Store hanya mengekspos opportunity dengan kategori aktif.
 - **Acceptance:** tidak ada filter kategori hard-coded lain di halaman.
@@ -456,7 +456,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do:** tombol "Reassess", ringkasan "n of m gaps closed since baseline", daftar perubahan (`from → to`, `improved/regressed`), dan riwayat snapshot (waktu + label).
 - **Acceptance:** setelah evidence berlink ditambahkan lalu Reassess, perubahan `→ Supported` tampil. Versi minimal (hitungan saja) diterima bila waktu mepet.
 
-### [ ] T-306 `DataOriginBadge`  `P0 · B · S · dep: T-100`
+### [x] T-306 `DataOriginBadge`  `P0 · B · S · dep: T-100`
 - **Do:** `sample` → "Sample data", `fixture` → "Fixture result", `extracted` → "Extracted <tanggal>" + tautan sumber bila ada.
 - **Acceptance:** muncul di Card, Drawer, dan header Analyze.
 
