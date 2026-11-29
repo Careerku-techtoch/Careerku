@@ -1,4 +1,4 @@
-import type { ApplicationStatus, OpportunityCategory } from '@/types'
+import type { OpportunityCategory } from '@/types'
 
 const MONTHS_EN = [
   'January',
@@ -51,18 +51,5 @@ export function getCategoryLabel(category: OpportunityCategory): string {
       return 'Competition'
     case 'scholarship':
       return 'Scholarship'
-  }
-}
-
-export function getStatusLabel(status: ApplicationStatus): string {
-  switch (status) {
-    case 'saved':
-      return 'Saved'
-    case 'preparing':
-      return 'Preparing Docs'
-    case 'applied':
-      return 'Applied'
-    case 'interview':
-      return 'In Review'
   }
 }

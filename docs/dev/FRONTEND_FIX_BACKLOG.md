@@ -389,7 +389,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 
 ## 5. Task — Fase 2: Data dan store
 
-### [ ] T-200 Karantina kode lama  `P0 · A · M · dep: T-002`
+### [x] T-200 Karantina kode lama  `P0 · A · M · dep: T-002`
 - **Do (pindahkan, jangan hapus):**
   - `pages/DashboardPage.tsx` → `_deferred/DashboardPage.legacy.tsx`
   - `pages/TrackerPage.tsx` → `_deferred/tracker/TrackerPage.legacy.tsx`
@@ -415,12 +415,12 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** `loadJson(key, schema, fallback)`, `saveJson(key, value)`, `removeAllCareerkuKeys()`; semua dibungkus try/catch; validasi Zod saat load.
 - **Acceptance:** data korup di localStorage tidak membuat aplikasi crash (kembali ke default); tidak ada akses `localStorage` di tempat lain (grep DoD).
 
-### [ ] T-230 Tulis ulang store dan context  `P0 · A · L · dep: T-120, T-130, T-140, T-200, T-210, T-220`
+### [x] T-230 Tulis ulang store dan context  `P0 · A · L · dep: T-120, T-130, T-140, T-200, T-210, T-220`
 - **Files:** `hooks/careerkuContext.ts`, `hooks/useCareerkuStore.tsx`.
 - **Do:** implementasikan API Bagian 2.5. `assessments` dihitung dengan `useMemo` dari `opportunities` + `profile` (memanggil `assessOpportunity`). `startPlan` menyimpan snapshot `baseline` + plan; `reassess` menyimpan snapshot `reassessment` dan mengembalikan diff terhadap baseline (atau snapshot terakhir bila baseline tidak ada). Toast `addClaimedSkill`: `Skill added as a claim. Add evidence to support it.` (BUKAN "included in your Match Score").
 - **Acceptance:** `addClaimedSkill` tidak mengubah status menjadi `supported` (tes store/engine); `deleteAllLocalData` membersihkan semua key `careerku_*`; build hijau setelah halaman dimigrasi (T-4xx). Jika halaman belum dimigrasi, gunakan branch integrasi yang sama; jangan meninggalkan `main` dalam keadaan merah.
 
-### [ ] T-240 Konfigurasi scope  `P0 · A · S · dep: T-100`
+### [x] T-240 Konfigurasi scope  `P0 · A · S · dep: T-100`
 - **Files:** `src/config/scope.ts`.
 - **Do:** `export const ACTIVE_CATEGORIES = ['internship'] as const`. Store hanya mengekspos opportunity dengan kategori aktif.
 - **Acceptance:** tidak ada filter kategori hard-coded lain di halaman.
@@ -431,32 +431,32 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 
 Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, status **tidak hanya warna** (selalu ada teks + ikon), memakai CSS variables yang ada.
 
-### [ ] T-300 `RequirementStatusBadge`  `P0 · B · S · dep: T-100`
+### [x] T-300 `RequirementStatusBadge`  `P0 · B · S · dep: T-100`
 - **Files:** `components/assessment/RequirementStatusBadge.tsx`.
 - **Do:** props `{ status: RequirementStatus }`; label sesuai `LLM_CONTEXT.md` Bagian 5; warna dari `--status-success|warning|danger` dan netral untuk `unable_to_assess`/`not_stated`.
 - **Acceptance:** semua 7 status terender dengan label teks yang benar.
 
-### [ ] T-301 `AssessmentSummary` dan `AssessmentChips`  `P0 · B · M · dep: T-100`
+### [x] T-301 `AssessmentSummary` dan `AssessmentChips`  `P0 · B · M · dep: T-100`
 - **Do:** `AssessmentSummary` (panel tiga dimensi terpisah, tanpa angka gabungan). `AssessmentChips` (versi inline untuk kartu): `Formal 3/3 met · Competency 4/6 stated · Evidence 2/4 with link`.
 - **Acceptance:** tidak ada tanda `%`; angka hanya hitungan dari `AssessmentSummary`.
 
-### [ ] T-302 `RequirementList`  `P0 · B · M · dep: T-300`
+### [x] T-302 `RequirementList`  `P0 · B · M · dep: T-300`
 - **Do:** daftar `RequirementResult` dikelompokkan per `dimension`; tiap baris: `label`, badge, `reason`, penanda "Preferred", penanda "Needs verification" (bila `needsVerification`), dan `sourceText` (dapat dibuka/tutup) bila ada.
 - **Acceptance:** `reason` selalu tampil; baris tanpa `reason` tidak mungkin (tipe mewajibkan).
 
-### [ ] T-303 `EvidenceForm` dan `EvidenceList`  `P0 · B · M · dep: T-100`
+### [x] T-303 `EvidenceForm` dan `EvidenceList`  `P0 · B · M · dep: T-100`
 - **Do:** form: type, title, description, url (opsional, validasi http(s)), skills (multi-input chip; boleh diprefill dengan satu skill dari task). Daftar bukti dengan badge "Has public link" / "No link" dan tombol hapus.
 - **Acceptance:** url tidak valid ditolak dengan pesan; `coursework` menampilkan catatan "Coursework alone counts as partial support".
 
-### [ ] T-304 `ActionPlanPanel`  `P0 · B · M · dep: T-100`
+### [x] T-304 `ActionPlanPanel`  `P0 · B · M · dep: T-100`
 - **Do:** daftar `ActionTask` (open/done), `title`, `doneCriteria`, `why`/`hint` (label "Curated guidance"), tombol "Add evidence" (memprefill `EvidenceForm` dengan skill task) untuk kind kompetensi, tautan "Go to Profile" untuk `complete_profile_field`. Bagian terpisah "Blocking criteria" untuk `blockers`.
 - **Acceptance:** tidak ada checkbox manual (D-07); task `done` menampilkan bukti pemenuhnya.
 
-### [ ] T-305 `ReassessmentPanel`  `P1 · B · M · dep: T-100`
+### [x] T-305 `ReassessmentPanel`  `P1 · B · M · dep: T-100`
 - **Do:** tombol "Reassess", ringkasan "n of m gaps closed since baseline", daftar perubahan (`from → to`, `improved/regressed`), dan riwayat snapshot (waktu + label).
 - **Acceptance:** setelah evidence berlink ditambahkan lalu Reassess, perubahan `→ Supported` tampil. Versi minimal (hitungan saja) diterima bila waktu mepet.
 
-### [ ] T-306 `DataOriginBadge`  `P0 · B · S · dep: T-100`
+### [x] T-306 `DataOriginBadge`  `P0 · B · S · dep: T-100`
 - **Do:** `sample` → "Sample data", `fixture` → "Fixture result", `extracted` → "Extracted <tanggal>" + tautan sumber bila ada.
 - **Acceptance:** muncul di Card, Drawer, dan header Analyze.
 
@@ -469,7 +469,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 
 ## 7. Task — Fase 4: Halaman dan navigasi (B)
 
-### [ ] T-400 Route, nav, shell  `P0 · B · M · dep: T-230`
+### [x] T-400 Route, nav, shell  `P0 · B · M · dep: T-230`
 - **Files:** `App.tsx`, `components/AppShell.tsx`, `pages/index.ts`.
 - **Do:**
   - Route: `/` Welcome, `/login`, `/register`, `/discover`, `/analyze`, `/profile`. `/dashboard` dan `/tracker` → `<Navigate to="/discover" replace />`.
@@ -488,7 +488,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
   - Hapus tombol/aksi Track (`trackOpportunity`, `untrackOpportunity`).
 - **Acceptance:** tidak ada `.match.` di file; kartu menampilkan `AssessmentChips` + `DataOriginBadge`.
 
-### [ ] T-411 `OpportunityCard` dan `OpportunityDetailDrawer`  `P0 · B · L · dep: T-301, T-302, T-306, T-230`
+### [x] T-411 `OpportunityCard` dan `OpportunityDetailDrawer`  `P0 · B · L · dep: T-301, T-302, T-306, T-230`
 - **Do (Card):** ganti `CareerkuMatchGauge` (~4, 56–57) dengan `AssessmentChips`; hapus cabang kategori (~85) selain internship; tambah `DataOriginBadge`.
 - **Do (Drawer):** ganti `MatchBadge` (~22, 93), `readinessSummary` (~96), `ruleChecks` (~164+), daftar skill matched/missing (~197–240) dengan `RequirementList`; ganti teks "Verified …" (~130) dengan `DataOriginBadge`; hapus "Required Documents" (~244+) dan tombol Track (~265–302). CTA utama: "Open assessment" → `navigate('/analyze?opportunity=<id>')` dan menutup drawer. Tampilkan `sourceUrl` bila ada.
 - **Acceptance:** tidak ada `.match.`; drawer dapat ditutup dengan Escape dan tombol tutup; tautan sumber terbuka di tab baru dengan `rel="noopener noreferrer"`.
@@ -507,7 +507,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
   - Tampilkan **gap per peluang**, bukan saran generik. `curatedGuidance.portfolioIdeas` boleh muncul sebagai "Curated idea" di dalam task terkait skill-nya.
 - **Acceptance:** golden path E2E (Bagian 9) berjalan; tidak ada `%`; tidak ada `.match.`; memilih peluang lain menghasilkan penilaian terpisah.
 
-### [ ] T-430 `ProfilePage`  `P0 · B · L · dep: T-230, T-303`
+### [x] T-430 `ProfilePage`  `P0 · B · L · dep: T-230, T-303`
 - **Files:** `pages/ProfilePage.tsx`.
 - **Do:**
   - GPA/semester **boleh kosong** → simpan `null` (perbaiki `Number(gpa) || 0` dan `Math.max(1, …|| 1)` ~79–88). Validasi: GPA 0–4, semester 1–14 jika diisi.
@@ -519,7 +519,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
   - Teks ~137 ("Used by rule-based matching to verify…") → "Used to check formal eligibility (GPA, semester, major)."
 - **Acceptance:** profil kosong tidak crash; penilaian menunjukkan `unable_to_assess` untuk field kosong; tombol hapus data bekerja.
 
-### [ ] T-440 Kejujuran copy (Welcome, Auth, title)  `P0 · B · M · dep: T-400`
+### [x] T-440 Kejujuran copy (Welcome, Auth, title)  `P0 · B · M · dep: T-400`
 Ganti klaim menjadi jujur. Tabel lokasi (verifikasi dengan `grep`):
 
 | File:baris | Sekarang (inti) | Ganti menjadi |

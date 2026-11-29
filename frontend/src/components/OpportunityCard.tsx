@@ -1,146 +1,87 @@
-import { Check, MapPin, Sparkles } from 'lucide-react'
-import type { EnrichedOpportunity, OpportunityCategory } from '@/types'
-import { formatDateID, getCategoryLabel, getDaysUntilDeadline } from '@/utils'
-import { CareerkuMatchGauge } from './CareerkuMatchGauge'
-
-const CATEGORY_TOP_BARS: Record<OpportunityCategory, string> = {
-  internship: 'bg-[var(--cat-internship)]',
-  scholarship: 'bg-[var(--cat-scholarship)]',
-  competition: 'bg-[var(--cat-competition)]',
-}
+import { MapPin } from 'lucide-react'
+import type { AssessmentResult, Opportunity } from '@/domain/types'
+import { formatDateID, getDaysUntilDeadline } from '@/utils/format'
+import { AssessmentChips } from './assessment/AssessmentChips'
+import { DataOriginBadge } from './assessment/DataOriginBadge'
 
 interface OpportunityCardProps {
-  opportunity: EnrichedOpportunity
-  isTracked: boolean
+  opportunity: Opportunity
+  assessment: AssessmentResult | undefined
+  supportedCount?: number
   onViewDetails: (id: string) => void
-  onToggleTrack: (id: string) => void
 }
 
-export function OpportunityCard({
-  opportunity,
-  isTracked,
-  onViewDetails,
-  onToggleTrack,
-}: OpportunityCardProps) {
-  const daysLeft = Math.max(0, getDaysUntilDeadline(opportunity.deadline))
-  const isUrgent = daysLeft <= 14
-  const totalTechSkills = opportunity.requirements.technicalSkills.length
-  const matchedTechSkills = opportunity.match.matchedSkills.length
+export function OpportunityCard({ opportunity, assessment, supportedCount, onViewDetails }: OpportunityCardProps) {
+  const { id, orgAccent, orgInitials, organization, location, workMode, title, summary, deadline } = opportunity
+  const assessmentSummary = assessment?.opportunityId === id ? assessment.summary : undefined
+  const daysLeft = deadline ? getDaysUntilDeadline(deadline) : null
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-sm">
-      {/* Top 3px Category Accent Bar */}
-      <div className={`h-[3px] w-full ${CATEGORY_TOP_BARS[opportunity.category]}`} />
-
-      <div className="flex flex-1 flex-col justify-between p-5">
-        <div>
-          {/* Header Row: Org Avatar + Meta | Careerku C-Logo Match Gauge */}
-          <div className="flex items-center justify-between gap-2.5">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                style={{ backgroundColor: opportunity.orgAccent }}
-              >
-                {opportunity.orgInitials}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                  {opportunity.organization}
-                </p>
-                <p className="truncate text-xs text-[var(--text-secondary)]">
-                  {getCategoryLabel(opportunity.category)} • {opportunity.workMode}
-                </p>
-              </div>
-            </div>
-
-            <CareerkuMatchGauge
-              score={opportunity.match.score}
-              size="md"
-              className="shrink-0"
-            />
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] transition-colors hover:border-[var(--border-strong)]">
+      <div className="h-[3px] w-full shrink-0 bg-[var(--cat-internship)]" />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+            style={{ backgroundColor: orgAccent }}
+          >
+            {orgInitials}
+          </span>
+          <div className="min-w-0">
+            <p className="wrap-break-word text-xs font-semibold text-[var(--text-primary)]">{organization}</p>
+            <p className="text-xs text-[var(--text-secondary)]">{workMode ? `Internship · ${workMode}` : 'Internship'}</p>
           </div>
+        </div>
 
-          {/* Clickable Title & Summary */}
+        <h3 className="mt-3 wrap-break-word text-base font-bold leading-snug text-[var(--text-primary)]">
           <button
             type="button"
-            onClick={() => onViewDetails(opportunity.id)}
-            className="mt-3 block w-full cursor-pointer text-left"
+            onClick={() => onViewDetails(id)}
+            className="cursor-pointer rounded-sm text-left group-hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
           >
-            <h3 className="line-clamp-2 text-base font-bold leading-snug text-[var(--text-primary)] group-hover:underline">
-              {opportunity.title}
-            </h3>
+            {title}
           </button>
+        </h3>
+        {summary && <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">{summary}</p>}
 
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-            {opportunity.summary}
-          </p>
-
-          {/* Metadata Chips & Skill Coverage Hint */}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
-              <MapPin className="h-3 w-3 shrink-0" />
-              <span className="truncate max-w-[140px]">{opportunity.location}</span>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <DataOriginBadge origin={opportunity.origin} extractedAt={opportunity.extractedAt} sourceUrl={opportunity.sourceUrl} />
+          {location && (
+            <span className="inline-flex min-w-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs text-[var(--text-secondary)]">
+              <MapPin aria-hidden="true" className="size-3 shrink-0" />
+              <span className="wrap-break-word">{location}</span>
             </span>
+          )}
+        </div>
 
-            {opportunity.category === 'internship' ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-indigo-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-indigo)]">
-                <Sparkles className="h-3 w-3 shrink-0" />
-                <span>AI Analysis Ready</span>
-              </span>
-            ) : (
-              <span className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
-                Checklist Ready
-              </span>
-            )}
-          </div>
-
-          {totalTechSkills > 0 && (
-            <p className="mt-2.5 text-xs text-[var(--text-secondary)]">
-              <span className="font-semibold tabular-nums text-[var(--text-primary)]">
-                {matchedTechSkills}/{totalTechSkills}
-              </span>{' '}
-              core skills matched
+        <div className="mt-3 mb-4 flex-1 space-y-2">
+          {assessmentSummary ? <AssessmentChips summary={assessmentSummary} /> : (
+            <p className="text-xs text-[var(--text-secondary)]">Assessment unavailable.</p>
+          )}
+          {assessmentSummary && supportedCount !== undefined && (
+            <p className="text-xs text-[var(--text-secondary)]">
+              {supportedCount} {supportedCount === 1 ? 'requirement' : 'requirements'} supported
             </p>
           )}
         </div>
 
-        {/* Footer: Deadline & Dual Action Buttons */}
-        <div className="mt-4 border-t border-[var(--border-subtle)] pt-3.5">
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="text-[var(--text-secondary)]">
-              Due {formatDateID(opportunity.deadline)}
-            </span>
-            <span
-              className={`font-semibold tabular-nums ${
-                isUrgent ? 'text-[var(--status-danger-text)]' : 'text-[var(--text-secondary)]'
-              }`}
-            >
-              D-{daysLeft}
-            </span>
-          </div>
-
-          <div className="mt-3 grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => onViewDetails(opportunity.id)}
-              className="careerku-btn-secondary cursor-pointer rounded-full py-2 text-xs font-semibold"
-            >
-              View Details
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onToggleTrack(opportunity.id)}
-              className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition-all ${
-                isTracked
-                  ? 'border border-[var(--accent-indigo)]/30 bg-[var(--accent-indigo-soft)] text-[var(--accent-indigo)] hover:opacity-90'
-                  : 'careerku-btn-primary'
-              }`}
-            >
-              {isTracked && <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />}
-              <span>{isTracked ? 'Saved' : 'Save & Track'}</span>
-            </button>
-          </div>
+        <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3.5">
+          <p className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <span>{deadline ? <>Due <time dateTime={deadline}>{formatDateID(deadline)}</time></> : 'No deadline listed'}</span>
+            {daysLeft !== null && daysLeft >= 0 && (
+              <span className={`font-semibold tabular-nums ${daysLeft <= 14 ? 'text-[var(--status-danger-text)]' : ''}`}>
+                D-{daysLeft}
+              </span>
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={() => onViewDetails(id)}
+            className="careerku-btn-secondary w-full cursor-pointer rounded-full py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
+          >
+            View details
+          </button>
         </div>
       </div>
     </article>

@@ -4,7 +4,6 @@ import { opportunitySchema, studentProfileSchema } from '@/domain/schemas'
 import { normalizeSkill } from '@/domain/skills'
 import { diffEntries, toSnapshotEntries } from '@/domain/snapshots'
 import {
-  createInitialTrackedApplications,
   createSampleOpportunities,
   DEFAULT_STUDENT_PROFILE,
   MOCK_OPPORTUNITIES,
@@ -144,13 +143,13 @@ describe('sample data', () => {
     }
   })
 
-  it('preserves the legacy profile, opportunities, Tracker seed, and skill suggestions', () => {
+  it('preserves the legacy profile, internships, and skill suggestions', () => {
     expect(DEFAULT_STUDENT_PROFILE.name).toBe('Raka Pratama')
-    expect(MOCK_OPPORTUNITIES).toHaveLength(9)
-    expect(createInitialTrackedApplications().map(({ opportunityId }) => opportunityId)).toEqual([
-      'opp-goto-fe',
-      'opp-beasiswa-bi',
-      'opp-gemastik-rpl',
+    expect(MOCK_OPPORTUNITIES.map(({ category }) => category)).toEqual([
+      'internship',
+      'internship',
+      'internship',
+      'internship',
     ])
     expect(legacySuggestedSkills).toBe(SUGGESTED_SKILLS)
     expect(SUGGESTED_SKILLS).toHaveLength(14)

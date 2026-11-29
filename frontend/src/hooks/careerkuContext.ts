@@ -1,34 +1,38 @@
 import { createContext, useContext } from 'react'
 import type {
-  ApplicationStatus,
-  EnrichedOpportunity,
-  ExperienceItem,
+  ActionPlan,
+  AssessmentResult,
+  AssessmentSnapshot,
+  EvidenceItem,
+  Opportunity,
+  RequirementChange,
   StudentProfile,
-  ToastMessage,
-  TrackedApplication,
-} from '@/types'
+} from '@/domain/types'
+import type { ToastMessage } from '@/types'
 
 export type ThemeMode = 'light' | 'dark'
+export type ProfileUpdate = Partial<
+  Pick<StudentProfile, 'name' | 'email' | 'university' | 'major' | 'semester' | 'gpa' | 'interests'>
+>
+export type EvidenceDraft = Omit<EvidenceItem, 'id' | 'addedAt'>
 
 export interface CareerkuContextValue {
   profile: StudentProfile
-  updateProfile: (updater: Partial<StudentProfile>) => void
-  addSkill: (skill: string) => void
-  removeSkill: (skill: string) => void
-  addExperience: (exp: Omit<ExperienceItem, 'id'>) => void
-  removeExperience: (id: string) => void
-  opportunities: EnrichedOpportunity[]
-  trackedApplications: TrackedApplication[]
-  getTrackedByOpportunityId: (opportunityId: string) => TrackedApplication | undefined
-  trackOpportunity: (opportunityId: string, initialStatus?: ApplicationStatus) => void
-  untrackOpportunity: (opportunityId: string) => void
-  updateApplicationStatus: (opportunityId: string, status: ApplicationStatus) => void
-  toggleDocumentItem: (opportunityId: string, documentId: string) => void
-  updateApplicationDrafts: (
-    opportunityId: string,
-    payload: Partial<Pick<TrackedApplication, 'notes' | 'cvDraftNote' | 'motivationLetterDraft'>>,
-  ) => void
-  selectedOpportunity: EnrichedOpportunity | null
+  updateProfile: (patch: ProfileUpdate) => void
+  addClaimedSkill: (skill: string) => void
+  removeClaimedSkill: (skill: string) => void
+  addEvidence: (draft: EvidenceDraft) => EvidenceItem
+  updateEvidence: (id: string, patch: Partial<EvidenceDraft>) => void
+  removeEvidence: (id: string) => void
+  opportunities: Opportunity[]
+  assessments: Record<string, AssessmentResult>
+  addExtractedOpportunity: (opportunity: Omit<Opportunity, 'id'>) => Opportunity
+  removeCustomOpportunity: (id: string) => void
+  plans: Record<string, ActionPlan>
+  snapshots: AssessmentSnapshot[]
+  startPlan: (opportunityId: string) => void
+  reassess: (opportunityId: string) => { changes: RequirementChange[] }
+  selectedOpportunity: Opportunity | null
   openOpportunityDetail: (opportunityId: string) => void
   closeOpportunityDetail: () => void
   theme: ThemeMode
@@ -36,7 +40,9 @@ export interface CareerkuContextValue {
   toast: ToastMessage | null
   showToast: (title: string, description?: string, tone?: 'success' | 'info') => void
   dismissToast: () => void
-  resetDemoData: () => void
+  resetToSample: () => void
+  clearProfile: () => void
+  deleteAllLocalData: () => void
 }
 
 export const CareerkuContext = createContext<CareerkuContextValue | null>(null)

@@ -1,9 +1,5 @@
 export { apiClient, parseApiResponse } from './api'
-export {
-  createInitialTrackedApplications,
-  DEFAULT_STUDENT_PROFILE,
-  MOCK_OPPORTUNITIES,
-} from './mockData'
+export { DEFAULT_STUDENT_PROFILE, MOCK_OPPORTUNITIES } from './mockData'
 export {
   createSampleOpportunities,
   SAMPLE_OPPORTUNITIES,
