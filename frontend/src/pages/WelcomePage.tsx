@@ -5,16 +5,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
   Briefcase,
   CheckCircle2,
   ClipboardCheck,
   Moon,
   Sparkles,
   Sun,
+  Trophy,
 } from 'lucide-react'
-import { CareerkuLogo } from '@/components/CareerkuLogo'
-import { AssessmentChips } from '@/components/assessment/AssessmentChips'
-import { DataOriginBadge } from '@/components/assessment/DataOriginBadge'
+import { CareerkuLogo } from '@/components'
 import { useCareerku } from '@/hooks'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -29,38 +29,38 @@ interface ProcessStep {
 const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     stepLabel: 'Step 1',
-    title: 'Discover',
+    title: 'Build Profile & Discover',
     description:
-      'Browse internships and read their requirements.',
-    to: '/discover',
+      'Enter your GPA, semester, major, and skills to explore verified internships, scholarships, and competitions.',
+    to: '/profile',
   },
   {
     stepLabel: 'Step 2',
-    title: 'Assess',
+    title: 'Smart Rule-Based Matching',
     description:
-      'Check formal eligibility, stated skills, and supporting evidence separately.',
-    to: '/analyze',
+      'The engine checks your profile against official criteria — GPA, semester, major, and skills — for instant fit scores.',
+    to: '/discover',
   },
   {
     stepLabel: 'Step 3',
-    title: 'Understand',
+    title: 'AI Skill Gap Analysis',
     description:
-      'Read the reason for each result and identify gaps you can work on.',
+      'LLM-powered analysis highlights unfulfilled internship requirements so you see exactly what to strengthen.',
     to: '/analyze',
   },
   {
     stepLabel: 'Step 4',
-    title: 'Improve',
+    title: 'Plan Your Next Skill Sprint',
     description:
-      'Start a preparation plan and add evidence for a specific requirement.',
+      'Follow prioritized skill roadmaps and tailored portfolio project ideas to close gaps with clear direction.',
     to: '/analyze',
   },
   {
     stepLabel: 'Step 5',
-    title: 'Reassess',
+    title: 'Track Your Applications',
     description:
-      'Compare updated requirement statuses with your starting point.',
-    to: '/analyze',
+      'Careerku stores your CVs, checklists, statuses, and deadlines — helping you see real progress over time.',
+    to: '/tracker',
   },
 ] as const
 
@@ -82,28 +82,37 @@ const PROCESS_PHOTOS = [
   },
 ] as const
 
-const WORKSPACE_CARDS = [
+const STUDENT_VOICES = [
   {
-    title: 'Read the requirements',
-    description: 'Open an internship to see its formal and competency requirements.',
-    actionLabel: 'Explore internships',
+    quote:
+      'I used to scroll through dozens of social accounts and campus groups every week. Now I immediately see which internships match my GPA and skills.',
+    name: 'Raka Pratama',
+    role: 'Computer Science • Semester 5',
+    tag: 'Internships & AI Gap',
+    actionLabel: 'Explore Internships',
     to: '/discover',
     hoverBgClass: '-translate-y-2 border-transparent bg-[#1e5640] text-white shadow-xl shadow-emerald-950/25',
     hoverBadgeClass: 'bg-white text-[#1e5640]',
   },
   {
-    title: 'Review your gaps',
-    description: 'See the reason for each assessment result and find a next action.',
-    actionLabel: 'Open assessment',
+    quote:
+      'The AI skill gap breakdown and portfolio project ideas showed me exactly what to build before applying for technical roles.',
+    name: 'Nadia Kusuma',
+    role: 'Information Systems • Semester 6',
+    tag: 'Improve Portfolio',
+    actionLabel: 'Try AI Skill Gap',
     to: '/analyze',
     hoverBgClass: '-translate-y-2 border-transparent bg-[#26332c] text-white shadow-xl shadow-black/25',
     hoverBadgeClass: 'bg-[#8cd4b5] text-[#18221d]',
   },
   {
-    title: 'Add supporting evidence',
-    description: 'Record a project, experience, or coursework in your browser profile.',
-    actionLabel: 'Edit profile',
-    to: '/profile',
+    quote:
+      'Having CV pointers, motivation letter checklists, and deadline countdowns in one workspace made scholarship prep completely stress-free.',
+    name: 'Dimas Arya',
+    role: 'Industrial Engineering • Semester 4',
+    tag: 'Scholarships & Track',
+    actionLabel: 'Open Document Tracker',
+    to: '/tracker',
     hoverBgClass: '-translate-y-2 border-transparent bg-[#0d4a3a] text-white shadow-xl shadow-emerald-950/25',
     hoverBadgeClass: 'bg-emerald-300 text-[#0d4a3a]',
   },
@@ -111,9 +120,9 @@ const WORKSPACE_CARDS = [
 
 export function WelcomePage() {
   const navigate = useNavigate()
-  const { opportunities, assessments, theme, setTheme } = useCareerku()
+  const { opportunities, profile, theme, setTheme } = useCareerku()
   const [hoveredCard, setHoveredCard] = useState<number | null>(null)
-  const [hoveredWorkspaceCard, setHoveredWorkspaceCard] = useState<number | null>(null)
+  const [hoveredVoice, setHoveredVoice] = useState<number | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const pageRef = useRef<HTMLDivElement | null>(null)
 
@@ -154,12 +163,12 @@ export function WelcomePage() {
             0,
           )
           .from(
-            '[data-gsap="hero-links-label"]',
+            '[data-gsap="hero-social-label"]',
             { y: 16, opacity: 0, duration: 0.6 },
             0.15,
           )
           .from(
-            '[data-gsap="hero-link"]',
+            '[data-gsap="hero-social-icon"]',
             {
               y: 14,
               opacity: 0,
@@ -349,19 +358,19 @@ export function WelcomePage() {
           )
         })
 
-        // 7. Section 5 — Workspace (#workspace)
-        gsap.from('[data-gsap="workspace-header"]', {
+        // 7. Section 5 — Student Voices (#voices)
+        gsap.from('[data-gsap="voices-header"]', {
           y: 26,
           opacity: 0,
           duration: 0.75,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: '#workspace',
+            trigger: '#voices',
             start: 'top 85%',
             toggleActions: 'play none none reverse',
           },
         })
-        gsap.from('[data-gsap="workspace-card"]', {
+        gsap.from('[data-gsap="voice-card"]', {
           y: 42,
           opacity: 0,
           scale: 0.96,
@@ -369,7 +378,7 @@ export function WelcomePage() {
           stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: '[data-gsap="workspace-grid"]',
+            trigger: '[data-gsap="voices-grid"]',
             start: 'top 85%',
             toggleActions: 'play none none reverse',
           },
@@ -394,11 +403,7 @@ export function WelcomePage() {
     return () => mm.revert()
   }, [])
 
-  const sample = opportunities.find(({ origin }) => origin === 'sample')
-  const assessment = sample ? assessments[sample.id] : undefined
-  const supportedCount = assessment?.results.filter(({ status }) => status === 'supported').length
-  const samplePath = sample ? `/analyze?${new URLSearchParams({ opportunity: sample.id })}` : '/discover'
-  const sampleAction = sample ? 'Try the sample assessment' : 'Browse opportunities'
+  const highMatchCount = opportunities.filter((o) => o.match.tier === 'high').length
 
   const renderProcessStepCard = (
     step: ProcessStep,
@@ -480,10 +485,9 @@ export function WelcomePage() {
             : 'bg-transparent'
         }`}
       >
-        <div className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10 max-[360px]:gap-2 max-[360px]:px-3">
+        <div className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
           <button
             type="button"
-            aria-label="Back to top"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="cursor-pointer"
           >
@@ -496,7 +500,7 @@ export function WelcomePage() {
 
           <nav
             aria-label="Main navigation"
-            className={`hidden items-center gap-7 whitespace-nowrap text-[13px] font-medium transition-colors duration-300 md:flex ${
+            className={`hidden items-center gap-7 text-[13px] font-medium transition-colors duration-300 md:flex ${
               isScrolled ? 'text-[var(--text-primary)]/85' : 'text-[#181a1d]/85'
             }`}
           >
@@ -519,10 +523,10 @@ export function WelcomePage() {
               How It Works
             </a>
             <a
-              href="#workspace"
+              href="#voices"
               className={isScrolled ? 'hover:text-[var(--text-primary)]' : 'hover:text-[#181a1d]'}
             >
-              Workspace
+              Voices
             </a>
           </nav>
 
@@ -543,32 +547,26 @@ export function WelcomePage() {
             <button
               type="button"
               onClick={() => navigate('/login')}
-              aria-label="Demo sign-in"
-              className={`inline-flex cursor-pointer items-center rounded-full border px-4 py-2.5 text-xs font-semibold transition-all duration-300 max-[360px]:px-2.5 ${
+              className={`inline-flex cursor-pointer items-center rounded-full border px-4 py-2.5 text-xs font-semibold transition-all duration-300 ${
                 isScrolled
                   ? 'border-[var(--border-subtle)] bg-[var(--bg-sheet)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                   : 'border-white/60 bg-white/85 text-[#181a1d] shadow-xs backdrop-blur-md hover:bg-white'
               }`}
             >
-              <span className="whitespace-nowrap sm:hidden">Demo<br />login</span>
-              <span className="hidden whitespace-nowrap sm:inline lg:hidden">Sign in</span>
-              <span className="hidden whitespace-nowrap lg:inline">Demo sign-in</span>
+              Log In
             </button>
 
             <button
               type="button"
-              onClick={() => navigate(samplePath)}
-              aria-label={sampleAction}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 max-[360px]:px-2.5 ${
+              onClick={() => navigate('/discover')}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 ${
                 isScrolled
                   ? 'careerku-btn-primary'
                   : 'bg-[#181a1d] text-white shadow-sm hover:bg-[#111316]'
               }`}
             >
-              <span className="whitespace-nowrap sm:hidden">{sample ? <>Try<br />sample</> : 'Browse'}</span>
-              <span className="hidden whitespace-nowrap sm:inline lg:hidden">{sample ? 'Try sample' : 'Browse'}</span>
-              <span className="hidden whitespace-nowrap lg:inline">{sampleAction}</span>
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              <span>Get Started</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -597,36 +595,64 @@ export function WelcomePage() {
           />
         </div>
 
-        <nav aria-label="Quick links" className="relative z-10 px-6 pt-4 sm:px-10 sm:pt-6 lg:px-12">
+        {/* Top-Left: Follow Us & Crisp White Social Icon Circles */}
+        <div className="relative z-10 px-6 pt-4 sm:px-10 sm:pt-6 lg:px-12">
           <p
-            data-gsap="hero-links-label"
+            data-gsap="hero-social-label"
             className="mb-3 text-base font-semibold tracking-tight text-[#181a1d] sm:text-lg"
           >
-            Quick links
+            Follow us
           </p>
           <div className="flex items-center gap-2">
-            {[
-              { label: 'Opportunities', to: '/discover', Icon: Briefcase },
-              { label: 'Assessment', to: '/analyze', Icon: ClipboardCheck },
-              { label: 'Profile', to: '/profile', Icon: CheckCircle2 },
-            ].map(({ label, to, Icon }) => (
-              <button
-                key={to}
-                type="button"
-                data-gsap="hero-link"
-                onClick={() => navigate(to)}
-                aria-label={label}
-                title={label}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#181a1d] shadow-sm transition-transform hover:scale-105"
-              >
-                <Icon aria-hidden="true" className="h-4.5 w-4.5" />
-              </button>
-            ))}
-            <div data-gsap="hero-link">
+            <div data-gsap="hero-social-icon">
               <a
-                href="https://github.com/Careerku-techtoch/Careerku"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#about"
+                aria-label="Instagram"
+                title="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#181a1d] shadow-sm transition-transform hover:scale-105"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4.5 w-4.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+            </div>
+            <div data-gsap="hero-social-icon">
+              <a
+                href="#about"
+                aria-label="X"
+                title="X"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#181a1d] shadow-sm transition-transform hover:scale-105"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </div>
+            <div data-gsap="hero-social-icon">
+              <a
+                href="#process"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#181a1d] shadow-sm transition-transform hover:scale-105"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+            <div data-gsap="hero-social-icon">
+              <a
+                href="#voices"
                 aria-label="GitHub"
                 title="GitHub"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#181a1d] shadow-sm transition-transform hover:scale-105"
@@ -637,7 +663,7 @@ export function WelcomePage() {
               </a>
             </div>
           </div>
-        </nav>
+        </div>
 
         {/* Bottom-Left: Bold Two-Line Headline + Concise Description */}
         <div
@@ -647,12 +673,12 @@ export function WelcomePage() {
           <h1 className="text-5xl font-bold leading-[0.98] tracking-[-0.035em] text-[#181a1d] sm:text-6xl lg:text-[72px]">
             <span className="block overflow-hidden">
               <span data-gsap="hero-line" className="block">
-                Prepare with{' '}
+                Match Smarter.
               </span>
             </span>
             <span className="block overflow-hidden">
               <span data-gsap="hero-line" className="block">
-                evidence.
+                Grow Faster.
               </span>
             </span>
           </h1>
@@ -660,8 +686,9 @@ export function WelcomePage() {
             data-gsap="hero-desc"
             className="mt-4 max-w-md text-xs font-medium leading-relaxed text-[#181a1d]/80 sm:text-sm"
           >
-            Careerku helps undergraduate students understand internship requirements and prepare
-            with evidence.
+            Careerku is an AI-powered career platform for undergraduate students that brings
+            together internships, competitions, and scholarships with skill gap analysis and
+            application tracking.
           </p>
         </div>
       </section>
@@ -682,8 +709,9 @@ export function WelcomePage() {
                 We believe career readiness isn’t built from scattered listings, but from clear
                 direction.{' '}
                 <span data-gsap="about-muted" className="text-[var(--text-muted)]">
-                  Careerku brings internship requirements, evidence, and preparation actions together
-                  for each opportunity.
+                  Careerku brings internships, scholarships, and competitions into one place,
+                  helping students understand requirements, close skill gaps, and apply with
+                  confidence.
                 </span>
               </h2>
             </div>
@@ -695,7 +723,7 @@ export function WelcomePage() {
         {/* ================================================================= */}
         <section id="features" className="pb-16 sm:pb-24">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Card 1: Internships -> Transforms to Deep Charcoal on Hover */}
+            {/* Card 1: 3+ Categories -> Transforms to Deep Charcoal on Hover */}
             <div data-gsap="feature-card">
               <button
                 type="button"
@@ -719,6 +747,24 @@ export function WelcomePage() {
                     >
                       <Briefcase className="h-4 w-4" />
                     </span>
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-full shadow-2xs transition-all delay-75 duration-300 ${
+                        hoveredCard === 0
+                          ? '-translate-y-0.5 scale-110 bg-white/15 text-amber-300'
+                          : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <Trophy className="h-4 w-4" />
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-full shadow-2xs transition-all delay-100 duration-300 ${
+                        hoveredCard === 0
+                          ? 'scale-110 bg-white/15 text-emerald-300'
+                          : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <Award className="h-4 w-4" />
+                    </span>
                   </div>
 
                   <span
@@ -738,10 +784,12 @@ export function WelcomePage() {
                       hoveredCard === 0 ? 'text-white/70' : 'text-[var(--text-secondary)]'
                     }`}
                   >
-                    Internship opportunities
+                    Opportunity Categories
                   </p>
                   <p className="mt-1 text-4xl font-semibold tracking-tight">
-                    <span data-gsap-count data-target={opportunities.length}>{opportunities.length}</span>
+                    <span data-gsap-count data-target="3" data-suffix="+">
+                      3+
+                    </span>
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <p
@@ -750,8 +798,8 @@ export function WelcomePage() {
                       }`}
                     >
                       {hoveredCard === 0
-                        ? 'Browse opportunities'
-                        : 'Browse internship requirements'}
+                        ? 'Explore all listings'
+                        : 'Internships, Competitions & Scholarships'}
                     </p>
                     {hoveredCard === 0 && (
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8cd4b5]" />
@@ -761,7 +809,7 @@ export function WelcomePage() {
               </button>
             </div>
 
-            {/* Card 2: Preparation workflow -> Same Clean Resting Surface, Shifts to Botanical Forest on Hover */}
+            {/* Card 2: 7 Stages -> Same Clean Resting Surface, Shifts to Botanical Forest on Hover */}
             <div data-gsap="feature-card">
               <button
                 type="button"
@@ -784,7 +832,9 @@ export function WelcomePage() {
                       Core User Flow
                     </p>
                     <p className="mt-1 text-4xl font-semibold tracking-tight">
-                      <span data-gsap-count data-target={PROCESS_STEPS.length} data-suffix=" steps">{PROCESS_STEPS.length} steps</span>
+                      <span data-gsap-count data-target="7" data-suffix=" Stages">
+                        7 Stages
+                      </span>
                     </p>
                   </div>
                   <span
@@ -804,7 +854,8 @@ export function WelcomePage() {
                       hoveredCard === 1 ? 'text-white/80' : 'text-[var(--text-secondary)]'
                     }`}
                   >
-                    Discover, Assess, Understand, Improve, Reassess.
+                    Register, Discover, Match, Analyze, Improve, Apply, and Track in one seamless
+                    flow.
                   </p>
                   <div
                     className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-300 ${
@@ -813,20 +864,20 @@ export function WelcomePage() {
                         : 'translate-y-2 bg-[var(--bg-card)] text-[var(--text-primary)] opacity-0'
                     }`}
                   >
-                    <span>Open assessment</span>
+                    <span>Try AI Flow</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
               </button>
             </div>
 
-            {/* Card 3: Sample assessment -> Transforms to Deep Olive-Charcoal on Hover */}
+            {/* Card 3: AI + OCR -> Transforms to Deep Olive-Charcoal on Hover */}
             <div data-gsap="feature-card">
               <button
                 type="button"
                 onMouseEnter={() => setHoveredCard(2)}
                 onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => navigate(samplePath)}
+                onClick={() => navigate('/analyze')}
                 className={`group relative flex min-h-[235px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border p-6 text-left transition-all duration-300 ease-out ${
                   hoveredCard === 2
                     ? '-translate-y-2 border-transparent bg-[#26332c] text-white shadow-xl shadow-black/25'
@@ -839,7 +890,7 @@ export function WelcomePage() {
                       hoveredCard === 2 ? 'text-white/80' : 'text-[var(--text-secondary)]'
                     }`}
                   >
-                    See which requirements have supporting evidence on a sample internship.
+                    Digital poster extraction via OCR & LLM-powered internship skill gap analysis.
                   </p>
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
@@ -859,10 +910,10 @@ export function WelcomePage() {
                         hoveredCard === 2 ? 'text-white/65' : 'text-[var(--text-muted)]'
                       }`}
                     >
-                      Requirements supported by evidence
+                      {hoveredCard === 2 ? 'Launch AI Skill Gap' : 'High-Match Demo'}
                     </p>
                     <p className="mt-0.5 text-3xl font-semibold tracking-tight">
-                      {supportedCount ?? '—'}
+                      {highMatchCount}/{opportunities.length}
                     </p>
                   </div>
                   <span
@@ -872,19 +923,19 @@ export function WelcomePage() {
                         : 'bg-[#dfece5] text-[#1e5640] dark:bg-[#72c7a2]/20 dark:text-[#8cd4b5]'
                     }`}
                   >
-                    Sample
+                    AI + OCR
                   </span>
                 </div>
               </button>
             </div>
 
-            {/* Card 4: Profile and evidence -> Transforms to Deep Emerald on Hover */}
+            {/* Card 4: Verified & Tracked -> Transforms to Deep Emerald on Hover */}
             <div data-gsap="feature-card">
               <button
                 type="button"
                 onMouseEnter={() => setHoveredCard(3)}
                 onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => navigate('/profile')}
+                onClick={() => navigate('/tracker')}
                 className={`group relative flex min-h-[235px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border p-6 text-left transition-all duration-300 ease-out ${
                   hoveredCard === 3
                     ? '-translate-y-2 border-transparent bg-[#0d4a3a] text-white shadow-xl shadow-emerald-950/25'
@@ -898,10 +949,12 @@ export function WelcomePage() {
                         hoveredCard === 3 ? 'text-emerald-200/85' : 'text-[var(--text-secondary)]'
                       }`}
                     >
-                      Your profile
+                      Verified & Tracked
                     </p>
                     <p className="mt-1 text-4xl font-semibold tracking-tight">
-                      Evidence
+                      <span data-gsap-count data-target="100" data-suffix="%">
+                        100%
+                      </span>
                     </p>
                   </div>
                   <span
@@ -922,8 +975,8 @@ export function WelcomePage() {
                 >
                   <span>
                     {hoveredCard === 3
-                      ? 'Edit profile'
-                      : 'Record projects, experience, or coursework'}
+                      ? 'Open Document Tracker'
+                      : 'Official links & doc checklists'}
                   </span>
                   <ClipboardCheck
                     className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
@@ -973,8 +1026,10 @@ export function WelcomePage() {
               className="flex flex-col justify-between py-2 sm:col-span-2 lg:col-span-2 lg:pr-6"
             >
               <p className="max-w-[390px] text-sm leading-[1.5] text-[var(--text-secondary)] sm:text-[15px]">
-                Formal eligibility checks use your GPA, semester, and major. The assessment explains
-                each result and points to specific preparation actions.
+                <strong className="font-semibold text-[var(--text-primary)]">Careerku</strong> is
+                an AI-powered platform for undergraduate students that combines verified
+                opportunities, smart eligibility matching, and skill gap guidance to make career
+                preparation clearer and measurable.
               </p>
 
               <div className="mt-10 flex items-end justify-between gap-4 lg:mt-0">
@@ -1030,77 +1085,118 @@ export function WelcomePage() {
         </section>
 
         {/* ================================================================= */}
-        {/* SECTION 5: Workspace                                         */}
+        {/* SECTION 5: Student Voices                                         */}
         {/* ================================================================= */}
         <section
-          id="workspace"
+          id="voices"
           className="border-t border-[var(--border-subtle)] py-16 sm:py-24"
         >
           <div
-            data-gsap="workspace-header"
+            data-gsap="voices-header"
             className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
           >
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                — Workspace
+                — Student Voices
               </span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                Try a sample assessment
+                Built for Real Undergraduate Workflows
               </h2>
             </div>
             <div>
               <p className="max-w-xs text-xs leading-relaxed text-[var(--text-secondary)]">
-                Explore assessment, preparation actions, and the evidence behind each result.
+                Designed to cut search time, clarify eligibility, and guide pre-application
+                readiness.
               </p>
             </div>
           </div>
 
-          <div data-gsap="workspace-grid" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <div data-gsap="workspace-card" className="flex">
-              <div className="flex w-full flex-col justify-between rounded-[26px] border border-[var(--border-subtle)] bg-[var(--bg-sheet)] p-6">
-                {sample ? (
-                  <div className="min-w-0 space-y-3">
-                    <DataOriginBadge
-                      origin={sample.origin}
-                      extractedAt={sample.extractedAt}
-                      sourceUrl={sample.sourceUrl}
+          <div data-gsap="voices-grid" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {/* Card 1: Active Demo Profile */}
+            <div data-gsap="voice-card" className="flex">
+              <div
+                onMouseEnter={() => setHoveredVoice(0)}
+                onMouseLeave={() => setHoveredVoice(null)}
+                onClick={() => navigate('/discover')}
+                className={`group flex w-full cursor-pointer flex-col justify-between rounded-[26px] border p-6 transition-all duration-300 ease-out ${
+                  hoveredVoice === 0
+                    ? '-translate-y-2 border-transparent bg-[#191b1e] text-white shadow-xl'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-sheet)] text-[var(--text-primary)]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`text-[11px] font-medium transition-colors duration-300 ${
+                        hoveredVoice === 0 ? 'text-white/70' : 'text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      Active Demo Profile
+                    </span>
+                    <CheckCircle2
+                      className={`h-4.5 w-4.5 transition-transform duration-300 ${
+                        hoveredVoice === 0 ? 'scale-110 text-emerald-400' : 'text-emerald-500'
+                      }`}
                     />
-                    <h3 className="text-lg font-semibold tracking-tight">{sample.title}</h3>
-                    <p className="text-xs text-[var(--text-secondary)]">{sample.organization}</p>
-                    {assessment ? (
-                      <AssessmentChips summary={assessment.summary} />
-                    ) : (
-                      <p className="text-xs text-[var(--text-secondary)]">Assessment results are unavailable.</p>
-                    )}
                   </div>
-                ) : (
-                  <p className="text-sm text-[var(--text-secondary)]">No sample opportunity is available right now.</p>
-                )}
+                  <p className="mt-3 text-4xl font-semibold tracking-tight">
+                    {profile.gpa.toFixed(2)}
+                    <span
+                      className={`text-base font-normal transition-colors duration-300 ${
+                        hoveredVoice === 0 ? 'text-white/50' : 'text-[var(--text-muted)]'
+                      }`}
+                    >
+                      {' '}
+                      /4.0
+                    </span>
+                  </p>
+                  <p
+                    className={`mt-2 text-xs leading-relaxed transition-colors duration-300 ${
+                      hoveredVoice === 0 ? 'text-white/75' : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    Try live matching with{' '}
+                    <strong
+                      className={hoveredVoice === 0 ? 'text-white' : 'text-[var(--text-primary)]'}
+                    >
+                      {profile.name}
+                    </strong>{' '}
+                    ({profile.major}, Semester {profile.semester}) or customize with your own
+                    profile.
+                  </p>
+                </div>
 
                 <button
                   type="button"
-                  onClick={() => navigate(samplePath)}
-                  className="careerku-btn-primary mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    navigate('/discover')
+                  }}
+                  className={`mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-300 ${
+                    hoveredVoice === 0 ? 'bg-white text-[#191b1e]' : 'careerku-btn-primary'
+                  }`}
                 >
-                  <span>{sampleAction}</span>
-                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                  <span>Open Careerku Workspace</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
 
-            {WORKSPACE_CARDS.map((card, cardIndex) => {
-              const isHovered = hoveredWorkspaceCard === cardIndex
+            {/* Cards 2–4: Interactive Color-Shifting Student Voice Cards */}
+            {STUDENT_VOICES.map((voice, idx) => {
+              const voiceIndex = idx + 1
+              const isHovered = hoveredVoice === voiceIndex
 
               return (
-                <div key={card.title} data-gsap="workspace-card" className="flex">
+                <div key={voice.name} data-gsap="voice-card" className="flex">
                   <button
                     type="button"
-                    onMouseEnter={() => setHoveredWorkspaceCard(cardIndex)}
-                    onMouseLeave={() => setHoveredWorkspaceCard(null)}
-                    onClick={() => navigate(card.to)}
+                    onMouseEnter={() => setHoveredVoice(voiceIndex)}
+                    onMouseLeave={() => setHoveredVoice(null)}
+                    onClick={() => navigate(voice.to)}
                     className={`group flex w-full cursor-pointer flex-col justify-between rounded-[26px] border p-6 text-left transition-all duration-300 ease-out ${
                       isHovered
-                        ? card.hoverBgClass
+                        ? voice.hoverBgClass
                         : 'border-[var(--border-subtle)] bg-[var(--bg-sheet)] text-[var(--text-primary)]'
                     }`}
                   >
@@ -1109,11 +1205,11 @@ export function WelcomePage() {
                         <span
                           className={`inline-block rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors duration-300 ${
                             isHovered
-                              ? card.hoverBadgeClass
+                              ? voice.hoverBadgeClass
                               : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'
                           }`}
                         >
-                          {card.title}
+                          {voice.tag}
                         </span>
 
                         <span
@@ -1132,15 +1228,31 @@ export function WelcomePage() {
                           isHovered ? 'text-white/95' : 'text-[var(--text-primary)]'
                         }`}
                       >
-                        {card.description}
+                        “{voice.quote}”
                       </p>
                     </div>
 
                     <div
-                      className={`mt-6 flex items-center justify-end border-t pt-3.5 transition-colors duration-300 ${
+                      className={`mt-6 flex items-center justify-between border-t pt-3.5 transition-colors duration-300 ${
                         isHovered ? 'border-white/15' : 'border-[var(--border-subtle)]'
                       }`}
                     >
+                      <div>
+                        <p
+                          className={`text-xs font-bold transition-colors duration-300 ${
+                            isHovered ? 'text-white' : 'text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {voice.name}
+                        </p>
+                        <p
+                          className={`text-[11px] transition-colors duration-300 ${
+                            isHovered ? 'text-white/70' : 'text-[var(--text-muted)]'
+                          }`}
+                        >
+                          {voice.role}
+                        </p>
+                      </div>
 
                       <span
                         className={`inline-flex items-center gap-1 text-[11px] font-semibold transition-all duration-300 ${
@@ -1149,7 +1261,7 @@ export function WelcomePage() {
                             : '-translate-x-1 opacity-0'
                         }`}
                       >
-                        <span>{card.actionLabel}</span>
+                        <span>{voice.actionLabel}</span>
                         <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>
@@ -1179,10 +1291,10 @@ export function WelcomePage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={() => navigate(samplePath)}
+              onClick={() => navigate('/discover')}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-[#16181b] hover:bg-neutral-100"
             >
-              <span>{sampleAction}</span>
+              <span>Get Started</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
             <button
@@ -1198,8 +1310,8 @@ export function WelcomePage() {
         <div className="grid grid-cols-1 gap-8 pt-8 text-xs sm:grid-cols-12">
           <div className="sm:col-span-5">
             <p className="max-w-xs leading-relaxed text-white/65">
-              Evidence-based internship readiness for undergraduate students.
-              Built by Team Techtoch.
+              Undergraduate career discovery & AI skill gap platform — Smarter Campus and
+              Learning by Team Techtoch.
             </p>
             <p className="mt-4 font-semibold text-white/90">Careerku • 2026</p>
           </div>
@@ -1215,7 +1327,16 @@ export function WelcomePage() {
                   onClick={() => navigate('/discover')}
                   className="cursor-pointer hover:text-white"
                 >
-                  Opportunities
+                  Opportunities (Discover)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/dashboard')}
+                  className="cursor-pointer hover:text-white"
+                >
+                  Dashboard
                 </button>
               </li>
               <li>
@@ -1224,7 +1345,16 @@ export function WelcomePage() {
                   onClick={() => navigate('/analyze')}
                   className="cursor-pointer hover:text-white"
                 >
-                  Assessment
+                  AI Internship Analysis
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/tracker')}
+                  className="cursor-pointer hover:text-white"
+                >
+                  Tracker & Docs
                 </button>
               </li>
               <li>
@@ -1233,7 +1363,7 @@ export function WelcomePage() {
                   onClick={() => navigate('/profile')}
                   className="cursor-pointer hover:text-white"
                 >
-                  Profile
+                  Student Profile
                 </button>
               </li>
             </ul>
@@ -1244,10 +1374,10 @@ export function WelcomePage() {
               Core Capabilities
             </p>
             <ul className="space-y-1.5 text-white/75">
-              <li>Rule-based formal eligibility checks</li>
-              <li>Requirement-by-requirement assessment</li>
-              <li>Preparation plans and reassessment</li>
-              <li>Add an opportunity from posting text</li>
+              <li>Rule-Based GPA, Semester & Major Matching</li>
+              <li>AI Skill Gap Evaluation & Portfolio Ideas</li>
+              <li>Document Checklists (CV & Motivation Letter)</li>
+              <li>Official Source Link & Verification Timestamp</li>
             </ul>
           </div>
         </div>

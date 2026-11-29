@@ -1,4 +1,4 @@
-import type { OpportunityCategory } from '@/types'
+import type { ApplicationStatus, OpportunityCategory } from '@/types'
 
 const MONTHS_EN = [
   'January',
@@ -15,48 +15,9 @@ const MONTHS_EN = [
   'December',
 ]
 
-const CALENDAR_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/
-const MS_PER_DAY = 1000 * 60 * 60 * 24
-
-/**
- * Parses a `'YYYY-MM-DD'` date string as a local calendar date (`new Date(y, m - 1, d)`),
- * avoiding UTC midnight shifts across negative-offset timezones.
- */
-export function parseLocalDate(isoDate: string): Date | null {
-  const match = CALENDAR_DATE_RE.exec(isoDate.trim())
-  if (!match) return null
-
-  const year = Number(match[1])
-  const month = Number(match[2])
-  const day = Number(match[3])
-  const date = new Date(year, month - 1, day)
-
-  if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
-  ) {
-    return null
-  }
-
-  return date
-}
-
-function resolveDate(isoDate: string): Date | null {
-  const trimmed = isoDate.trim()
-  if (CALENDAR_DATE_RE.test(trimmed)) {
-    return parseLocalDate(trimmed)
-  }
-  const parsed = new Date(trimmed)
-  return Number.isNaN(parsed.getTime()) ? null : parsed
-}
-
-export function formatDate(isoDate: string | null | undefined): string {
-  if (!isoDate || !isoDate.trim()) return 'No deadline listed'
-
-  const date = resolveDate(isoDate)
-  if (!date) return isoDate
-
+export function formatDateID(isoDate: string): string {
+  const date = new Date(isoDate)
+  if (Number.isNaN(date.getTime())) return isoDate
   const day = date.getDate()
   const month = MONTHS_EN[date.getMonth()] ?? ''
   const year = date.getFullYear()
@@ -73,22 +34,13 @@ export function formatVerifiedTimestamp(isoDateTime: string): string {
   return `${month} ${day} • ${hours}:${minutes} WIB`
 }
 
-/**
- * Returns whole calendar days remaining from local `now` until `isoDate` (`'YYYY-MM-DD'`),
- * negative when the deadline has passed, or `null` when `isoDate` is null/invalid.
- */
-export function getDaysUntilDeadline(
-  isoDate: string | null | undefined,
-  now: Date = new Date(),
-): number | null {
-  if (!isoDate || !isoDate.trim()) return null
-
-  const target = resolveDate(isoDate)
-  if (!target) return null
-
-  const targetUtcDay = Date.UTC(target.getFullYear(), target.getMonth(), target.getDate())
-  const todayUtcDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
-  return Math.trunc((targetUtcDay - todayUtcDay) / MS_PER_DAY)
+export function getDaysUntilDeadline(isoDate: string): number {
+  const now = new Date()
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const target = new Date(isoDate)
+  const targetDay = new Date(target.getFullYear(), target.getMonth(), target.getDate())
+  const diffMs = targetDay.getTime() - today.getTime()
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24))
 }
 
 export function getCategoryLabel(category: OpportunityCategory): string {
@@ -99,5 +51,18 @@ export function getCategoryLabel(category: OpportunityCategory): string {
       return 'Competition'
     case 'scholarship':
       return 'Scholarship'
+  }
+}
+
+export function getStatusLabel(status: ApplicationStatus): string {
+  switch (status) {
+    case 'saved':
+      return 'Saved'
+    case 'preparing':
+      return 'Preparing Docs'
+    case 'applied':
+      return 'Applied'
+    case 'interview':
+      return 'In Review'
   }
 }

@@ -1,9 +1,17 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { AlertCircle, ArrowLeft, ArrowRight, BookOpen, Check, Eye, Moon, Sparkles, Sun } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
-import { CareerkuLogo } from '@/components/CareerkuLogo'
-import { ToastBanner } from '@/components/ToastBanner'
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  EyeOff,
+  Moon,
+  Sparkles,
+  Sun,
+} from 'lucide-react'
+import { CareerkuLogo, ToastBanner } from '@/components'
 import { useCareerku } from '@/hooks'
 
 export type AuthMode = 'login' | 'register'
@@ -13,175 +21,130 @@ interface AuthPageProps {
 }
 
 const ONBOARDING_STEPS = [
-  { number: '1', title: 'Set up your profile', active: true },
-  { number: '2', title: 'Assess internship requirements', active: false },
-  { number: '3', title: 'Add evidence and reassess', active: false },
+  {
+    number: '1',
+    title: 'Create your account',
+    active: true,
+  },
+  {
+    number: '2',
+    title: 'Set academic profile & skills',
+    active: false,
+  },
+  {
+    number: '3',
+    title: 'Unlock AI matches & tracker',
+    active: false,
+  },
 ] as const
 
-const WORKSPACE_AREAS = ['Internships', 'Assessment', 'Evidence', 'Preparation'] as const
-
-const labelClass = 'mb-1.5 block text-xs font-semibold text-[var(--text-primary)]'
-const inputClass = 'w-full rounded-xl border px-3.5 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[13px]'
-const inputTone = 'border-transparent bg-[var(--bg-subtle)] focus:border-[var(--border-strong)] focus:bg-[var(--bg-card)]'
-
-function DemoAuthForm({ isLogin }: { isLogin: boolean }) {
-  const { profile, clearProfile, updateProfile } = useCareerku()
-  const navigate = useNavigate()
-  const [draft, setDraft] = useState({ name: '', email: '', university: '' })
-  const [nameError, setNameError] = useState(false)
-  const passwordNotice = isLogin ? 'demo-auth-notice' : 'demo-password-notice'
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (isLogin) {
-      navigate('/discover')
-      return
-    }
-
-    const name = draft.name.trim()
-    if (!name) {
-      setNameError(true)
-      return
-    }
-
-    if (profile.isSample) clearProfile()
-    const university = draft.university.trim()
-    updateProfile({
-      name,
-      email: draft.email.trim(),
-      ...(university ? { university } : {}),
-    })
-    navigate('/profile')
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      {!isLogin && (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="auth-fullname" className={labelClass}>Full Name</label>
-            <input
-              id="auth-fullname"
-              name="name"
-              type="text"
-              autoComplete="name"
-              required
-              value={draft.name}
-              aria-invalid={nameError}
-              aria-describedby={nameError ? 'auth-fullname-error' : undefined}
-              onChange={(event) => {
-                setDraft({ ...draft, name: event.currentTarget.value })
-                setNameError(false)
-              }}
-              placeholder="Raka Pratama"
-              className={`${inputClass} ${nameError ? 'border-rose-500 bg-rose-50/50 dark:bg-rose-500/10' : inputTone}`}
-            />
-            {nameError && (
-              <p id="auth-fullname-error" role="alert" className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-rose-500">
-                <AlertCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                <span>Enter your full name.</span>
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="auth-university" className={labelClass}>
-              University <span className="font-normal text-[var(--text-muted)]">(Optional)</span>
-            </label>
-            <input
-              id="auth-university"
-              name="university"
-              type="text"
-              autoComplete="organization"
-              value={draft.university}
-              onChange={(event) => setDraft({ ...draft, university: event.currentTarget.value })}
-              placeholder="Universitas Indonesia"
-              className={`${inputClass} ${inputTone}`}
-            />
-          </div>
-        </div>
-      )}
-
-      <div>
-        <label htmlFor="auth-email" className={labelClass}>Email Address</label>
-        <input
-          id="auth-email"
-          name={isLogin ? undefined : 'email'}
-          type="email"
-          autoComplete={isLogin ? 'off' : 'email'}
-          value={isLogin ? profile.email : draft.email}
-          disabled={isLogin}
-          required={!isLogin}
-          aria-describedby={isLogin ? 'demo-auth-notice' : undefined}
-          onChange={isLogin ? undefined : (event) => setDraft({ ...draft, email: event.currentTarget.value })}
-          placeholder="student@university.ac.id"
-          className={`${inputClass} ${inputTone}`}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="auth-password" className={labelClass}>Password</label>
-        <div className="relative">
-          <input
-            id="auth-password"
-            type="password"
-            autoComplete="off"
-            disabled
-            aria-describedby={passwordNotice}
-            placeholder="Enter your password"
-            className="w-full rounded-xl border border-transparent bg-[var(--bg-subtle)] py-2.5 pl-3.5 pr-10 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[13px]"
-          />
-          <button
-            type="button"
-            disabled
-            aria-label="Show password"
-            aria-describedby={passwordNotice}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
-          >
-            <Eye aria-hidden="true" className="h-4 w-4" />
-          </button>
-        </div>
-        {!isLogin && (
-          <p id="demo-password-notice" className="mt-1.5 text-[11px] text-[var(--text-muted)]">
-            Password is disabled in this demo.
-          </p>
-        )}
-      </div>
-
-      {isLogin && (
-        <div className="flex items-center justify-between pt-0.5">
-          <button type="button" disabled aria-describedby="demo-auth-notice" className="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <span
-              aria-hidden="true"
-              className="flex h-4 w-4 items-center justify-center rounded-sm border border-[#191b1e] bg-[#191b1e] text-white transition-colors dark:border-[#f1f2ea] dark:bg-[#f1f2ea] dark:text-[#181a18]"
-            >
-              <Check className="h-3 w-3" strokeWidth={3} />
-            </span>
-            <span>Remember me</span>
-          </button>
-
-          <button type="button" disabled aria-describedby="demo-auth-notice" className="text-xs font-semibold text-[var(--accent-indigo)]">
-            Forgot password?
-          </button>
-        </div>
-      )}
-
-      <button type="submit" className="careerku-btn-primary mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-xs font-semibold shadow-sm transition-all sm:text-[13px]">
-        <span>{isLogin ? 'Log In' : 'Get Started'}</span>
-        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-      </button>
-    </form>
-  )
-}
+const CAMPUS_TRUST_BADGES = ['Internships', 'Scholarships', 'Competitions', 'AI Skill Gap'] as const
 
 export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
-  const { profile, theme, setTheme } = useCareerku()
   const navigate = useNavigate()
-  const isLogin = initialMode === 'login'
+  const { profile, updateProfile, theme, setTheme, showToast } = useCareerku()
+
+  const mode: AuthMode = initialMode
+  const [fullName, setFullName] = useState('')
+  const [university, setUniversity] = useState('')
+  const [email, setEmail] = useState(initialMode === 'login' ? profile.email : '')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [rememberMe, setRememberMe] = useState(true)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errors, setErrors] = useState<{
+    fullName?: string
+    email?: string
+    password?: string
+  }>({})
+
+  const switchMode = (nextMode: AuthMode) => {
+    setErrors({})
+    navigate(nextMode === 'login' ? '/login' : '/register', { replace: true })
+  }
+
+  const validate = () => {
+    const nextErrors: { fullName?: string; email?: string; password?: string } = {}
+
+    if (mode === 'register' && fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter your full name.'
+    }
+
+    const emailTrimmed = email.trim()
+    if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+      nextErrors.email = 'Please enter a valid email address.'
+    }
+
+    if (password.length < 6) {
+      nextErrors.password =
+        mode === 'login'
+          ? 'Invalid password. Enter at least 6 characters.'
+          : 'Password must be at least 6 characters.'
+    }
+
+    setErrors(nextErrors)
+    return Object.keys(nextErrors).length === 0
+  }
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!validate()) return
+
+    setIsSubmitting(true)
+
+    window.setTimeout(() => {
+      if (mode === 'register') {
+        updateProfile({
+          name: fullName.trim(),
+          email: email.trim(),
+          ...(university.trim() ? { university: university.trim() } : {}),
+        })
+        showToast(
+          `Welcome to Careerku, ${fullName.trim().split(' ')[0]}!`,
+          'Complete your GPA and skills to unlock personalized match scores.',
+          'success',
+        )
+        setIsSubmitting(false)
+        navigate('/profile')
+      } else {
+        if (email.trim() && email.trim() !== profile.email) {
+          updateProfile({ email: email.trim() })
+        }
+        showToast(
+          `Welcome back, ${profile.name.split(' ')[0]}!`,
+          'Your dashboard, matches, and document tracker are ready.',
+          'success',
+        )
+        setIsSubmitting(false)
+        navigate('/dashboard')
+      }
+    }, 350)
+  }
+
+  const handleOAuth = (provider: 'Google' | 'GitHub') => {
+    showToast(
+      `Signed in with ${provider}`,
+      `Continuing as ${profile.name} (${profile.university}).`,
+      'success',
+    )
+    navigate('/dashboard')
+  }
+
+  const handleForgotPassword = () => {
+    const targetEmail = email.trim() || profile.email
+    showToast(
+      'Password reset link sent',
+      `Check ${targetEmail} for instructions to reset your password.`,
+      'info',
+    )
+  }
 
   return (
     <>
       <div className="grid min-h-screen w-full grid-cols-1 bg-[var(--bg-card)] text-[var(--text-primary)] lg:grid-cols-12">
+        {/* ================================================================= */}
+        {/* LEFT SHOWCASE PANEL (Warm Editorial Photo + Floating Glass Card)  */}
+        {/* ================================================================= */}
         <div className="p-3 sm:p-4 lg:col-span-6 lg:p-5">
           <div className="relative flex h-full min-h-[380px] w-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#16181c] p-7 text-white sm:p-10 lg:min-h-[calc(100vh-2.5rem)] lg:p-11">
             {/* Editorial Campus Collaboration Background Photography */}
@@ -212,7 +175,6 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                aria-label="Careerku home"
                 className="cursor-pointer transition-opacity hover:opacity-85"
               >
                 <CareerkuLogo size="md" showWordmark inverted />
@@ -241,19 +203,31 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
                   onClick={() => navigate('/analyze')}
                   className="cursor-pointer hover:text-white"
                 >
-                  Assessment
+                  AI Skill Gap
                 </button>
               </nav>
             </div>
 
             {/* Bottom Showcase Copy (Adapts cleanly between Login & Register) */}
             <div className="relative z-10 mt-auto pt-6">
-              {isLogin ? (
+              {mode === 'login' ? (
                 <>
-                  {/* Demo information in the original glass pill */}
+                  {/* Social Proof Glass Pill (Spacious Initials Avatar Badges) */}
                   <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-white/20 bg-black/35 py-1.5 pl-2 pr-4 backdrop-blur-md">
-                    <BookOpen aria-hidden="true" className="ml-1 size-4 text-[#8cd4b5]" />
-                    <span className="text-xs font-medium text-white/95">Careerku demo</span>
+                    <div className="flex -space-x-1.5">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#79b49a] text-[10px] font-bold leading-none tracking-tight text-[#14161a] ring-2 ring-[#16181c]/80">
+                        RP
+                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f5d061] text-[10px] font-bold leading-none tracking-tight text-[#14161a] ring-2 ring-[#16181c]/80">
+                        NK
+                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-300 text-[10px] font-bold leading-none tracking-tight text-[#14161a] ring-2 ring-[#16181c]/80">
+                        DA
+                      </span>
+                    </div>
+                    <span className="text-xs font-medium text-white/95">
+                      Trusted by 1,000+ undergraduates
+                    </span>
                   </div>
 
                   <h1 className="max-w-md text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-[46px]">
@@ -262,15 +236,16 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
                     always in focus.
                   </h1>
                   <p className="mt-4 max-w-md text-xs leading-relaxed text-white/80 sm:text-sm">
-                    Your profile, evidence, and internship assessments stay in this browser.
+                    Careerku keeps your verified internships, scholarships, AI skill gap
+                    analysis, and application checklists flowing in one calm workspace.
                   </p>
                 </>
               ) : (
                 <>
                   {/* Onboarding Pill + 3 Step Cards (Ninth Signature) */}
                   <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[11px] font-medium text-white/95 backdrop-blur-md">
-                    <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#8cd4b5]" />
-                    <span>Prepare for internships in 3 steps</span>
+                    <Sparkles className="h-3.5 w-3.5 text-[#8cd4b5]" />
+                    <span>Join Careerku in 3 simple steps</span>
                   </div>
 
                   <h1 className="max-w-md text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-[44px]">
@@ -279,7 +254,8 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
                     with clear direction.
                   </h1>
                   <p className="mt-3 max-w-md text-xs leading-relaxed text-white/80 sm:text-sm">
-                    Set up your local profile to assess internship requirements and prepare with evidence.
+                    Set up your student account once and get instant eligibility matching plus
+                    tailored portfolio ideas.
                   </p>
 
                   {/* 3 Onboarding Step Cards */}
@@ -312,7 +288,10 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
           </div>
         </div>
 
-        <main className="flex flex-col justify-between px-6 py-6 sm:px-12 lg:col-span-6 lg:px-16 lg:py-8">
+        {/* ================================================================= */}
+        {/* RIGHT FORM PANEL (Sorcerer Minimal Canvas + Aura Flow Form UX)    */}
+        {/* ================================================================= */}
+        <div className="flex flex-col justify-between px-6 py-6 sm:px-12 lg:col-span-6 lg:px-16 lg:py-8">
           {/* Top Utility Row: Back to Home + Theme Toggle */}
           <div className="flex items-center justify-between">
             <button
@@ -320,7 +299,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               onClick={() => navigate('/')}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
             >
-              <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Home</span>
             </button>
 
@@ -331,62 +310,245 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sheet)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
-              {theme === 'light' ? <Moon aria-hidden="true" className="h-4 w-4" /> : <Sun aria-hidden="true" className="h-4 w-4" />}
+              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
           </div>
 
-          <section aria-labelledby="demo-auth-heading" className="mx-auto my-auto w-full max-w-[420px] py-8">
+          {/* Main Centered Auth Form */}
+          <div className="mx-auto my-auto w-full max-w-[420px] py-8">
             {/* Brand Emblem + Mode Toggle */}
             <div className="mb-6 flex items-center justify-between gap-4">
               <CareerkuLogo size="md" />
 
-              <nav aria-label="Demo options" className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sheet)] p-1">
-                <Link
-                  to="/login"
-                  aria-current={isLogin ? 'page' : undefined}
+              <div className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sheet)] p-1">
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    isLogin
+                    mode === 'login'
                       ? 'bg-[#191b1e] text-white shadow-2xs dark:bg-[#f1f2ea] dark:text-[#181a18]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   Log In
-                </Link>
-                <Link
-                  to="/register"
-                  aria-current={isLogin ? undefined : 'page'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => switchMode('register')}
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    !isLogin
+                    mode === 'register'
                       ? 'bg-[#191b1e] text-white shadow-2xs dark:bg-[#f1f2ea] dark:text-[#181a18]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   Sign Up
-                </Link>
-              </nav>
+                </button>
+              </div>
             </div>
 
+            {/* Heading */}
             <div className="mb-6">
-              <h2 id="demo-auth-heading" className="text-2xl font-bold tracking-[-0.025em] text-[var(--text-primary)] sm:text-[28px]">
-                {isLogin ? 'Welcome Back!' : 'Set up your demo profile'}
+              <h2 className="text-2xl font-bold tracking-[-0.025em] text-[var(--text-primary)] sm:text-[28px]">
+                {mode === 'login' ? 'Welcome Back!' : 'Create your account'}
               </h2>
-              <p id="demo-auth-notice" className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
-                Demo sign-in: no account is created.{' '}
-                {isLogin
-                  ? 'Email, password, Remember me, and password reset are disabled.'
-                  : profile.isSample
-                    ? 'Your details replace the sample profile in this browser.'
-                    : 'Your profile is saved only in this browser.'}
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                {mode === 'login'
+                  ? 'Enter your credentials to access your Careerku dashboard and matches.'
+                  : 'Get started for free and match with verified internships, scholarships, and competitions.'}
               </p>
             </div>
 
-            <DemoAuthForm key={initialMode} isLogin={isLogin} />
+            {/* Form */}
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {mode === 'register' && (
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="auth-fullname"
+                      className="mb-1.5 block text-xs font-semibold text-[var(--text-primary)]"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      id="auth-fullname"
+                      type="text"
+                      autoComplete="name"
+                      value={fullName}
+                      onChange={(e) => {
+                        setFullName(e.target.value)
+                        if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }))
+                      }}
+                      placeholder="Raka Pratama"
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[13px] ${
+                        errors.fullName
+                          ? 'border-rose-500 bg-rose-50/50 dark:bg-rose-500/10'
+                          : 'border-transparent bg-[var(--bg-subtle)] focus:border-[var(--border-strong)] focus:bg-[var(--bg-card)]'
+                      }`}
+                    />
+                    {errors.fullName && (
+                      <p className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-rose-500">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>{errors.fullName}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="auth-university"
+                      className="mb-1.5 block text-xs font-semibold text-[var(--text-primary)]"
+                    >
+                      University <span className="font-normal text-[var(--text-muted)]">(Optional)</span>
+                    </label>
+                    <input
+                      id="auth-university"
+                      type="text"
+                      value={university}
+                      onChange={(e) => setUniversity(e.target.value)}
+                      placeholder="Universitas Indonesia"
+                      className="w-full rounded-xl border border-transparent bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:bg-[var(--bg-card)] focus:outline-none sm:text-[13px]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Email Input */}
+              <div>
+                <label
+                  htmlFor="auth-email"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--text-primary)]"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="auth-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }))
+                  }}
+                  placeholder="student@university.ac.id"
+                  className={`w-full rounded-xl border px-3.5 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[13px] ${
+                    errors.email
+                      ? 'border-rose-500 bg-rose-50/50 dark:bg-rose-500/10'
+                      : 'border-transparent bg-[var(--bg-subtle)] focus:border-[var(--border-strong)] focus:bg-[var(--bg-card)]'
+                  }`}
+                />
+                {errors.email && (
+                  <p className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-rose-500">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{errors.email}</span>
+                  </p>
+                )}
+              </div>
+
+              {/* Password Input with Show/Hide Toggle */}
+              <div>
+                <label
+                  htmlFor="auth-password"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--text-primary)]"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="auth-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value)
+                      if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }))
+                    }}
+                    placeholder="Enter your password"
+                    className={`w-full rounded-xl border py-2.5 pl-3.5 pr-10 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[13px] ${
+                      errors.password
+                        ? 'border-rose-500 bg-rose-50/50 dark:bg-rose-500/10'
+                        : 'border-transparent bg-[var(--bg-subtle)] focus:border-[var(--border-strong)] focus:bg-[var(--bg-card)]'
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+
+                {errors.password ? (
+                  <p className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-rose-500">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{errors.password}</span>
+                  </p>
+                ) : mode === 'register' ? (
+                  <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+                    Must be at least 6 characters.
+                  </p>
+                ) : null}
+              </div>
+
+              {/* Remember Me + Forgot Password (Login Mode) */}
+              {mode === 'login' && (
+                <div className="flex items-center justify-between pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setRememberMe((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  >
+                    <span
+                      className={`flex h-4 w-4 items-center justify-center rounded-sm border transition-colors ${
+                        rememberMe
+                          ? 'border-[#191b1e] bg-[#191b1e] text-white dark:border-[#f1f2ea] dark:bg-[#f1f2ea] dark:text-[#181a18]'
+                          : 'border-[var(--border-strong)] bg-transparent'
+                      }`}
+                    >
+                      {rememberMe && <Check className="h-3 w-3" strokeWidth={3} />}
+                    </span>
+                    <span>Remember me</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    className="cursor-pointer text-xs font-semibold text-[var(--accent-indigo)] hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+              )}
+
+              {/* Primary Submit CTA (Sorcerer Solid Charcoal Button) */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="careerku-btn-primary mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-xs font-semibold shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-60 sm:text-[13px]"
+              >
+                <span>
+                  {isSubmitting
+                    ? mode === 'login'
+                      ? 'Signing in...'
+                      : 'Creating account...'
+                    : mode === 'login'
+                      ? 'Log In'
+                      : 'Get Started'}
+                </span>
+                {!isSubmitting && <ArrowRight className="h-3.5 w-3.5" />}
+              </button>
+            </form>
 
             {/* Divider */}
             <div className="my-5 flex items-center gap-3">
               <div className="h-px flex-1 bg-[var(--border-subtle)]" />
-              <span id="demo-social-notice" className="text-[11px] font-medium text-[var(--text-muted)]">
-                Social sign-in is disabled in this demo
+              <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                Or continue with
               </span>
               <div className="h-px flex-1 bg-[var(--border-subtle)]" />
             </div>
@@ -395,9 +557,8 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
-                disabled
-                aria-describedby="demo-social-notice"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition-colors"
+                onClick={() => handleOAuth('Google')}
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition-colors hover:bg-[var(--bg-sheet)]"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                   <path
@@ -422,9 +583,8 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
 
               <button
                 type="button"
-                disabled
-                aria-describedby="demo-social-notice"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition-colors"
+                onClick={() => handleOAuth('GitHub')}
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition-colors hover:bg-[var(--bg-sheet)]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -438,25 +598,48 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               </button>
             </div>
 
+            {/* Bottom Mode Switch Prompt */}
             <p className="mt-6 text-center text-xs text-[var(--text-secondary)]">
-              {isLogin ? 'Want to use your own details? ' : 'Already set up your profile? '}
-              <Link
-                to={isLogin ? '/register' : '/login'}
-                className="cursor-pointer font-semibold text-[var(--text-primary)] underline-offset-2 hover:underline"
-              >
-                {isLogin ? 'Sign up' : 'Log in'}
-              </Link>
+              {mode === 'login' ? (
+                <>
+                  Don&apos;t have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => switchMode('register')}
+                    className="cursor-pointer font-semibold text-[var(--text-primary)] underline-offset-2 hover:underline"
+                  >
+                    Sign up
+                  </button>
+                </>
+              ) : (
+                <>
+                  Already have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => switchMode('login')}
+                    className="cursor-pointer font-semibold text-[var(--text-primary)] underline-offset-2 hover:underline"
+                  >
+                    Log in
+                  </button>
+                </>
+              )}
             </p>
-          </section>
+          </div>
 
+          {/* Bottom Trust Strip (Sorcerer "Backed By" Footer Touch) */}
           <div className="mx-auto w-full max-w-[420px] border-t border-[var(--border-subtle)]/80 pt-4">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">One Workspace For</p>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              One Workspace For
+            </p>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-              {WORKSPACE_AREAS.map((item) => <span key={item}>{item}</span>)}
+              {CAMPUS_TRUST_BADGES.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
             </div>
           </div>
-        </main>
+        </div>
       </div>
+
       <ToastBanner />
     </>
   )

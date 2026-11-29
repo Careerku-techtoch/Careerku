@@ -1,243 +1,42 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import gsap from 'gsap'
-import { Briefcase, CheckCircle2, GraduationCap, Plus, Sparkles, X } from 'lucide-react'
-import { EvidenceForm } from '@/components/assessment/EvidenceForm'
-import { EvidenceList } from '@/components/assessment/EvidenceList'
-import { skillsMatch } from '@/domain/skills'
-import type { StudentProfile } from '@/domain/types'
+import {
+  Briefcase,
+  CheckCircle2,
+  GraduationCap,
+  Plus,
+  Sparkles,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { useCareerku } from '@/hooks'
-import { SUGGESTED_SKILLS } from '@/services/sampleData'
-
-const panelClass = 'careerku-sheet min-w-0 space-y-4 rounded-3xl p-5 sm:p-6'
-const innerCardClass = 'careerku-card rounded-2xl p-4 sm:p-5'
-const headingClass = 'text-base font-bold text-[var(--text-primary)]'
-const messageClass = 'text-sm text-[var(--text-secondary)]'
-const labelClass = 'mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]'
-const focusClass = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]'
-const inputClass = `w-full min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] aria-invalid:border-[var(--status-danger)] ${focusClass}`
-const buttonClass = `cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ${focusClass}`
-
-const dataActions = {
-  restore: {
-    title: 'Restore the sample profile?',
-    description: 'This replaces your current profile and clears custom opportunities, preparation plans, and assessment snapshots.',
-    button: 'Restore sample',
-  },
-  delete: {
-    title: 'Delete all Careerku data saved in this browser?',
-    description: 'This includes your profile and evidence, custom opportunities, preparation plans, snapshots, and settings.',
-    button: 'Delete all my data',
-  },
-}
-
-type AcademicProfile = Pick<StudentProfile, 'name' | 'email' | 'university' | 'major' | 'gpa' | 'semester'>
-type AcademicErrors = Partial<Record<'gpa' | 'semester', string>>
-
-function createAcademicDraft({ name, email, university, major, gpa, semester }: AcademicProfile) {
-  return { name, email, university, major, gpa: gpa?.toString() ?? '', semester: semester?.toString() ?? '' }
-}
-
-const identityFields = [
-  { field: 'name', label: 'Full name', type: 'text', autoComplete: 'name' },
-  { field: 'email', label: 'University or personal email', type: 'email', autoComplete: 'email' },
-  { field: 'university', label: 'University', type: 'text', autoComplete: 'organization' },
-  { field: 'major', label: 'Major or study program', type: 'text', autoComplete: 'off' },
-] as const
-
-function AcademicProfileForm({ profile, onSave }: { profile: StudentProfile; onSave: (profile: AcademicProfile) => void }) {
-  const [draft, setDraft] = useState(() => createAcademicDraft(profile))
-  const [errors, setErrors] = useState<AcademicErrors>({})
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const gpaText = draft.gpa.trim()
-    const semesterText = draft.semester.trim()
-    const gpa = gpaText === '' ? null : Number(gpaText)
-    const semester = semesterText === '' ? null : Number(semesterText)
-    const nextErrors: AcademicErrors = {}
-
-    if (gpa !== null && (!/^([0-9]+(\.[0-9]*)?|\.[0-9]+)$/.test(gpaText) || gpa < 0 || gpa > 4)) {
-      nextErrors.gpa = 'Enter a GPA from 0 to 4, or leave it blank.'
-    }
-    if (semester !== null && (!/^[0-9]+$/.test(semesterText) || semester < 1 || semester > 14)) {
-      nextErrors.semester = 'Enter a whole semester number from 1 to 14, or leave it blank.'
-    }
-    setErrors(nextErrors)
-    if (nextErrors.gpa || nextErrors.semester) return
-
-    const nextProfile = {
-      name: draft.name.trim(),
-      email: draft.email.trim(),
-      university: draft.university.trim(),
-      major: draft.major.trim(),
-      gpa,
-      semester,
-    }
-    onSave(nextProfile)
-    setDraft(createAcademicDraft(nextProfile))
-  }
-
-  return (
-    <section aria-labelledby="academic-profile-heading" data-anim="profile-card" className={panelClass}>
-      <div className="flex items-center gap-2.5">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent-indigo-soft)] text-[var(--accent-indigo)]">
-          <GraduationCap aria-hidden="true" className="size-4.5" />
-        </span>
-        <div>
-          <h2 id="academic-profile-heading" className={headingClass}>Academic profile</h2>
-          <p className={messageClass}>Used to check formal eligibility (GPA, semester, major).</p>
-        </div>
-      </div>
-      <form onSubmit={handleSubmit} className={`${innerCardClass} grid grid-cols-1 gap-4 sm:grid-cols-2`}>
-        {identityFields.map(({ field, label, type, autoComplete }) => (
-          <div key={field} className="space-y-1.5">
-            <label htmlFor={`profile-${field}`} className={labelClass}>{label}</label>
-            <input
-              id={`profile-${field}`}
-              name={field}
-              type={type}
-              autoComplete={autoComplete}
-              value={draft[field]}
-              onChange={(event) => setDraft({ ...draft, [field]: event.currentTarget.value })}
-              className={inputClass}
-            />
-          </div>
-        ))}
-        {([
-          { field: 'semester', label: 'Active semester (optional)', inputMode: 'numeric' },
-          { field: 'gpa', label: 'GPA (optional)', inputMode: 'decimal' },
-        ] as const).map(({ field, label, inputMode }) => {
-          const error = errors[field]
-          const errorId = `profile-${field}-error`
-
-          return (
-            <div key={field} className="space-y-1.5">
-              <label htmlFor={`profile-${field}`} className={labelClass}>{label}</label>
-              <input
-                id={`profile-${field}`}
-                name={field}
-                type="text"
-                inputMode={inputMode}
-                value={draft[field]}
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? errorId : undefined}
-                onChange={(event) => {
-                  setDraft({ ...draft, [field]: event.currentTarget.value })
-                  setErrors({ ...errors, [field]: undefined })
-                }}
-                className={inputClass}
-              />
-              {error && <p id={errorId} role="alert" className="text-sm text-[var(--status-danger-text)]">{error}</p>}
-            </div>
-          )
-        })}
-        <div className="flex justify-end sm:col-span-2">
-          <button type="submit" className="careerku-btn-primary inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold"><CheckCircle2 aria-hidden="true" className="size-4" /> <span>Save profile</span></button>
-        </div>
-      </form>
-    </section>
-  )
-}
-
-function ClaimedSkills({
-  skills,
-  onAdd,
-  onRemove,
-}: { skills: readonly string[]; onAdd: (skill: string) => void; onRemove: (skill: string) => void }) {
-  const [draft, setDraft] = useState('')
-  const suggestions = SUGGESTED_SKILLS.filter((skill) => !skills.some((claim) => skillsMatch(skill, claim)))
-
-  function addClaim(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const skill = draft.trim()
-    if (!skill) return
-
-    onAdd(skill)
-    setDraft('')
-  }
-
-  return (
-    <section aria-labelledby="claimed-skills-heading" data-anim="profile-card" className={panelClass}>
-      <div className="flex items-center gap-2.5">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--status-success-soft)] text-[var(--status-success-text)]">
-          <Sparkles aria-hidden="true" className="size-4.5" />
-        </span>
-        <div>
-          <h2 id="claimed-skills-heading" className={headingClass}>Claimed skills (self-declared)</h2>
-          <p className={messageClass}>Add supporting evidence for the skills you want to demonstrate.</p>
-        </div>
-      </div>
-      <div className={`${innerCardClass} space-y-4`}>
-        <form onSubmit={addClaim} className="space-y-1.5">
-          <label htmlFor="profile-claimed-skill" className="sr-only">Skill name</label>
-          <div className="flex gap-2">
-            <input
-              id="profile-claimed-skill"
-              type="text"
-              value={draft}
-              onChange={(event) => setDraft(event.currentTarget.value)}
-              placeholder="Add a skill (e.g., Python, Docker, Figma)..."
-              className="min-w-0 flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-4 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)]"
-            />
-            <button type="submit" disabled={!draft.trim()} className={`careerku-btn-primary inline-flex shrink-0 items-center gap-1 rounded-full px-4 py-2 text-xs font-semibold disabled:opacity-50 ${buttonClass}`}>
-              <Plus aria-hidden="true" className="size-3.5" /> Add claim
-            </button>
-          </div>
-        </form>
-
-        {skills.length > 0 ? (
-          <ul aria-label="Claimed skills" className="flex flex-wrap gap-2">
-            {skills.map((skill) => (
-              <li key={skill} className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-1 pl-3 pr-2 text-xs font-semibold text-[var(--text-primary)]">
-                <span className="wrap-break-word">{skill}</span>
-                <button
-                  type="button"
-                  aria-label={`Remove claimed skill ${skill}`}
-                  onClick={() => onRemove(skill)}
-                  className={`flex size-4.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-card)] hover:text-[var(--status-danger-text)] ${focusClass}`}
-                >
-                  <X aria-hidden="true" className="size-3.5" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : <p className={messageClass}>No skills claimed yet.</p>}
-
-        {suggestions.length > 0 && (
-          <div className="border-t border-[var(--border-subtle)] pt-3">
-            <h3 className="mb-2 text-[11px] font-semibold text-[var(--text-muted)]">Suggested skills</h3>
-            <div className="flex flex-wrap gap-1.5">
-              {suggestions.map((skill) => (
-                <button
-                  key={skill}
-                  type="button"
-                  onClick={() => onAdd(skill)}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full border border-dashed border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] ${focusClass}`}
-                >
-                  <Plus aria-hidden="true" className="size-3.5" /> {skill}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
+import { SUGGESTED_SKILLS } from '@/services'
 
 export function ProfilePage() {
   const {
-    profile, updateProfile, addClaimedSkill, removeClaimedSkill, addEvidence, removeEvidence,
-    clearProfile, resetToSample, deleteAllLocalData,
+    profile,
+    opportunities,
+    updateProfile,
+    addSkill,
+    removeSkill,
+    addExperience,
+    removeExperience,
   } = useCareerku()
-  const [editorVersion, setEditorVersion] = useState(0)
-  const [deletionRequested, setDeletionRequested] = useState(false)
-  const [dataAction, setDataAction] = useState<keyof typeof dataActions | null>(null)
-  const pageRef = useRef<HTMLElement>(null)
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const cancelButtonRef = useRef<HTMLButtonElement>(null)
-  const confirmation = dataAction ? dataActions[dataAction] : null
+
+  const [name, setName] = useState(profile.name)
+  const [email, setEmail] = useState(profile.email)
+  const [university, setUniversity] = useState(profile.university)
+  const [major, setMajor] = useState(profile.major)
+  const [semester, setSemester] = useState(String(profile.semester))
+  const [gpa, setGpa] = useState(String(profile.gpa))
+
+  const [newSkill, setNewSkill] = useState('')
+  const [expRole, setExpRole] = useState('')
+  const [expOrg, setExpOrg] = useState('')
+  const [expPeriod, setExpPeriod] = useState('')
+  const [expSummary, setExpSummary] = useState('')
+
+  const sectionRef = useRef<HTMLElement | null>(null)
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia()
@@ -264,139 +63,380 @@ export function ProfilePage() {
           '-=0.3',
         )
       },
-      pageRef,
+      sectionRef,
     )
     return () => mm.revert()
   }, [])
 
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current
-    if (!dataAction || !dialog) return
+  const highMatchCount = opportunities.filter((o) => o.match.tier === 'high').length
+  const avgMatchScore = Math.round(
+    opportunities.reduce((sum, item) => sum + item.match.score, 0) /
+      Math.max(1, opportunities.length),
+  )
 
-    const opener = document.activeElement
-    dialog.showModal()
-    cancelButtonRef.current?.focus()
-    return () => {
-      dialog.close()
-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
-    }
-  }, [dataAction])
+  const handleSaveAcademic = (event: FormEvent) => {
+    event.preventDefault()
+    const parsedSemester = Math.max(1, Math.min(14, Number(semester) || 1))
+    const parsedGpa = Math.max(0, Math.min(4, Number(gpa) || 0))
 
-  function resetEditors(showDeletionNotice = false) {
-    setEditorVersion((version) => version + 1)
-    setDeletionRequested(showDeletionNotice)
+    updateProfile({
+      name: name.trim() || profile.name,
+      email: email.trim() || profile.email,
+      university: university.trim() || profile.university,
+      major: major.trim() || profile.major,
+      semester: parsedSemester,
+      gpa: Number(parsedGpa.toFixed(2)),
+    })
   }
 
-  function startOwnProfile() {
-    clearProfile()
-    resetEditors()
+  const handleAddSkillSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    if (!newSkill.trim()) return
+    addSkill(newSkill)
+    setNewSkill('')
   }
 
-  function confirmDataAction() {
-    if (!dataAction) return
-    if (dataAction === 'delete') deleteAllLocalData()
-    else resetToSample()
-
-    resetEditors(dataAction === 'delete')
-    setDataAction(null)
+  const handleAddExperienceSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    if (!expRole.trim() || !expOrg.trim()) return
+    addExperience({
+      role: expRole.trim(),
+      organization: expOrg.trim(),
+      period: expPeriod.trim() || '2026',
+      summary: expSummary.trim() || 'Active contributor across team projects and initiatives.',
+    })
+    setExpRole('')
+    setExpOrg('')
+    setExpPeriod('')
+    setExpSummary('')
   }
+
+  const availableSuggestions = SUGGESTED_SKILLS.filter(
+    (skill) => !profile.skills.some((s) => s.toLowerCase() === skill.toLowerCase()),
+  )
 
   return (
-    <section ref={pageRef} aria-labelledby="profile-heading">
-      <h1 id="profile-heading" className="sr-only">Profile</h1>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div key={editorVersion} className="min-w-0 space-y-5 xl:col-span-8">
-          {profile.isSample && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
-              <p className={messageClass}>You are viewing a sample student profile.</p>
-              <button type="button" onClick={startOwnProfile} className={`careerku-btn-secondary ${buttonClass}`}>
-                Start with my own profile
-              </button>
-            </div>
-          )}
-          <AcademicProfileForm profile={profile} onSave={updateProfile} />
-          <ClaimedSkills skills={profile.claimedSkills} onAdd={addClaimedSkill} onRemove={removeClaimedSkill} />
-          <section aria-labelledby="profile-evidence-heading" data-anim="profile-card" className={panelClass}>
+    <section ref={sectionRef} className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      {/* Main Form Column */}
+      <div className="space-y-5 xl:col-span-8">
+        <form
+          data-anim="profile-card"
+          onSubmit={handleSaveAcademic}
+          className="careerku-sheet rounded-3xl p-5 sm:p-6"
+        >
+          <div className="mb-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--text-primary)]">
-                <Briefcase aria-hidden="true" className="size-4.5" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-indigo-soft)] text-[var(--accent-indigo)]">
+                <GraduationCap className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 id="profile-evidence-heading" className={headingClass}>Evidence</h2>
-                <p className={messageClass}>Record projects, experience, or coursework that supports your skills.</p>
+                <h2 className="text-base font-bold text-[var(--text-primary)]">
+                  Academic Profile (Register)
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Used by rule-based matching to verify GPA, active semester, and major eligibility
+                </p>
               </div>
             </div>
-            <EvidenceList evidence={profile.evidence} onRemove={removeEvidence} />
-            <EvidenceForm onSubmit={addEvidence} />
-          </section>
-        </div>
+          </div>
 
-        <aside className="min-w-0 space-y-4 xl:col-span-4">
-          <section aria-labelledby="profile-summary-heading" data-anim="profile-card" className="careerku-sheet sticky top-5 space-y-3 rounded-3xl p-5">
-            <h2 id="profile-summary-heading" className={headingClass}>Profile summary</h2>
-            <dl className="grid grid-cols-2 gap-3">
-              <div data-anim="impact-tile" className="careerku-card rounded-2xl p-4">
-                <dt className="text-xs text-[var(--text-secondary)]">Claimed skills</dt>
-                <dd className="mt-1 text-2xl font-bold tabular-nums text-[var(--accent-indigo)]">{profile.claimedSkills.length}</dd>
-              </div>
-              <div data-anim="impact-tile" className="careerku-card rounded-2xl p-4">
-                <dt className="text-xs text-[var(--text-secondary)]">Evidence items</dt>
-                <dd className="mt-1 text-2xl font-bold tabular-nums text-[var(--status-success-text)]">{profile.evidence.length}</dd>
-              </div>
-            </dl>
-          </section>
-          <section aria-labelledby="your-data-heading" data-anim="profile-card" className={panelClass}>
-            <h2 id="your-data-heading" className={headingClass}>Your data</h2>
-            <p className={messageClass}>
-              Your profile is stored only in this browser. Posting text you submit for extraction is sent to the extraction service.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setDataAction('restore')} className={`careerku-btn-secondary ${buttonClass}`}>Restore sample</button>
+          <div className="careerku-card grid grid-cols-1 gap-4 rounded-2xl p-5 sm:grid-cols-2">
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+                Full Name
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+                University / Personal Email
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+                University
+              </label>
+              <input
+                type="text"
+                value={university}
+                onChange={(e) => setUniversity(e.target.value)}
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+                Major / Study Program
+              </label>
+              <input
+                type="text"
+                value={major}
+                onChange={(e) => setMajor(e.target.value)}
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+                Active Semester (1–14)
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={14}
+                value={semester}
+                onChange={(e) => setSemester(e.target.value)}
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+                GPA (4.00 Scale)
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                min={0}
+                max={4}
+                value={gpa}
+                onChange={(e) => setGpa(e.target.value)}
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+
+            <div className="flex justify-end sm:col-span-2">
               <button
-                type="button"
-                onClick={() => setDataAction('delete')}
-                className={`border border-[var(--status-danger-border)] text-[var(--status-danger-text)] hover:bg-[var(--status-danger-soft)] ${buttonClass}`}
+                type="submit"
+                className="careerku-btn-primary inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold"
               >
-                Delete all my data
+                <CheckCircle2 className="h-4 w-4" />
+                <span>Save & Recalculate Match</span>
               </button>
             </div>
-            {deletionRequested && (
-              <p role="status" className={messageClass}>
-                The sample profile is now active. Removal of saved data from this browser could not be confirmed.
+          </div>
+        </form>
+
+        {/* Skills Management */}
+        <div data-anim="profile-card" className="careerku-sheet rounded-3xl p-5 sm:p-6">
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--status-success-soft)] text-[var(--status-success-text)]">
+              <Sparkles className="h-4.5 w-4.5" />
+            </span>
+            <div>
+              <h2 className="text-base font-bold text-[var(--text-primary)]">
+                Skills & Competencies ({profile.skills.length})
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Add technical and soft skills for automatic match scoring and AI skill gap detection
               </p>
+            </div>
+          </div>
+
+          <div className="careerku-card space-y-4 rounded-2xl p-5">
+            <form onSubmit={handleAddSkillSubmit} className="flex gap-2">
+              <input
+                type="text"
+                value={newSkill}
+                onChange={(e) => setNewSkill(e.target.value)}
+                placeholder="Add a skill (e.g., Python, Docker, Figma)..."
+                className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-4 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="careerku-btn-primary inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-xs font-semibold"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add</span>
+              </button>
+            </form>
+
+            <div className="flex flex-wrap gap-2">
+              {profile.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-1 pl-3 pr-2 text-xs font-semibold text-[var(--text-primary)]"
+                >
+                  <span>{skill}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeSkill(skill)}
+                    aria-label={`Remove ${skill}`}
+                    className="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-card)] hover:text-[var(--status-danger-text)]"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+
+            {availableSuggestions.length > 0 && (
+              <div className="border-t border-[var(--border-subtle)] pt-3">
+                <p className="mb-2 text-[11px] font-semibold text-[var(--text-muted)]">
+                  Quick-add popular skills:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {availableSuggestions.slice(0, 10).map((skill) => (
+                    <button
+                      key={skill}
+                      type="button"
+                      onClick={() => addSkill(skill)}
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-dashed border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                    >
+                      <Plus className="h-3 w-3" />
+                      <span>{skill}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
-          </section>
-        </aside>
+          </div>
+        </div>
+
+        {/* Experiences */}
+        <div data-anim="profile-card" className="careerku-sheet rounded-3xl p-5 sm:p-6">
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--text-primary)]">
+              <Briefcase className="h-4.5 w-4.5" />
+            </span>
+            <div>
+              <h2 className="text-base font-bold text-[var(--text-primary)]">
+                Organizations & Project Experience
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Powers tailored CV highlights and motivation letter suggestions
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {profile.experiences.map((exp) => (
+              <div
+                key={exp.id}
+                className="careerku-card flex items-start justify-between gap-3 rounded-2xl p-4"
+              >
+                <div>
+                  <p className="text-sm font-bold text-[var(--text-primary)]">{exp.role}</p>
+                  <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                    {exp.organization} • {exp.period}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{exp.summary}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => removeExperience(exp.id)}
+                  aria-label="Remove experience"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--status-danger-soft)] hover:text-[var(--status-danger-text)]"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+
+            <form
+              onSubmit={handleAddExperienceSubmit}
+              className="careerku-card grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-3"
+            >
+              <input
+                type="text"
+                value={expRole}
+                onChange={(e) => setExpRole(e.target.value)}
+                placeholder="Role (e.g. Frontend Lead)"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={expOrg}
+                onChange={(e) => setExpOrg(e.target.value)}
+                placeholder="Organization / Project"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={expPeriod}
+                onChange={(e) => setExpPeriod(e.target.value)}
+                placeholder="Period (e.g. 2025–2026)"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={expSummary}
+                onChange={(e) => setExpSummary(e.target.value)}
+                placeholder="Key contributions and measurable impact..."
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none sm:col-span-2"
+              />
+              <button
+                type="submit"
+                className="careerku-btn-secondary inline-flex cursor-pointer items-center justify-center gap-1 rounded-full px-4 py-2 text-xs font-semibold"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add Experience</span>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
 
-      {confirmation && (
-        <dialog
-          ref={dialogRef}
-          aria-labelledby="profile-confirmation-title"
-          aria-describedby="profile-confirmation-description"
-          onCancel={(event) => {
-            event.preventDefault()
-            setDataAction(null)
-          }}
-          className="fixed inset-0 m-auto w-[calc(100vw_-_2rem)] max-w-md space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-xl backdrop:bg-black/40"
-        >
-          <h2 id="profile-confirmation-title" className={headingClass}>{confirmation.title}</h2>
-          <p id="profile-confirmation-description" className={messageClass}>{confirmation.description}</p>
-          <div className="flex flex-wrap justify-end gap-2">
-            <button
-              ref={cancelButtonRef}
-              type="button"
-              onClick={() => setDataAction(null)}
-              className={`careerku-btn-secondary ${buttonClass}`}
+      {/* Right Summary Column */}
+      <div className="space-y-4 xl:col-span-4">
+        <div data-anim="profile-card" className="careerku-sheet sticky top-5 rounded-3xl p-5">
+          <h3 className="mb-3 text-sm font-bold text-[var(--text-primary)]">
+            Live Matching Impact
+          </h3>
+
+          <div className="space-y-3">
+            <div data-anim="impact-tile" className="careerku-card rounded-2xl p-4">
+              <p className="text-xs text-[var(--text-muted)]">Average Match Score</p>
+              <p className="mt-1 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+                {avgMatchScore}%
+              </p>
+              <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+                Across {opportunities.length} indexed opportunities
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div data-anim="impact-tile" className="careerku-card rounded-2xl p-4">
+                <p className="text-[11px] text-[var(--text-muted)]">High Match</p>
+                <p className="mt-1 text-2xl font-bold text-[var(--status-success-text)]">
+                  {highMatchCount}
+                </p>
+              </div>
+              <div data-anim="impact-tile" className="careerku-card rounded-2xl p-4">
+                <p className="text-[11px] text-[var(--text-muted)]">Total Skills</p>
+                <p className="mt-1 text-2xl font-bold text-[var(--accent-indigo)]">
+                  {profile.skills.length}
+                </p>
+              </div>
+            </div>
+
+            <div
+              data-anim="impact-tile"
+              className="careerku-card rounded-2xl p-4 text-xs leading-relaxed text-[var(--text-secondary)]"
             >
-              Cancel
-            </button>
-            <button type="button" onClick={confirmDataAction} className={`careerku-btn-primary ${buttonClass}`}>
-              {confirmation.button}
-            </button>
+              <p className="mb-1 font-bold text-[var(--text-primary)]">Try Updating Your Skills</p>
+              <p>
+                Add skills like <strong>Python</strong>, <strong>Docker</strong>, or{' '}
+                <strong>Figma</strong> on the left — every Match Score across Opportunities and AI
+                Analysis updates immediately.
+              </p>
+            </div>
           </div>
-        </dialog>
-      )}
+        </div>
+      </div>
     </section>
   )
 }

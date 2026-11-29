@@ -14,17 +14,15 @@ import {
   Trash2,
 } from 'lucide-react'
 import {
+  CareerkuMatchGauge,
   DeadlinePulseGlyph,
   DocumentReadyGlyph,
   HighMatchGlyph,
   MatchIndexGlyph,
-} from '@/components/DashboardIcons'
-import type { OpportunityCategory } from '@/types'
-import { formatDateID, getDaysUntilDeadline } from '@/utils/format'
-import { CareerkuMatchGauge } from '../components/CareerkuMatchGauge'
-import { getStatusLabel } from './status.legacy'
-import type { ApplicationStatus } from './types.legacy'
-import type { LegacyTrackerState } from './useTrackerState.legacy'
+} from '@/components'
+import { useCareerku } from '@/hooks'
+import type { ApplicationStatus, OpportunityCategory } from '@/types'
+import { formatDateID, getDaysUntilDeadline, getStatusLabel } from '@/utils'
 
 type TrackerTab = 'all' | 'saved' | 'preparing' | 'applied'
 
@@ -36,13 +34,7 @@ const CATEGORY_TOP_BARS: Record<OpportunityCategory, string> = {
   competition: 'bg-[var(--cat-competition)]',
 }
 
-export function TrackerPage({
-  tracker,
-  openOpportunityDetail,
-}: {
-  tracker: LegacyTrackerState
-  openOpportunityDetail: (opportunityId: string) => void
-}) {
+export function TrackerPage() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const {
@@ -52,7 +44,8 @@ export function TrackerPage({
     toggleDocumentItem,
     updateApplicationDrafts,
     untrackOpportunity,
-  } = tracker
+    openOpportunityDetail,
+  } = useCareerku()
 
   const [activeTab, setActiveTab] = useState<TrackerTab>('all')
   const [prepView, setPrepView] = useState<'checklist' | 'documents'>('checklist')
