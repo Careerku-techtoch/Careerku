@@ -1,6 +1,6 @@
 import { Check, CircleHelp, CircleMinus, FileSearch, Link2, Minus, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import type { RequirementStatus } from '@/domain/types'
+import type { Dimension, RequirementStatus } from '@/domain/types'
 
 const toneClasses = {
   success: 'border-[var(--status-success-border)] bg-[var(--status-success-soft)] text-[var(--status-success-text)]',
@@ -19,13 +19,14 @@ const statuses = {
   not_stated: { label: 'Not stated yet', icon: Minus, tone: 'neutral' },
 } satisfies Record<RequirementStatus, { label: string; icon: LucideIcon; tone: keyof typeof toneClasses }>
 
-export function RequirementStatusBadge({ status }: { status: RequirementStatus }) {
+export function RequirementStatusBadge({ status, dimension }: { status: RequirementStatus; dimension?: Dimension }) {
   const { icon: StatusIcon, label, tone } = statuses[status]
+  const statusLabel = status === 'unable_to_assess' && dimension === 'other' ? 'Review manually' : label
 
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${toneClasses[tone]}`}>
       <StatusIcon aria-hidden="true" className="size-3.5 shrink-0" />
-      {label}
+      {statusLabel}
     </span>
   )
 }

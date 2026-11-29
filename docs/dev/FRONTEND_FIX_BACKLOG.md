@@ -440,7 +440,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 - **Do:** `AssessmentSummary` (panel tiga dimensi terpisah, tanpa angka gabungan). `AssessmentChips` (versi inline untuk kartu): `Formal 3/3 met · Competency 4/6 stated · Evidence 2/4 with link`.
 - **Acceptance:** tidak ada tanda `%`; angka hanya hitungan dari `AssessmentSummary`.
 
-### [ ] T-302 `RequirementList`  `P0 · B · M · dep: T-300`
+### [x] T-302 `RequirementList`  `P0 · B · M · dep: T-300`
 - **Do:** daftar `RequirementResult` dikelompokkan per `dimension`; tiap baris: `label`, badge, `reason`, penanda "Preferred", penanda "Needs verification" (bila `needsVerification`), dan `sourceText` (dapat dibuka/tutup) bila ada.
 - **Acceptance:** `reason` selalu tampil; baris tanpa `reason` tidak mungkin (tipe mewajibkan).
 
