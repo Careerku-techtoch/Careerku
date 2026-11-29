@@ -9,21 +9,25 @@ const TEAM_MEMBERS: TeamMemberConfig[] = [
     id: 'jordan',
     name: 'Jordan Manaksak Hutaean',
     align: 'left',
+    photoSrc: 'team/jordan.png',
   },
   {
     id: 'yosua',
     name: 'Yosua Peitho Purba',
     align: 'right',
+    photoSrc: 'team/yosua.png',
   },
   {
     id: 'kapitra',
     name: 'Kapitra Fachriza Utomo',
     align: 'left',
+    photoSrc: 'team/kapitra.png',
   },
   {
     id: 'arka',
     name: 'I Komang Arka Dharma',
     align: 'right',
+    photoSrc: 'team/arka.png',
   },
 ];
 

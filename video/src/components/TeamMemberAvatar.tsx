@@ -126,6 +126,7 @@ export const TeamMemberAvatar: React.FC<TeamMemberAvatarProps> = ({
             borderRadius: '50%',
             overflow: 'hidden',
             backgroundColor: theme.circleBg,
+            position: 'relative',
           }}
         >
           <Img
@@ -134,7 +135,11 @@ export const TeamMemberAvatar: React.FC<TeamMemberAvatarProps> = ({
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: 'center top',
+              objectPosition: 'center 22%',
+              transform: `scale(${interpolate(frame, [0, 330], [1.02, 1.07], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              })})`,
             }}
           />
         </div>
