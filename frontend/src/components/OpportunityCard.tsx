@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react'
 import type { AssessmentResult, Opportunity } from '@/domain/types'
-import { formatDateID, getDaysUntilDeadline } from '@/utils/format'
+import { formatDate, getDaysUntilDeadline } from '@/utils/format'
 import { AssessmentChips } from './assessment/AssessmentChips'
 import { DataOriginBadge } from './assessment/DataOriginBadge'
 
@@ -68,11 +68,15 @@ export function OpportunityCard({ opportunity, assessment, supportedCount, onVie
 
         <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3.5">
           <p className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-            <span>{deadline ? <>Due <time dateTime={deadline}>{formatDateID(deadline)}</time></> : 'No deadline listed'}</span>
-            {daysLeft !== null && daysLeft >= 0 && (
-              <span className={`font-semibold tabular-nums ${daysLeft <= 14 ? 'text-[var(--status-danger-text)]' : ''}`}>
-                D-{daysLeft}
-              </span>
+            <span>{deadline ? <>Due <time dateTime={deadline}>{formatDate(deadline)}</time></> : formatDate(null)}</span>
+            {daysLeft !== null && (
+              daysLeft < 0 ? (
+                <span className="font-semibold text-[var(--status-danger-text)]">Deadline passed</span>
+              ) : (
+                <span className={`font-semibold tabular-nums ${daysLeft <= 14 ? 'text-[var(--status-danger-text)]' : ''}`}>
+                  D-{daysLeft}
+                </span>
+              )
             )}
           </p>
           <button

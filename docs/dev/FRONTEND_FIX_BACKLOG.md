@@ -566,7 +566,7 @@ Implementasi service Node/Express berada di luar `frontend/` (mis. `/server`), m
 
 ## 8. Task — Fase 5: Hardening
 
-### [ ] T-500 Perbaikan tanggal dan penamaan  `P1 · A · S`
+### [x] T-500 Perbaikan tanggal dan penamaan  `P1 · A · S`
 - **Files:** `utils/format.ts` dan pemanggilnya.
 - **Do:** parse `'YYYY-MM-DD'` sebagai tanggal lokal (pecah string, `new Date(y, m-1, d)`), bukan `new Date(iso)` yang UTC. Ganti nama `formatDateID` → `formatDate` (bulan Inggris). Dukung `deadline: null` ("No deadline listed") dan deadline lewat ("Deadline passed").
 - **Acceptance:** tes unit untuk `getDaysUntilDeadline` pada zona waktu berbeda (set `TZ` di tes).
