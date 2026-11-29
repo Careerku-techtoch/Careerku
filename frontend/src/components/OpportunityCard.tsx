@@ -35,7 +35,25 @@ export function OpportunityCard({ opportunity, assessment, supportedCount, onVie
               <p className="text-xs text-[var(--text-secondary)]">{workMode ? `Internship · ${workMode}` : 'Internship'}</p>
             </div>
           </div>
-          <DataOriginBadge origin={opportunity.origin} extractedAt={opportunity.extractedAt} sourceUrl={opportunity.sourceUrl} />
+          <div className="flex max-w-full shrink-0 flex-col items-end">
+            <svg viewBox="0 0 56 56" fill="none" aria-hidden="true" className="size-13 shrink-0">
+              <path
+                d="M 31.24 12.81 A 18 18 0 1 0 42.46 30.76"
+                stroke="var(--text-primary)"
+                strokeWidth="4.6"
+                strokeLinecap="butt"
+              />
+              <polygon points="48,7 40.5,22 33,14.5" className="fill-[#059669] dark:fill-[#10b981]" />
+              <polygon points="29,26 33,14.5 40.5,22" className="fill-[#059669]/45 dark:fill-[#10b981]/45" />
+            </svg>
+            <div
+              className={opportunity.origin === 'sample'
+                ? 'flex w-13 justify-center whitespace-nowrap [&>span]:max-w-none [&>span>span]:border-0 [&>span>span]:bg-transparent [&>span>span]:p-0 [&>span>span]:font-normal [&_svg]:hidden'
+                : 'flex max-w-full justify-end'}
+            >
+              <DataOriginBadge origin={opportunity.origin} extractedAt={opportunity.extractedAt} sourceUrl={opportunity.sourceUrl} />
+            </div>
+          </div>
         </div>
 
         <h3 className="mt-3 wrap-break-word text-base font-bold leading-snug text-[var(--text-primary)]">
