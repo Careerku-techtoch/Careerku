@@ -14,6 +14,7 @@ export {
 export { DataOriginBadge } from './assessment/DataOriginBadge'
 export { EvidenceForm } from './assessment/EvidenceForm'
 export { EvidenceList } from './assessment/EvidenceList'
+export { ExtractOpportunityPanel } from './extraction/ExtractOpportunityPanel'
 export { FolderTabs, type FolderTabItem } from './FolderTabs'
 export { OpportunityCard } from './OpportunityCard'
 export { OpportunityDetailDrawer } from './OpportunityDetailDrawer'
