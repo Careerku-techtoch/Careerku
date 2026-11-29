@@ -370,7 +370,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Acceptance:** seluruh matriks F, S, O, D, M di Bagian 2.6 lulus.
 - **Don't:** jangan menambah skor, bobot, atau peringkat. Jangan mengimpor dari `src/utils/matching.ts`.
 
-### [ ] T-130 Turunan tugas aksi  `P0 · A · M · dep: T-120`
+### [x] T-130 Turunan tugas aksi  `P0 · A · M · dep: T-120`
 - **Files:** `src/domain/actions.ts`, `actions.test.ts`.
 - **Do:** `deriveActionTasks` sesuai Bagian 2.4.
 - **Acceptance:** T1–T4 lulus.
