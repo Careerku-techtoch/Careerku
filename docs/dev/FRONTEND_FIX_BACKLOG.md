@@ -375,7 +375,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** `deriveActionTasks` sesuai Bagian 2.4.
 - **Acceptance:** T1–T4 lulus.
 
-### [ ] T-140 Snapshot dan diff  `P0 · A · S · dep: T-120`
+### [x] T-140 Snapshot dan diff  `P0 · A · S · dep: T-120`
 - **Files:** `src/domain/snapshots.ts`, `snapshots.test.ts`.
 - **Do:** `toSnapshotEntries`, `diffEntries` dengan `direction`. Urutan "membaik": `not_stated < evidence_needed < partial < supported` untuk kompetensi; `unable_to_assess < meets` untuk formal; `does_not_meet` ke `meets` = `improved`.
 - **Acceptance:** R1, R2 lulus.
