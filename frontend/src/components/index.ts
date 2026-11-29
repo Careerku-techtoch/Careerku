@@ -11,6 +11,7 @@ export {
   PortfolioSprintGlyph,
   SkillGapGlyph,
 } from './DashboardIcons'
+export { DataOriginBadge } from './assessment/DataOriginBadge'
 export { EvidenceForm } from './assessment/EvidenceForm'
 export { EvidenceList } from './assessment/EvidenceList'
 export { FolderTabs, type FolderTabItem } from './FolderTabs'
