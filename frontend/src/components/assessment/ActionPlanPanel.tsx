@@ -11,8 +11,8 @@ interface ActionPlanPanelProps {
   onAddEvidence: (request: { requirementId: string; skill: string }) => void
 }
 
-const cardClass = 'min-w-0 space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 sm:p-4'
-const actionClass = 'inline-flex w-fit items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]'
+const cardClass = 'min-w-0 space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sheet)] p-4'
+const actionClass = 'careerku-btn-secondary inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]'
 const statusTones = {
   open: 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]',
   done: 'border-[var(--status-success-border)] bg-[var(--status-success-soft)] text-[var(--status-success-text)]',
@@ -26,7 +26,7 @@ export function ActionPlanPanel({ tasks, blockers, requirements, evidence, onAdd
 
   return (
     <section aria-labelledby={titleId} className="min-w-0 space-y-4">
-      <h2 id={titleId} className="text-base font-semibold text-[var(--text-primary)]">Action plan</h2>
+      <h2 id={titleId} className="text-base font-bold text-[var(--text-primary)]">Action plan</h2>
       {tasks.length === 0 ? (
         <p className="text-sm text-[var(--text-secondary)]">No preparation actions available.</p>
       ) : (

@@ -21,7 +21,7 @@ export function EvidenceList({ evidence, onRemove }: EvidenceListProps) {
       )}
       <ul aria-label="Evidence" className="space-y-2">
         {items.map(({ item, link }) => (
-          <li key={item.id} className="min-w-0 space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 sm:p-4">
+          <li key={item.id} className="careerku-card min-w-0 space-y-2 rounded-2xl p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="wrap-break-word text-sm font-semibold text-[var(--text-primary)]">{item.title}</h3>
@@ -31,7 +31,7 @@ export function EvidenceList({ evidence, onRemove }: EvidenceListProps) {
                 type="button"
                 aria-label={`Remove ${item.title}`}
                 onClick={() => onRemove(item.id)}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-[var(--status-danger-text)] hover:bg-[var(--status-danger-soft)]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-medium text-[var(--status-danger-text)] hover:bg-[var(--status-danger-soft)]"
               >
                 <Trash2 aria-hidden="true" className="size-3.5" />
                 Remove

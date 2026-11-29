@@ -45,7 +45,7 @@ export function OpportunitySourceLink({
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 rounded-sm font-medium text-[var(--accent-brand)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
+        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)] shadow-xs hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-brand)]"
       >
         {label}
         <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
@@ -61,7 +61,7 @@ export function DataOriginBadge({ origin, extractedAt, sourceUrl }: DataOriginBa
 
   return (
     <span className="inline-flex max-w-full flex-wrap items-center gap-2">
-      <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
+      <span className="inline-flex min-w-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)]">
         <OriginIcon aria-hidden="true" className="size-3.5 shrink-0" />
         <span>
           {label}
