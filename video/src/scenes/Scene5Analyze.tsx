@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { LaptopMockup } from '../components/LaptopMockup';
+import { StudioBackdrop } from '../components/StudioBackdrop';
 import { COLORS, POPPINS_FONT } from '../theme';
 
 /**
@@ -49,13 +50,11 @@ export const Scene5Analyze: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.bgCream,
         fontFamily: POPPINS_FONT,
-        justifyContent: 'center',
-        alignItems: 'center',
         opacity: exitFade,
       }}
     >
+      <StudioBackdrop variant="sage">
       {/* Left: Realistic MacBook Laptop displaying Real AI Analysis UI */}
       <div
         style={{
@@ -132,6 +131,7 @@ export const Scene5Analyze: React.FC = () => {
           Build What Matters.
         </div>
       </div>
+      </StudioBackdrop>
     </AbsoluteFill>
   );
 };

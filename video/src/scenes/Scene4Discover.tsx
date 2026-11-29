@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { LaptopMockup } from '../components/LaptopMockup';
+import { StudioBackdrop } from '../components/StudioBackdrop';
 import {
   CARD_SHADOW_ELEVATED,
   COLORS,
@@ -63,12 +64,10 @@ export const Scene4Discover: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.bgCream,
         fontFamily: POPPINS_FONT,
-        justifyContent: 'center',
-        alignItems: 'center',
       }}
     >
+      <StudioBackdrop variant="sage">
       {/* Left 90-degree Vertical Label */}
       <div
         style={{
@@ -278,6 +277,7 @@ export const Scene4Discover: React.FC = () => {
           </div>
         )}
       </div>
+      </StudioBackdrop>
     </AbsoluteFill>
   );
 };

@@ -1,5 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { PlatformLogo, type PlatformId } from '../components/PlatformLogo';
+import { StudioBackdrop } from '../components/StudioBackdrop';
 import {
   CARD_SHADOW_ELEVATED,
   COLORS,
@@ -9,7 +11,7 @@ import {
 
 interface PileCard {
   id: string;
-  app: string;
+  app: PlatformId;
   appColor: string;
   title: string;
   sub: string;
@@ -93,39 +95,11 @@ export const Scene3Problem: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.bgSage,
         fontFamily: POPPINS_FONT,
         opacity: enterOpacity * exitOpacity,
-        justifyContent: 'center',
-        alignItems: 'center',
-        overflow: 'hidden',
       }}
     >
-      {/* Subtle ambient depth blobs */}
-      <div
-        style={{
-          position: 'absolute',
-          width: 820,
-          height: 820,
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(29, 31, 58, 0.06) 0%, rgba(228, 231, 219, 0) 70%)',
-          left: -120,
-          top: -120,
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          width: 820,
-          height: 820,
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(13, 74, 58, 0.07) 0%, rgba(228, 231, 219, 0) 70%)',
-          right: -120,
-          bottom: -120,
-        }}
-      />
+      <StudioBackdrop variant="sage">
 
       {/* ================= BEAT A: 16-CARD STACKING NOTIFICATION AVALANCHE ================= */}
       {frame < 285 && (
@@ -168,25 +142,8 @@ export const Scene3Problem: React.FC = () => {
                   zIndex: 2 + i,
                 }}
               >
-                {/* Clean Platform App Circle */}
-                <div
-                  style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: 12,
-                    backgroundColor: card.appColor,
-                    color: '#ffffff',
-                    fontSize: 13,
-                    fontWeight: 800,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  {card.app}
-                </div>
+                {/* Authentic Platform Brand Logo */}
+                <PlatformLogo app={card.app} size={42} />
 
                 {/* Notification Content */}
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -378,6 +335,7 @@ export const Scene3Problem: React.FC = () => {
           </div>
         </AbsoluteFill>
       )}
+      </StudioBackdrop>
     </AbsoluteFill>
   );
 };

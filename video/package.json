@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render CareerkuExplainer out/careerku-explainer.mp4",
+    "render:v2": "remotion render CareerkuExplainerYC out/careerku-explainer-v2.mp4",
     "still": "remotion still CareerkuExplainer out/preview.png"
   },
   "dependencies": {

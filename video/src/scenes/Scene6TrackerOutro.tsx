@@ -10,6 +10,7 @@ import {
 } from 'remotion';
 import { CareerkuBrandMark } from '../components/CareerkuBrandMark';
 import { LaptopMockup } from '../components/LaptopMockup';
+import { StudioBackdrop } from '../components/StudioBackdrop';
 import { COLORS, EASE_IN_OUT_SMOOTH, EASE_OUT_EXPO, POPPINS_FONT } from '../theme';
 
 /**
@@ -60,12 +61,10 @@ export const Scene6TrackerOutro: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.bgCream,
         fontFamily: POPPINS_FONT,
-        justifyContent: 'center',
-        alignItems: 'center',
       }}
     >
+      <StudioBackdrop variant="sage">
       {/* Left 90-degree Vertical Label 1: Smart Tracker */}
       <div
         style={{
@@ -198,6 +197,7 @@ export const Scene6TrackerOutro: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
+      </StudioBackdrop>
     </AbsoluteFill>
   );
 };
