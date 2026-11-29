@@ -400,7 +400,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Files:** barrel (`components/index.ts`, `pages/index.ts`, `utils/index.ts`, `services/index.ts`), `App.tsx`.
 - **Acceptance:** tidak ada impor dari `_deferred` di kode aktif; build lulus setelah T-230 menyelesaikan konsumen (T-200 dan T-230 boleh dikerjakan berurutan di satu branch). Catatan: glyph `HighMatchGlyph`/`MatchIndexGlyph` di `DashboardIcons.tsx` tidak lagi dipakai; boleh dibiarkan.
 
-### [ ] T-210 Data sample baru  `P0 · A · M · dep: T-100`
+### [x] T-210 Data sample baru  `P0 · A · M · dep: T-100`
 - **Files:** `src/services/sampleData.ts` (baru; menggantikan `mockData.ts` yang lalu dipindah/dihapus dari barrel).
 - **Do:**
   - `SAMPLE_STUDENT_PROFILE`: nama "Sample Student", email `sample.student@example.edu`, `isSample: true`, `semester: 5`, `gpa: 3.62`, `major: 'Computer Science'`. `claimedSkills` dari skill lama. `evidence` dari `experiences` lama (type `experience`) dan minimal 1 proyek sample dengan url `https://example.com/sample/...`. Rancang agar demo menampilkan **campuran status** (ada `supported`, `partial`, `evidence_needed`, `not_stated`).

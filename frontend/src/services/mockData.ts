@@ -1,5 +1,7 @@
 import type { Opportunity, StudentProfile, TrackedApplication } from '@/types'
 
+export { SUGGESTED_SKILLS } from './sampleData'
+
 export const DEFAULT_STUDENT_PROFILE: StudentProfile = {
   name: 'Raka Pratama',
   email: 'raka.pratama@university.ac.id',
@@ -44,23 +46,6 @@ export const DEFAULT_STUDENT_PROFILE: StudentProfile = {
     },
   ],
 }
-
-export const SUGGESTED_SKILLS: string[] = [
-  'Next.js',
-  'Docker',
-  'Python',
-  'PostgreSQL',
-  'Testing (Vitest/Jest)',
-  'Figma',
-  'Go',
-  'Redis',
-  'Data Visualization',
-  'Machine Learning',
-  'Product Thinking',
-  'Public Speaking',
-  'Leadership',
-  'System Design',
-]
 
 export const MOCK_OPPORTUNITIES: Opportunity[] = [
   {
