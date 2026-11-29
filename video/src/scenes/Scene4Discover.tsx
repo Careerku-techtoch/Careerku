@@ -13,22 +13,64 @@ import { StudioBackdrop } from '../components/StudioBackdrop';
 import {
   CARD_SHADOW_ELEVATED,
   COLORS,
+  EASE_IN_OUT_SMOOTH,
   EASE_OUT_EXPO,
   POPPINS_FONT,
 } from '../theme';
 
 /**
  * Scene 5 (9.0s = 540 frames @ 60fps):
- * Real updated Careerku Discover UI (`ui-discover.png`) inside a photorealistic MacBook Laptop Mockup.
- *  - Left 90deg label: "AI-Scraped & Verified"
- *  - Smooth zoom-in on the laptop, then an elevated earth-botanical GoTo Financial Match Card pops out
- *  - Right 90deg label: "Matched to Your Profile"
+ * Real updated Careerku Discover UI (`ui-discover.png`) inside a lively 3D-angled MacBook Laptop Mockup.
+ *  - Seamless 3D handoff from Scene 4 (+14deg Y) -> energetic camera sweep to -14deg Y during "AI-Scraped & Verified"
+ *  - Smooth 3D counter-pivot (+10deg Y) as the elevated GoTo Financial 93% Match Card pops forward in depth
+ *  - Subtle organic floating motion & live screen zoom so the laptop always feels kinetic
  */
 export const Scene4Discover: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const laptopScale = interpolate(frame, [0, 220], [1, 1.055], {
+  // Dynamic 3D camera sweep: starts from Scene 4's (+14deg, 5deg, -1.8deg) -> sweeps left -> pivots right for pop-out card
+  const sweep1 = interpolate(frame, [0, 220], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: EASE_IN_OUT_SMOOTH,
+  });
+  const sweep2 = interpolate(frame, [225, 340], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: EASE_IN_OUT_SMOOTH,
+  });
+  const handoff = interpolate(frame, [470, 540], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: EASE_IN_OUT_SMOOTH,
+  });
+
+  const floatY = Math.sin(frame * 0.048) * 6;
+  const microBreathY = Math.sin(frame * 0.032) * 1.4;
+
+  const rotateY =
+    interpolate(sweep1, [0, 1], [14, -14]) +
+    interpolate(sweep2, [0, 1], [0, 24]) +
+    interpolate(handoff, [0, 1], [0, 4]) +
+    microBreathY;
+
+  const rotateX =
+    interpolate(sweep1, [0, 1], [5, 3.2]) +
+    interpolate(sweep2, [0, 1], [0, 2.3]) +
+    interpolate(handoff, [0, 1], [0, -1]);
+
+  const rotateZ =
+    interpolate(sweep1, [0, 1], [-1.8, 1.8]) +
+    interpolate(sweep2, [0, 1], [0, -3.2]) +
+    interpolate(handoff, [0, 1], [0, -0.2]);
+
+  const laptopScale =
+    interpolate(sweep1, [0, 1], [1.0, 1.065]) +
+    interpolate(sweep2, [0, 1], [0, -0.08]) +
+    interpolate(handoff, [0, 1], [0, 0.015]);
+
+  const screenZoom = interpolate(frame, [0, 235], [1.0, 1.045], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: EASE_OUT_EXPO,
@@ -59,7 +101,8 @@ export const Scene4Discover: React.FC = () => {
     config: { damping: 16, stiffness: 130 },
   });
 
-  const screenDim = interpolate(popOut, [0, 1], [1, 0.4]);
+  const screenDim = interpolate(popOut, [0, 1], [1, 0.42]);
+  const cardFloatY = Math.sin(frame * 0.055 + 1.2) * 5;
 
   return (
     <AbsoluteFill
@@ -102,9 +145,19 @@ export const Scene4Discover: React.FC = () => {
         Matched to Your Profile
       </div>
 
-      {/* Realistic MacBook Laptop displaying Real 2x Retina Discover UI */}
-      <div style={{ transform: `scale(${laptopScale})`, position: 'relative' }}>
-        <LaptopMockup>
+      {/* Realistic 3D-Angled MacBook Laptop displaying Real 2x Retina Discover UI */}
+      <div
+        style={{
+          transform: `translateY(${floatY}px) scale(${laptopScale})`,
+          position: 'relative',
+        }}
+      >
+        <LaptopMockup
+          rotateX={rotateX}
+          rotateY={rotateY}
+          rotateZ={rotateZ}
+          glareOffset={Math.sin(frame * 0.025) * 14}
+        >
           <div style={{ width: '100%', height: '100%', opacity: screenDim }}>
             <Img
               src={staticFile('ui-discover.png')}
@@ -113,12 +166,14 @@ export const Scene4Discover: React.FC = () => {
                 height: '100%',
                 objectFit: 'cover',
                 objectPosition: 'top center',
+                transform: `scale(${screenZoom})`,
+                transformOrigin: '50% 35%',
               }}
             />
           </div>
         </LaptopMockup>
 
-        {/* Elevated Pop-Out Opportunity Card (exact new Earth-Botanical card design + 93% compass gauge!) */}
+        {/* Elevated Pop-Out Opportunity Card (3D parallax counter-tilt popping forward!) */}
         {popOut > 0.01 && (
           <div
             style={{
@@ -126,7 +181,7 @@ export const Scene4Discover: React.FC = () => {
               left: '50%',
               top: '48%',
               width: 610,
-              transform: `translate(-50%, -50%) scale(${interpolate(popOut, [0, 1], [0.82, 1.15])})`,
+              transform: `translate(-50%, calc(-50% + ${cardFloatY}px)) perspective(1600px) rotateY(${interpolate(popOut, [0, 1], [-12, -4])}deg) rotateZ(${interpolate(popOut, [0, 1], [3, 0.8])}deg) scale(${interpolate(popOut, [0, 1], [0.8, 1.14])})`,
               opacity: interpolate(popOut, [0, 0.25], [0, 1], { extrapolateRight: 'clamp' }),
               backgroundColor: '#ffffff',
               borderRadius: 24,

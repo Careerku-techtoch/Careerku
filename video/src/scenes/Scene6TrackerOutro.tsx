@@ -23,11 +23,39 @@ export const Scene6TrackerOutro: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const laptopZoom = interpolate(frame, [0, 360], [1.0, 1.06], {
+  // Energetic 3D entrance swoop (Tracker) -> dramatic 3D pivot swing on crossfade to Unified Dashboard!
+  const enterSweep = spring({
+    frame: frame - 2,
+    fps,
+    config: { damping: 15, stiffness: 95 },
+  });
+  const dashboardPivot = interpolate(frame, [188, 268], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
-    easing: EASE_OUT_EXPO,
+    easing: EASE_IN_OUT_SMOOTH,
   });
+
+  const floatY = Math.sin(frame * 0.048) * 6;
+  const microSway = Math.sin(frame * 0.032) * 1.8;
+
+  const rotateY =
+    interpolate(enterSweep, [0, 1], [18, -14]) +
+    interpolate(dashboardPivot, [0, 1], [0, 28]) +
+    microSway;
+  const rotateX =
+    interpolate(enterSweep, [0, 1], [9, 4]) +
+    interpolate(dashboardPivot, [0, 1], [0, 2.2]);
+  const rotateZ =
+    interpolate(enterSweep, [0, 1], [-2.5, 1.8]) +
+    interpolate(dashboardPivot, [0, 1], [0, -3.6]);
+
+  const laptopZoom =
+    interpolate(enterSweep, [0, 1], [0.92, 1.03]) +
+    interpolate(frame, [0, 360], [0, 0.06], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: EASE_OUT_EXPO,
+    });
 
   // Left vertical label switches smoothly from Tracker to Unified Dashboard
   const label1In = spring({ frame: frame - 14, fps, config: { damping: 16, stiffness: 130 } });
@@ -101,9 +129,14 @@ export const Scene6TrackerOutro: React.FC = () => {
         </div>
       )}
 
-      {/* Realistic MacBook Laptop displaying Real Tracker -> Real Dashboard UI */}
-      <div style={{ transform: `scale(${laptopZoom})` }}>
-        <LaptopMockup>
+      {/* Realistic 3D-Pivoting MacBook Laptop displaying Real Tracker -> Real Dashboard UI */}
+      <div style={{ transform: `translateY(${floatY}px) scale(${laptopZoom})` }}>
+        <LaptopMockup
+          rotateX={rotateX}
+          rotateY={rotateY}
+          rotateZ={rotateZ}
+          glareOffset={interpolate(dashboardPivot, [0, 1], [-12, 22])}
+        >
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Img
               src={staticFile('ui-tracker.png')}

@@ -21,18 +21,27 @@ export const Scene5Analyze: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Slide laptop cleanly from center to left half
+  // Slide laptop cleanly from center to left half in dynamic 3D keynote angle facing right-side copy
   const slideLeft = spring({
     frame: frame - 4,
     fps,
-    config: { damping: 16, stiffness: 105 },
+    config: { damping: 15, stiffness: 105 },
   });
 
-  const laptopX = interpolate(slideLeft, [0, 1], [0, -330]);
-  const laptopScale = interpolate(slideLeft, [0, 1], [1.0, 0.85]);
+  const laptopX = interpolate(slideLeft, [0, 1], [0, -325]);
+  const laptopScale = interpolate(slideLeft, [0, 1], [1.0, 0.86]);
 
-  // Subtle slow zoom on the real AI Analysis UI inside the screen
-  const screenZoom = interpolate(frame, [40, 480], [1.0, 1.06], {
+  // Continuous lively 3D camera orbit & subtle floating bob so laptop never feels static
+  const orbitY = Math.sin(frame * 0.036) * 4.2;
+  const orbitX = Math.cos(frame * 0.03) * 1.8;
+  const floatY = Math.sin(frame * 0.048) * 7;
+
+  const rotateY = interpolate(slideLeft, [0, 1], [14, 19.5]) + orbitY;
+  const rotateX = interpolate(slideLeft, [0, 1], [4.5, 5.2]) + orbitX;
+  const rotateZ = interpolate(slideLeft, [0, 1], [-1.6, -2.0]) + Math.sin(frame * 0.032) * 0.7;
+
+  // Smooth macro zoom on the real AI Analysis UI inside the screen
+  const screenZoom = interpolate(frame, [32, 480], [1.0, 1.09], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -55,14 +64,21 @@ export const Scene5Analyze: React.FC = () => {
       }}
     >
       <StudioBackdrop variant="sage">
-      {/* Left: Realistic MacBook Laptop displaying Real AI Analysis UI */}
+      {/* Left: Realistic 3D-Angled MacBook Laptop displaying Real AI Analysis UI */}
       <div
         style={{
-          transform: `translateX(${laptopX}px) scale(${laptopScale})`,
+          transform: `translate(${laptopX}px, ${floatY}px) scale(${laptopScale})`,
           transformOrigin: 'center center',
         }}
       >
-        <LaptopMockup screenWidth={1088} screenHeight={680}>
+        <LaptopMockup
+          screenWidth={1088}
+          screenHeight={680}
+          rotateX={rotateX}
+          rotateY={rotateY}
+          rotateZ={rotateZ}
+          glareOffset={Math.sin(frame * 0.028) * 16}
+        >
           <Img
             src={staticFile('ui-analyze.png')}
             style={{
@@ -71,7 +87,7 @@ export const Scene5Analyze: React.FC = () => {
               objectFit: 'cover',
               objectPosition: 'top center',
               transform: `scale(${screenZoom})`,
-              transformOrigin: '60% 65%',
+              transformOrigin: '60% 62%',
             }}
           />
         </LaptopMockup>

@@ -607,16 +607,21 @@ export const Scene4SolutionVideo: React.FC = () => {
           </div>
         )}
 
-        {/* BEAT 3: REALISTIC MACBOOK LAPTOP REVEAL -> SEAMLESS HANDOFF TO SCENE 5 */}
+        {/* BEAT 3: REALISTIC 3D ANGLED MACBOOK LAPTOP REVEAL -> SEAMLESS HANDOFF TO SCENE 5 */}
         {frame >= 338 && (
           <div
             style={{
-              opacity: interpolate(laptopEnter, [0, 0.3], [0, 1], { extrapolateRight: 'clamp' }),
-              transform: `translateY(${interpolate(laptopEnter, [0, 1], [90, 0])}px) scale(${interpolate(laptopEnter, [0, 1], [0.84, 1])})`,
+              opacity: interpolate(laptopEnter, [0, 0.28], [0, 1], { extrapolateRight: 'clamp' }),
+              transform: `translateY(${interpolate(laptopEnter, [0, 1], [155, 0])}px) scale(${interpolate(laptopEnter, [0, 1], [0.78, 1])})`,
               zIndex: 12,
             }}
           >
-            <LaptopMockup>
+            <LaptopMockup
+              rotateX={interpolate(laptopEnter, [0, 1], [22, 5])}
+              rotateY={interpolate(laptopEnter, [0, 1], [-22, 14])}
+              rotateZ={interpolate(laptopEnter, [0, 1], [-4, -1.8])}
+              glareOffset={interpolate(laptopEnter, [0, 1], [-24, 10])}
+            >
               <Img
                 src={staticFile('ui-discover.png')}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
