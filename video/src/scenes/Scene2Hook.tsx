@@ -19,21 +19,21 @@ export const Scene2Hook: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  const exitOpacity = interpolate(frame, [576, 600], [1, 0], {
+  const exitOpacity = interpolate(frame, [426, 450], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   // Left big bold question appears first
   const leftTextIn = spring({
-    frame: frame - 26,
+    frame: frame - 22,
     fps,
     config: { damping: 16, stiffness: 120 },
   });
 
-  // Right big bold follow-up appears cleanly after ~2.8s
+  // Right big bold follow-up appears cleanly after ~2.4s
   const rightTextIn = spring({
-    frame: frame - 195,
+    frame: frame - 165,
     fps,
     config: { damping: 16, stiffness: 120 },
   });

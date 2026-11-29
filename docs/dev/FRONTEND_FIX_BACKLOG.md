@@ -332,7 +332,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 
 ## 3. Task — Fase 0: Baseline dan pengaman
 
-### [ ] T-000 Baseline build dan branch  `P0 · A · S`
+### [x] T-000 Baseline build dan branch  `P0 · A · S`
 - **Do:** buat branch `masterplan/frontend-fix`. Di `frontend/`: `npm ci`, `npm run build`, `npm run lint`. Catat hasilnya (lulus/gagal + pesan) di `docs/dev/BASELINE.md`. Perbaiki hanya error build yang sepele; jangan menyentuh fitur.
 - **Files:** `docs/dev/BASELINE.md` (baru).
 - **Acceptance:** ada catatan baseline; `npm run build` berhasil atau kegagalannya terdokumentasi jelas.
