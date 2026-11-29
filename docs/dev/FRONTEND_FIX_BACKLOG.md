@@ -544,7 +544,7 @@ Ganti klaim menjadi jujur. Tabel lokasi (verifikasi dengan `grep`):
 Tambahan: pada Auth, beri catatan "Demo sign-in: no account is created" jika memang mock (jangan klaim akun nyata).
 - **Acceptance:** grep regresi (Bagian 9, butir 2) bersih di `WelcomePage`, `AuthPage`, `index.html`. Tidak ada statistik tanpa dasar.
 
-### [ ] T-450 Klien ekstraksi dan mode fixture  `P0 · C · M · dep: T-150`
+### [x] T-450 Klien ekstraksi dan mode fixture  `P0 · C · M · dep: T-150`
 - **Files:** `services/extraction.ts`, `services/extractionFixtures.ts`, `utils/env.ts`, `.env.example`.
 - **Do:**
   - Tambah env `VITE_EXTRACTION_MODE` = `live` | `fixture` (default `fixture`) ke skema Zod di `env.ts`.
