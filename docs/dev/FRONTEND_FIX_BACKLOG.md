@@ -410,7 +410,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
   - `SUGGESTED_SKILLS` dipertahankan.
 - **Acceptance:** semua record lolos `opportunitySchema`; tidak ada nama perusahaan nyata; tidak ada `verifiedAt`; tidak ada field dokumen/CV/surat.
 
-### [ ] T-220 Util penyimpanan  `P0 · A · S · dep: T-150`
+### [x] T-220 Util penyimpanan  `P0 · A · S · dep: T-150`
 - **Files:** `src/services/storage.ts`.
 - **Do:** `loadJson(key, schema, fallback)`, `saveJson(key, value)`, `removeAllCareerkuKeys()`; semua dibungkus try/catch; validasi Zod saat load.
 - **Acceptance:** data korup di localStorage tidak membuat aplikasi crash (kembali ke default); tidak ada akses `localStorage` di tempat lain (grep DoD).
