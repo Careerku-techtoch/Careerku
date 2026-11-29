@@ -469,7 +469,7 @@ Semua komponen: props-driven, tanpa memanggil `useCareerku`, tanpa GSAP wajib, s
 
 ## 7. Task — Fase 4: Halaman dan navigasi (B)
 
-### [ ] T-400 Route, nav, shell  `P0 · B · M · dep: T-230`
+### [x] T-400 Route, nav, shell  `P0 · B · M · dep: T-230`
 - **Files:** `App.tsx`, `components/AppShell.tsx`, `pages/index.ts`.
 - **Do:**
   - Route: `/` Welcome, `/login`, `/register`, `/discover`, `/analyze`, `/profile`. `/dashboard` dan `/tracker` → `<Navigate to="/discover" replace />`.
