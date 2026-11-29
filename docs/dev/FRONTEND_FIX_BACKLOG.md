@@ -354,7 +354,7 @@ Kunci localStorage (lewat `services/storage.ts`, divalidasi Zod saat load; jika 
 - **Do:** buat `src/domain/types.ts` persis dari Bagian 2.1. Jangan mengubah `src/types/index.ts` dulu (tipe lama hidup berdampingan sampai T-230).
 - **Acceptance:** `tsc -b` lulus; tidak ada impor React di `src/domain/`.
 
-### [ ] T-110 Normalisasi dan pencocokan skill  `P0 · A · M · dep: T-100`
+### [x] T-110 Normalisasi dan pencocokan skill  `P0 · A · M · dep: T-100`
 - **Files:** `src/domain/skills.ts`, `src/domain/skills.test.ts`.
 - **Do:** `normalizeSkill`, `skillsMatch`, `SKILL_ALIAS_GROUPS` (Bagian 2.2). Kesetaraan = string kanonik sama ATAU berada dalam satu grup alias. **Dilarang** `includes`/substring antar skill.
 - **Acceptance:** kasus S1, S2, S11 lulus; `skillsMatch('ReactJS','React') === true`; `skillsMatch('Django','Go') === false`; `skillsMatch('Java','JavaScript') === false`.
