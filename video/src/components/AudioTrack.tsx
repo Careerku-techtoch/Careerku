@@ -14,22 +14,22 @@ interface VoClip {
  * Leaves generous 1.2s–3.6s visual & musical breathing gaps between thoughts!
  */
 const VO_CLIPS: readonly VoClip[] = [
-  { id: 'vo-01-team', file: 'audio/vo-01-team.mp3', startFrame: 24, durationFrames: 279 },
-  { id: 'vo-02-hook', file: 'audio/vo-02-hook.mp3', startFrame: 372, durationFrames: 338 },
-  { id: 'vo-03-problem', file: 'audio/vo-03-problem.mp3', startFrame: 860, durationFrames: 278 },
+  { id: 'vo-01-team', file: 'audio/vo-01-team.mp3', startFrame: 24, durationFrames: 285 },
+  { id: 'vo-02-hook', file: 'audio/vo-02-hook.mp3', startFrame: 372, durationFrames: 333 },
+  { id: 'vo-03-problem', file: 'audio/vo-03-problem.mp3', startFrame: 860, durationFrames: 272 },
   { id: 'vo-04-reveal', file: 'audio/vo-04-reveal.mp3', startFrame: 1352, durationFrames: 112 },
-  { id: 'vo-05-solution', file: 'audio/vo-05-solution.mp3', startFrame: 1530, durationFrames: 346 },
-  { id: 'vo-06-welcome', file: 'audio/vo-06-welcome.mp3', startFrame: 2010, durationFrames: 311 },
-  { id: 'vo-07-discover', file: 'audio/vo-07-discover.mp3', startFrame: 2560, durationFrames: 287 },
-  { id: 'vo-08-analyze', file: 'audio/vo-08-analyze.mp3', startFrame: 3120, durationFrames: 190 },
-  { id: 'vo-09-tracker', file: 'audio/vo-09-tracker.mp3', startFrame: 3595, durationFrames: 223 },
-  { id: 'vo-10-progress', file: 'audio/vo-10-progress.mp3', startFrame: 3948, durationFrames: 608 },
-  { id: 'vo-11-outro', file: 'audio/vo-11-outro.mp3', startFrame: 4655, durationFrames: 197 },
+  { id: 'vo-05-solution', file: 'audio/vo-05-solution.mp3', startFrame: 1530, durationFrames: 340 },
+  { id: 'vo-06-welcome', file: 'audio/vo-06-welcome.mp3', startFrame: 2010, durationFrames: 304 },
+  { id: 'vo-07-discover', file: 'audio/vo-07-discover.mp3', startFrame: 2560, durationFrames: 281 },
+  { id: 'vo-08-analyze', file: 'audio/vo-08-analyze.mp3', startFrame: 3120, durationFrames: 187 },
+  { id: 'vo-09-tracker', file: 'audio/vo-09-tracker.mp3', startFrame: 3595, durationFrames: 219 },
+  { id: 'vo-10-progress', file: 'audio/vo-10-progress.mp3', startFrame: 3945, durationFrames: 618 },
+  { id: 'vo-11-outro', file: 'audio/vo-11-outro.mp3', startFrame: 4655, durationFrames: 192 },
 ];
 
-const BGM_BASE_VOL = 0.34;
-const BGM_DUCK_VOL = 0.13;
-const DUCK_RAMP_FRAMES = 18;
+const BGM_BASE_VOL = 0.42;
+const BGM_DUCK_VOL = 0.16;
+const DUCK_RAMP_FRAMES = 14;
 
 /** Smooth automatic sidechain ducking so Andrew's voice is always studio-clear over the warm BGM */
 function getBgmVolume(frame: number): number {
