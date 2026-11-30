@@ -27,9 +27,9 @@ const VO_CLIPS: readonly VoClip[] = [
   { id: 'vo-11-outro', file: 'audio/vo-11-outro.mp3', startFrame: 4655, durationFrames: 192 },
 ];
 
-const BGM_BASE_VOL = 0.42;
-const BGM_DUCK_VOL = 0.16;
-const DUCK_RAMP_FRAMES = 14;
+const BGM_BASE_VOL = 0.28;
+const BGM_DUCK_VOL = 0.11;
+const DUCK_RAMP_FRAMES = 16;
 
 /** Smooth automatic sidechain ducking so Andrew's voice is always studio-clear over the warm BGM */
 function getBgmVolume(frame: number): number {
